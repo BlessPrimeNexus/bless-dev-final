@@ -5,18 +5,16 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { projects, type Project, type Status } from "@/data/projects";
 import { useApp } from "./Providers";
-import { Reveal, SectionHead } from "./ui";
+import { Reveal } from "./ui";
 
 export function Visual({ p, className = "" }: { p: Project; className?: string }) {
-  // Visuel de remplacement : déposez /public/apps/<slug>.png et renseignez `icon` dans projects.ts.
   return (
     <div className={`relative grid place-items-center overflow-hidden ${className}`}
       style={{ background: `linear-gradient(145deg, hsl(${p.hue} 70% 46%), hsl(${(p.hue + 40) % 360} 65% 20%))` }}>
-      <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(circle at 20% 15%, #fff 0, transparent 45%)" }} />
       {p.icon ? (
         <Image src={p.icon} alt={`Icône ${p.name}`} width={96} height={96} className="relative rounded-[22px] shadow-2xl" />
       ) : (
-        <span className="serif relative text-7xl text-white/95 drop-shadow">{p.name.slice(0, 2).toUpperCase()}</span>
+        <span className="serif relative text-7xl text-white/95">{p.name.slice(0, 2).toUpperCase()}</span>
       )}
     </div>
   );
@@ -25,56 +23,56 @@ export function Visual({ p, className = "" }: { p: Project; className?: string }
 export function StatusBadge({ s }: { s: Status }) {
   const { t } = useApp();
   const color = s === "available" ? "bg-emerald-500" : s === "dev" ? "bg-amber-500" : "bg-zinc-400";
-  return <span className="kicker inline-flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${color}`} />{t.projects.status[s]}</span>;
+  return <span className="label inline-flex items-center gap-2 !text-[#c9c9d1]"><span className={`h-1.5 w-1.5 rounded-full ${color}`} />{t.projects.status[s]}</span>;
 }
 
 export function Projects() {
   const { t, lang } = useApp();
   const ref = useRef<HTMLDivElement>(null);
-  const feat = projects.find((p) => p.featured);
-  const others = projects.filter((p) => !p.featured);
-  const scroll = (d: number) => ref.current?.scrollBy({ left: d * 320, behavior: "smooth" });
+  const scroll = (d: number) => ref.current?.scrollBy({ left: d * 300, behavior: "smooth" });
 
   return (
-    <section id="projects" className="dark-section py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-5 md:px-10">
-        <div className="[&_*]:!text-inherit"><SectionHead kicker={t.projects.kicker} title={t.projects.title} sub={t.projects.sub} /></div>
+    <section id="projects" className="dark-section py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-5 md:px-10">
+        <Reveal className="mb-8">
+          <p className="label !text-[#a3a3ab]">{t.projects.kicker}</p>
+          <h2 className="serif mt-4 text-[32px] leading-[1.12] md:text-5xl">
+            {t.projects.title} <span className="serif-i !text-[#aab6ff]">{t.projects.titleI}</span>
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-[#a3a3ab]">{t.projects.sub}</p>
+        </Reveal>
 
-        {feat && (
-          <Reveal>
-            <article className="grid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.04] lg:grid-cols-2">
-              <Visual p={feat} className="min-h-[260px] lg:min-h-[420px]" />
-              <div className="flex flex-col justify-center p-7 md:p-12">
-                <p className="kicker !text-accent">{t.projects.featured}</p>
-                <h3 className="serif mt-3 text-4xl md:text-5xl">{feat.name}</h3>
-                <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1"><span className="kicker !text-white/60">{feat.category[lang]}</span><StatusBadge s={feat.status} /></div>
-                <p className="mt-5 text-[15px] leading-[1.8] text-white/70">{feat.description[lang]}</p>
-                <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-                  <Link href={`/projets/${feat.slug}`} className="btn !bg-white !text-black hover:!bg-accent hover:!text-white">{t.projects.discover} <ArrowRight size={14} /></Link>
-                  {feat.url && <a href={feat.url} target="_blank" rel="noopener noreferrer" className="btn border border-white/25 text-white hover:border-white">{t.projects.visit} <ArrowUpRight size={14} /></a>}
+        <div className="mb-4 flex justify-end gap-2">
+          <button onClick={() => scroll(-1)} aria-label={t.projects.prev} className="grid h-11 w-11 place-items-center rounded-md border border-white/15 hover:border-white"><ChevronLeft size={18} /></button>
+          <button onClick={() => scroll(1)} aria-label={t.projects.next} className="grid h-11 w-11 place-items-center rounded-md border border-white/15 hover:border-white"><ChevronRight size={18} /></button>
+        </div>
+        <div ref={ref} className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10">
+          {projects.map((p) => (
+            <Link key={p.slug} href={`/projets/${p.slug}`} className="group flex w-[82vw] max-w-[340px] shrink-0 snap-start flex-col overflow-hidden rounded-[20px] border border-white/10 bg-white/[0.035] transition-transform hover:-translate-y-1">
+              <div className="p-3">
+                <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
+                  <Visual p={p} className="aspect-[4/3]" />
+                  <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-1 text-[9px] uppercase tracking-[0.12em] text-white/70">{t.projects.screenshot}</span>
                 </div>
               </div>
-            </article>
-          </Reveal>
-        )}
-
-        <div className="mt-8 flex justify-end gap-2">
-          <button onClick={() => scroll(-1)} aria-label={t.projects.prev} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 hover:border-white"><ChevronLeft size={18} /></button>
-          <button onClick={() => scroll(1)} aria-label={t.projects.next} className="grid h-11 w-11 place-items-center rounded-full border border-white/20 hover:border-white"><ChevronRight size={18} /></button>
-        </div>
-        <div ref={ref} className="no-scrollbar -mx-5 mt-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:-mx-10 md:px-10">
-          {others.map((p) => (
-            <Link key={p.slug} href={`/projets/${p.slug}`} className="group w-[78vw] max-w-[320px] shrink-0 snap-start overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-transform hover:-translate-y-1">
-              <Visual p={p} className="h-44" />
-              <div className="p-5">
-                <h3 className="serif text-2xl">{p.name}</h3>
-                <p className="kicker mt-2 !text-white/55">{p.category[lang]}</p>
-                <p className="mt-3 line-clamp-2 text-sm text-white/65">{p.description[lang]}</p>
-                <div className="mt-5 flex items-center justify-between"><StatusBadge s={p.status} /><ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></div>
+              <div className="flex flex-1 flex-col px-5 pb-5 pt-2">
+                <p className="label !text-[#a3a3ab]">{p.category[lang]}</p>
+                <h3 className="serif mt-2 text-[28px] leading-none">{p.name}</h3>
+                <p className="mt-3 line-clamp-3 text-[13.5px] leading-relaxed text-[#a3a3ab]">{p.description[lang]}</p>
+                <div className="mt-auto flex items-center justify-between pt-5">
+                  <StatusBadge s={p.status} />
+                  <span className="flex items-center gap-1 text-[12px] font-semibold uppercase tracking-[0.1em]">{t.cta.discover}<ArrowRight size={14} className="transition-transform group-hover:translate-x-1" /></span>
+                </div>
               </div>
             </Link>
           ))}
         </div>
+
+        {projects.find((p) => p.url) && (
+          <div className="mt-8">
+            <a href={projects[0].url} target="_blank" rel="noopener noreferrer" className="btn btn-yellow w-full sm:w-auto">{t.cta.visit} <ArrowUpRight size={15} /></a>
+          </div>
+        )}
       </div>
     </section>
   );

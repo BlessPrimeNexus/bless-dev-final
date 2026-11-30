@@ -29,8 +29,8 @@ export const projects: Project[] = [
     url: "https://medi-reminder-site.vercel.app",
     hue: 160,
     description: {
-      fr: "Application Android gratuite, en français, qui fonctionne hors ligne et sans création de compte pour aider à ne jamais oublier une prise de médicament.",
-      en: "A free Android app in French that works offline with no account required, helping people never miss a medication.",
+      fr: "Medi Reminder est une application Android gratuite, en français, conçue pour aider à suivre ses traitements au quotidien. Elle fonctionne hors ligne et ne demande aucune création de compte. Elle s'adresse aux patients, à leurs proches aidants et à toute personne qui gère plusieurs traitements. Elle ne remplace jamais un avis médical : elle aide à organiser les prises et à garder une trace fiable.",
+      en: "Medi Reminder is a free Android app in French, designed to help people follow their treatments day to day. It works offline and requires no account. It is made for patients, their caregivers and anyone managing several treatments. It never replaces medical advice: it helps organize doses and keep a reliable record.",
     },
     features: [
       { fr: "Rappels de médicaments avec alarmes", en: "Medication reminders with alarms" },
@@ -50,8 +50,8 @@ export const projects: Project[] = [
     status: "tbd",
     hue: 28,
     description: {
-      fr: "Mayelia Kodex est l'espace d'apprentissage de Mayelia : apprendre à coder, pas à pas. Il réunit l'application CODELINGO, qui accompagne chaque étape.",
-      en: "Mayelia Kodex is Mayelia's learning space: learn to code, step by step. It brings together the CODELINGO app, which guides every step.",
+      fr: "Mayelia Kodex est l'espace d'apprentissage de Mayelia. Il rassemble CODELINGO, une application qui guide pas à pas l'apprentissage de la programmation, pour débuter sans se sentir perdu. L'objectif : rendre le code accessible à tous, avec une progression claire d'une étape à la suivante.",
+      en: "Mayelia Kodex is Mayelia's learning space. It brings together CODELINGO, an app that guides learners step by step through programming, so beginners never feel lost. The goal: make coding accessible to everyone, with a clear progression from one step to the next.",
     },
   },
   {
@@ -62,8 +62,8 @@ export const projects: Project[] = [
     status: "tbd",
     hue: 95,
     description: {
-      fr: "GRIN est le studio des statuts drôles, conçu pour créer des statuts qui font sourire.",
-      en: "GRIN is the studio for funny statuses, designed to create statuses that make people smile.",
+      fr: "GRIN est le studio des statuts drôles de Mayelia. Il permet de créer et de partager des messages qui font sourire, dans une interface colorée et simple à prendre en main.",
+      en: "GRIN is Mayelia's studio for funny statuses. It lets you create and share messages that make people smile, in a colorful interface that is simple to pick up.",
     },
   },
   {
@@ -74,8 +74,8 @@ export const projects: Project[] = [
     status: "tbd",
     hue: 250,
     description: {
-      fr: "PASSLOCK est un gestionnaire de mots de passe qui protège vos accès dans une application simple à prendre en main.",
-      en: "PASSLOCK is a password manager that keeps your access protected in an app that is simple to use.",
+      fr: "PASSLOCK est un gestionnaire de mots de passe de Mayelia, conçu pour garder vos accès protégés et faciles à retrouver. Une seule application pour ne plus avoir à retenir chaque mot de passe.",
+      en: "PASSLOCK is Mayelia's password manager, designed to keep your access protected and easy to find. One app so you no longer have to remember every password.",
     },
   },
   {
@@ -86,8 +86,8 @@ export const projects: Project[] = [
     status: "tbd",
     hue: 205,
     description: {
-      fr: "Formexa est le studio de fichiers de Mayelia, pensé pour vos documents du quotidien.",
-      en: "Formexa is Mayelia's file studio, designed for your everyday documents.",
+      fr: "Formexa est le studio de fichiers de Mayelia. Il regroupe la gestion de vos documents du quotidien dans une application pensée pour un usage simple et rapide sur mobile.",
+      en: "Formexa is Mayelia's file studio. It brings your everyday document handling together in an app designed for simple, fast use on mobile.",
     },
   },
   {
@@ -98,8 +98,8 @@ export const projects: Project[] = [
     status: "tbd",
     hue: 15,
     description: {
-      fr: "NEXOBLESS FORGE compile vos projets Flutter dans le cloud.",
-      en: "NEXOBLESS FORGE compiles your Flutter projects in the cloud.",
+      fr: "NEXOBLESS FORGE compile vos projets Flutter dans le cloud. Vous n'avez pas besoin d'installer un environnement de développement lourd sur votre appareil pour générer vos applications.",
+      en: "NEXOBLESS FORGE compiles your Flutter projects in the cloud. You don't need a heavy development environment installed on your device to build your apps.",
     },
   },
   {
@@ -130,8 +130,8 @@ export const projects: Project[] = [
     status: "tbd",
     hue: 340,
     description: {
-      fr: "KINEVO est une application de streaming et de découverte, un produit Mayelia.",
-      en: "KINEVO is a streaming and discovery app, a Mayelia product.",
+      fr: "KINEVO est une application de streaming et de découverte, un produit Mayelia. Elle invite à explorer de nouveaux contenus et à découvrir ce qui vous plaît.",
+      en: "KINEVO is a streaming and discovery app, a Mayelia product. It invites you to explore new content and discover what you like.",
     },
   },
   {

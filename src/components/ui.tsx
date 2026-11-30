@@ -6,37 +6,41 @@ export function Reveal({ children, delay = 0, className = "" }: { children: Reac
   const reduce = useReducedMotion();
   if (reduce) return <div className={className}>{children}</div>;
   return (
-    <motion.div className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div className={className} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
   );
 }
 
-export function Sparkle({ className = "", size = 22 }: { className?: string; size?: number }) {
+export function Sparkle({ className = "", size = 18 }: { className?: string; size?: number }) {
   return (
-    <svg aria-hidden className={`twinkle text-[#7c4dff] ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12 1l2.2 7.2L21 6l-4.4 5.6L23 14l-7 1.2L14 23l-2-6.6L6 22l1.6-6.8L1 13l6.8-1.6L5 4l6.2 4.4z" />
+    <svg aria-hidden className={`twinkle ${className}`} width={size} height={size} viewBox="0 0 24 24" fill="#7c4dff">
+      <path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" />
     </svg>
   );
 }
 
-export function Logo({ size = 32 }: { size?: number }) {
-  // Emplacement du logo : remplacez par <Image src="/images/logo.png" /> quand le fichier est fourni.
+// Logo : deux formes orange en chevrons, inspirées du symbole de référence.
+export function Logo({ size = 34 }: { size?: number }) {
   return (
-    <svg aria-hidden width={size} height={size} viewBox="0 0 40 40">
-      <rect width="40" height="40" rx="10" fill="var(--accent)" />
-      <path d="M12 9h9.5a5.5 5.5 0 013.2 10 6 6 0 01-3.7 11H12V9zm5 4.5v4.2h3.3a2.1 2.1 0 000-4.2H17zm0 8.4v4.6h3.7a2.3 2.3 0 000-4.6H17z" fill="#fff" />
+    <svg aria-hidden width={size * 1.5} height={size} viewBox="0 0 60 40" className="shrink-0">
+      <path d="M2 20 L18 6 L18 14 L28 14 L28 26 L18 26 L18 34 Z" fill="#f26b1d" />
+      <path d="M58 20 L42 6 L42 14 L32 14 L32 26 L42 26 L42 34 Z" fill="#f26b1d" opacity="0.92" />
     </svg>
   );
 }
 
 export function SectionHead({ kicker, title, sub }: { kicker: string; title: ReactNode; sub?: string }) {
   return (
-    <Reveal className="mb-10 max-w-2xl">
-      <p className="kicker mb-4">{kicker}</p>
-      <h2 className="serif text-[34px] leading-[1.1] md:text-5xl">{title}</h2>
+    <Reveal className="mb-8">
+      <p className="label mb-3">{kicker}</p>
+      <h2 className="serif text-[32px] leading-[1.12] md:text-5xl">{title}</h2>
       {sub && <p className="mt-4 text-[15px] leading-relaxed text-muted">{sub}</p>}
     </Reveal>
   );
+}
+
+export function SoftDivider() {
+  return <div className="my-6 h-px w-full bg-line" />;
 }
