@@ -70,6 +70,7 @@ const fr = {
   },
   footer: { nav: "Liens", follow: "Suivre", top: "Retour en haut", rights: "Tous droits réservés.", lang: "Langue" },
   a11y: { theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp" },
+  loader: { tagline: "Chargement de l'expérience…" },
 };
 export type Dict = typeof fr;
 
@@ -145,6 +146,7 @@ const en: Dict = {
   },
   footer: { nav: "Links", follow: "Follow", top: "Back to top", rights: "All rights reserved.", lang: "Language" },
   a11y: { theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp" },
+  loader: { tagline: "Loading the experience…" },
 };
 
 export const dict = { fr, en };
