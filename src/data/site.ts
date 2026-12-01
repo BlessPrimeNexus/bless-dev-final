@@ -6,7 +6,7 @@ export const site = {
   company: "MAYELIA TECHNOLOGIES",
   slogan: "INTELLIGENCE • INNOVATION • ENGINEERING",
   signature: "MADE IN DR CONGO. BUILT FOR THE WORLD.",
-  url: "https://bless-dev.vercel.app",
+  url: "https://blessdev.xiven.online",
   email: "contact.nexoralabss@gmail.com",
   whatsapp: "https://wa.me/243822993775",
   whatsappChannelId: "120363423626898675@newsletter",
