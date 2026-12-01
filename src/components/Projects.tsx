@@ -12,8 +12,8 @@ export function Visual({ p, className = "" }: { p: Project; className?: string }
   return (
     <div className={`relative grid place-items-center overflow-hidden ${className}`}
       style={{ background: `linear-gradient(145deg, hsl(${p.hue} 70% 46%), hsl(${(p.hue + 40) % 360} 65% 20%))` }}>
-      {p.screenshot ? (
-        <Image src={p.screenshot} alt={`Capture d'écran ${p.name}`} fill sizes="340px" className="object-cover" />
+      {p.screenshots?.[0] ? (
+        <Image src={p.screenshots[0].src} alt={`${p.name} — ${p.screenshots[0].alt.fr}`} fill sizes="340px" className="object-cover object-top" />
       ) : p.icon ? (
         <Image src={p.icon} alt={`Icône ${p.name}`} width={88} height={88} className="relative rounded-[20px] shadow-2xl" />
       ) : (
@@ -33,25 +33,41 @@ export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" |
   );
 }
 
-function ProjectCard({ p }: { p: Project }) {
+function ProjectCard({ p, index }: { p: Project; index: number }) {
   const { t, lang } = useApp();
+  const shot = p.screenshots?.[0];
   return (
-    <Link href={`/projets/${p.slug}`} className="group block w-[min(80vw,330px)] shrink-0" aria-label={`${t.cta.discover} : ${p.name}`}>
-      <div className="rounded-[14px] border border-white/10 bg-[#1b1b1d] p-2 shadow-[0_24px_50px_-26px_rgba(0,0,0,.9)] transition-transform duration-500 group-hover:-translate-y-1">
-        <div className="relative aspect-[16/10] overflow-hidden rounded-[8px]">
-          <Visual p={p} className="h-full w-full" />
-          {!p.screenshot && <span className="absolute bottom-2 left-2 rounded bg-black/55 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-white/70">{t.projects.screenshot}</span>}
-        </div>
+    <Link href={`/projets/${p.slug}`} aria-label={`${t.cta.discover} : ${p.name}`}
+      className="group relative flex w-[min(80vw,340px)] shrink-0 flex-col overflow-hidden rounded-[22px] border border-white/[0.09] bg-gradient-to-b from-[#1d1d22] to-[#121215] shadow-[0_30px_60px_-30px_rgba(0,0,0,.95)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_40px_80px_-30px_rgba(120,110,255,.35)]">
+      {/* Média */}
+      <div className="relative m-2.5 overflow-hidden rounded-[14px] bg-black aspect-[4/3]">
+        {shot ? (
+          <Image src={shot.src} alt={`${p.name} — ${shot.alt[lang]}`} fill sizes="340px" className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]" />
+        ) : (
+          <Visual p={p} className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+        )}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+        <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-white/85 backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur">
+          <span className={`h-[6px] w-[6px] rounded-full ${p.status === "available" ? "bg-emerald-400" : p.status === "dev" ? "bg-amber-400" : "bg-zinc-400"}`} />
+          {t.projects.status[p.status]}
+        </span>
+        {!shot && <span className="absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-white/75">{t.projects.screenshot}</span>}
       </div>
-      <p className="mt-6 text-[8px] font-semibold uppercase tracking-[0.13em] text-[#b7b7be]">{p.category[lang]}</p>
-      <h3 className="serif mt-2 text-[20px] leading-[1.15] text-white">{p.name}</h3>
-      <p className="mt-3 text-[9px] leading-[15px] text-[#8d8d93]">{p.description[lang]}</p>
-      <div className="mt-5 flex items-center justify-between">
-        <div className="border-l border-white/15 pl-3.5">
-          <p className="text-[7px] font-semibold uppercase tracking-[0.13em] text-[#9a9aa2]">{t.projects.statusLabel}</p>
-          <div className="mt-1.5"><StatusBadge s={p.status} tone="dark" /></div>
+
+      {/* Texte */}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
+        <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[#a9a9b3]">{p.category[lang]}</p>
+        <h3 className="serif mt-2 text-[26px] leading-[1.05] text-white">{p.name}</h3>
+        {p.tagline && <p className="serif-i mt-1.5 text-[14px] !text-[#b9c3ff]">{p.tagline[lang]}</p>}
+        <p className="mt-3 line-clamp-3 text-[11px] leading-[17px] text-[#9a9aa3]">{p.description[lang]}</p>
+
+        <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 mt-5">
+          <span className="text-[9px] font-medium text-[#8c8c96]">{p.version ? `v${p.version}` : t.cta.discover}</span>
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white transition-all duration-300 group-hover:border-transparent group-hover:bg-[#f26b1d]">
+            <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px" />
+          </span>
         </div>
-        <span className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-white/90">{t.cta.discover}<ArrowUpRight size={12} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></span>
       </div>
     </Link>
   );
@@ -100,7 +116,7 @@ export function Projects() {
       <section id="projects" className="dark-section py-[90px]">
         <div className="no-scrollbar flex snap-x snap-mandatory items-start gap-10 overflow-x-auto px-5">
           <div className="snap-start"><Intro /></div>
-          {projects.map((p) => <div key={p.slug} className="snap-start"><ProjectCard p={p} /></div>)}
+          {projects.map((p, i) => <div key={p.slug} className="snap-start"><ProjectCard p={p} index={i} /></div>)}
         </div>
       </section>
     );
@@ -114,7 +130,7 @@ export function Projects() {
         <Sparkle className="absolute bottom-[16%] left-[40%]" size={18} />
         <motion.div ref={track} style={{ x }} className="flex items-center gap-[56px] pl-5 pr-5 pt-[60px]">
           <Intro />
-          {projects.map((p) => <ProjectCard key={p.slug} p={p} />)}
+          {projects.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}
         </motion.div>
       </div>
     </section>

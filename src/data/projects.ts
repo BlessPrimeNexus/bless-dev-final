@@ -11,6 +11,9 @@ export type Project = {
   features?: L[];
   url?: string;
   icon?: string;
+  tagline?: L;
+  version?: string;
+  screenshots?: { src: string; alt: L }[]; // captures d'écran affichées sur la carte et dans la galerie
   screenshot?: string; // ex. "/apps/shots/litora-1.jpg" : s'affiche automatiquement dans la carte
   hue: number; // teinte du visuel de remplacement
   featured?: boolean;
@@ -152,19 +155,38 @@ export const projects: Project[] = [
     icon: "/apps/litora.png",
     name: "LITORA",
     category: { fr: "Lecture & publication", en: "Reading & publishing" },
+    tagline: { fr: "Read. Write. Connect.", en: "Read. Write. Connect." },
+    version: "1.0.0 (1)",
     status: "tbd",
     hue: 185,
+    screenshots: [
+      { src: "/apps/shots/litora-01-accueil.jpg", alt: { fr: "Accueil : recherche, genres, livre à la une et reprise de lecture", en: "Home: search, genres, featured book and resume reading" } },
+      { src: "/apps/shots/litora-02-decouvrir.jpg", alt: { fr: "Découvrir : genres, populaires, nouveautés et bibliothèque libre", en: "Discover: genres, popular, new releases and free library" } },
+      { src: "/apps/shots/litora-03-tendances.jpg", alt: { fr: "Tendances littéraires et nouveaux livres", en: "Literary trends and new books" } },
+      { src: "/apps/shots/litora-04-profil.jpg", alt: { fr: "Profil : rôles auteur et lecteur, à propos, abonnés et abonnements", en: "Profile: author and reader roles, about, followers and following" } },
+      { src: "/apps/shots/litora-05-espace-auteur.jpg", alt: { fr: "Espace auteur et onglets Livres, Publications, Lectures et Collections", en: "Author space and Books, Posts, Reads and Collections tabs" } },
+      { src: "/apps/shots/litora-06-a-propos.jpg", alt: { fr: "À propos de LITORA : Read. Write. Connect.", en: "About LITORA: Read. Write. Connect." } },
+      { src: "/apps/shots/litora-07-fonctionnalites.jpg", alt: { fr: "Lire, publier, découvrir, échanger, suivre et protéger", en: "Read, publish, discover, interact, track and protect" } },
+      { src: "/apps/shots/litora-08-parametres.jpg", alt: { fr: "Paramètres : notifications, aide et informations, compte", en: "Settings: notifications, help and information, account" } },
+      { src: "/apps/shots/litora-09-confidentialite.jpg", alt: { fr: "Politique de confidentialité", en: "Privacy policy" } },
+      { src: "/apps/shots/litora-10-securite-droits.jpg", alt: { fr: "Sécurité, droits des utilisateurs et protection des mineurs", en: "Security, user rights and protection of minors" } },
+      { src: "/apps/shots/litora-11-mayelia.jpg", alt: { fr: "Édité par Mayelia", en: "Published by Mayelia" } },
+    ],
     description: {
-      fr: "LITORA est une plateforme sociale de lecture et de publication. Lisez des histoires, publiez vos propres livres chapitre par chapitre et rejoignez une communauté de lecteurs et d'auteurs.",
-      en: "LITORA is a social reading and publishing platform. Read stories, publish your own books chapter by chapter and join a community of readers and authors.",
+      fr: "LITORA est une plateforme sociale de lecture et de publication, éditée par Mayelia. Lisez des histoires, publiez vos propres livres chapitre par chapitre et rejoignez une communauté de lecteurs et d'auteurs. L'accueil réunit la recherche, les genres, un livre à la une, la reprise de lecture, les tendances littéraires et les nouveaux livres. Une bibliothèque libre propose des romans, de l'histoire et des documentaires du domaine public, à lire gratuitement. Chaque membre dispose d'un profil de lecteur et d'auteur, avec abonnés, abonnements, collections et un espace auteur pour publier.",
+      en: "LITORA is a social reading and publishing platform, published by Mayelia. Read stories, publish your own books chapter by chapter and join a community of readers and authors. The home screen brings together search, genres, a featured book, resume reading, literary trends and new books. A free library offers novels, history and documentaries from the public domain, free to read. Every member has a reader and author profile, with followers, following, collections and an author space to publish.",
     },
     features: [
-      { fr: "Lecteur confortable : taille, police et thème au choix, reprise automatique et lecture hors ligne", en: "Comfortable reader: size, font and theme of your choice, automatic resume and offline reading" },
-      { fr: "Publication : éditeur intégré, ou import d'un EPUB ou d'un PDF vérifié avant publication", en: "Publishing: built-in editor, or import of an EPUB or a checked PDF before publication" },
-      { fr: "Découverte par genres, tendances, recommandations et recherche", en: "Discovery by genre, trends, recommendations and search" },
-      { fr: "Échanges : abonnement aux auteurs, commentaires et réactions", en: "Interaction: follow authors, comment and react" },
-      { fr: "Suivi de votre bibliothèque, de vos collections et de votre progression", en: "Track your library, collections and progress" },
-      { fr: "Signalements, blocage et règles claires pour un espace sûr et respectueux des droits d'auteur", en: "Reporting, blocking and clear rules for a safe space that respects authors' rights" },
+      { fr: "Lire : lecteur confortable avec taille, police et thème au choix, reprise automatique et lecture hors ligne", en: "Read: comfortable reader with size, font and theme of your choice, automatic resume and offline reading" },
+      { fr: "Publier : éditeur soigné, ou import d'un EPUB ou d'un PDF vérifié avant publication, chapitre par chapitre", en: "Publish: polished editor, or import of an EPUB or a checked PDF before publication, chapter by chapter" },
+      { fr: "Découvrir : genres (littérature africaine, action, spiritualité, jeunesse, biographie, éducation, histoire, poésie), populaires, nouveautés, tendances et recherche par titre, auteur ou série", en: "Discover: genres (African literature, action, spirituality, youth, biography, education, history, poetry), popular, new releases, trends and search by title, author or series" },
+      { fr: "Bibliothèque libre : romans, histoire et documentaires du domaine public, à lire gratuitement", en: "Free library: novels, history and documentaries from the public domain, free to read" },
+      { fr: "Échanger : abonnement aux auteurs, commentaires, réactions et messages", en: "Interact: follow authors, comment, react and send messages" },
+      { fr: "Suivre : bibliothèque, collections, progression et statistiques de lecture", en: "Track: library, collections, progress and reading statistics" },
+      { fr: "Profil : rôles auteur et lecteur, abonnés, abonnements et espace auteur avec onglets Livres, Publications, Lectures et Collections", en: "Profile: author and reader roles, followers, following and an author space with Books, Posts, Reads and Collections tabs" },
+      { fr: "Protéger : signalements, blocage, règles de la communauté, conditions de publication et respect des droits d'auteur", en: "Protect: reporting, blocking, community rules, publication terms and respect for authors' rights" },
+      { fr: "Protection des mineurs : les contenus signalés 18+ sont masqués lorsque l'année de naissance indiquée correspond à un mineur", en: "Protection of minors: content flagged 18+ is hidden when the stated birth year corresponds to a minor" },
+      { fr: "Paramètres : thème, langue, profil privé, comptes bloqués et notifications internes (nouvel abonné, commentaire, réponse, réaction, mention, actualité, récompense)", en: "Settings: theme, language, private profile, blocked accounts and in-app notifications (new follower, comment, reply, reaction, mention, news, reward)" },
     ],
   },
 ];

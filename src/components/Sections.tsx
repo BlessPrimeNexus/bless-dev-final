@@ -47,8 +47,8 @@ export function Skills() {
             <div className="relative mt-[56px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
               <ul className="marquee flex gap-[19px] py-2">
                 {loop.map((tl, i) => (
-                  <li key={`${tl.name}-${i}`} title={tl.name} className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-[6px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">
-                    <svg role="img" aria-label={tl.name} width="24" height="24" viewBox="0 0 24 24" fill={tl.color}><path d={tl.d} /></svg>
+                  <li key={`${tl.name}-${i}`} title={tl.name} className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[6px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">
+                    <svg role="img" aria-label={tl.name} style={{ width: 24, height: 24, display: "block", flexShrink: 0 }} viewBox="0 0 24 24"><path d={tl.d} fill={tl.color} /></svg>
                   </li>
                 ))}
               </ul>
