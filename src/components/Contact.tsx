@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Check, Copy, Facebook, Instagram, Mail, MessageCircle, Send, Youtube } from "lucide-react";
+import { Check, Copy, Facebook, Instagram, Mail, MessageCircle, Megaphone, Send, Youtube } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
 import { site } from "@/data/site";
@@ -12,6 +12,20 @@ export const socials = [
   { name: "YouTube", href: site.social.youtube, Icon: Youtube },
 ];
 
+function Row({ Icon, label, children, href }: { Icon: typeof Mail; label: string; children: React.ReactNode; href?: string }) {
+  const inner = (
+    <>
+      <span className="grid h-[42px] w-[42px] shrink-0 place-items-center border border-line bg-card"><Icon size={15} strokeWidth={1.6} /></span>
+      <span className="min-w-0"><span className="block text-[6.5px] font-semibold uppercase tracking-[0.12em] text-muted">{label}</span><span className="mt-1 block break-all text-[12px] font-medium">{children}</span></span>
+    </>
+  );
+  return href ? (
+    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="flex items-center gap-4 transition-opacity hover:opacity-70">{inner}</a>
+  ) : (
+    <div className="flex items-center gap-4">{inner}</div>
+  );
+}
+
 export function Contact() {
   const { t } = useApp();
   const c = t.contact;
@@ -20,51 +34,40 @@ export function Contact() {
     try { await navigator.clipboard.writeText(site.whatsappChannelId); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
   };
   return (
-    <section id="contact" className="relative mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-24">
-      <Sparkle className="absolute left-4 top-12" size={14} />
-      <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
+    <section id="contact" className="relative pb-[90px]">
+      <Sparkle className="absolute left-5 top-10" size={14} />
+      <div className="mx-auto w-full max-w-[640px] px-5">
         <Reveal>
-          <p className="label">{c.kicker}</p>
-          <h2 className="mt-5 text-[34px] font-bold leading-[1.05] tracking-[-0.03em] md:text-[56px]">
-            {c.title} <span className="serif-i font-normal tracking-normal">{c.titleI}</span>
-          </h2>
-          <p className="mt-6 max-w-md text-[15px] leading-[1.75] text-muted">{c.text}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col">
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><MessageCircle size={15} />{t.cta.whatsapp}</a>
-            <a href={`mailto:${site.email}`} className="btn btn-outline"><Mail size={15} />{t.cta.email}</a>
-          </div>
+          <p className="text-[8px] font-semibold uppercase tracking-[0.14em]" style={{ color: "var(--navy)" }}>{c.kicker}</p>
+          <h2 className="serif mt-5 text-[27px] leading-[32px]">{c.t1} <span className="serif-i">{c.t2}</span></h2>
+          <p className="mt-6 text-[10.5px] leading-[17px] text-muted">{c.text}</p>
         </Reveal>
 
-        <Reveal delay={0.1}>
-          <div className="mt-12 space-y-4 lg:mt-0">
-            <a href={`mailto:${site.email}`} className="card flex items-center gap-4 p-5 transition-colors hover:border-fg">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-bg"><Mail size={17} /></span>
-              <span className="min-w-0"><span className="label block">{c.email}</span><span className="mt-1 block break-all text-[15px] font-medium">{site.email}</span></span>
-            </a>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="card flex items-center gap-4 p-5 transition-colors hover:border-fg">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-bg"><MessageCircle size={17} /></span>
-              <span className="min-w-0"><span className="label block">{c.wa}</span><span className="mt-1 block text-[15px] font-medium">+243 822 993 775</span></span>
-            </a>
-            <div className="card p-5">
-              <p className="label">{c.channel}</p>
-              <div className="mt-3 flex items-center justify-between gap-3">
-                <code className="break-all text-[12.5px] text-muted">{site.whatsappChannelId}</code>
-                <button onClick={copy} className="btn btn-outline !h-9 !px-3 !text-[10px]">{copied ? <Check size={13} /> : <Copy size={13} />}{copied ? c.copied : c.copy}</button>
-              </div>
-            </div>
-            <div className="card p-5">
-              <p className="label mb-4">{c.social}</p>
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {socials.map(({ name, href, Icon }) => (
-                  <li key={name}>
-                    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={name} className="flex h-11 items-center justify-center gap-2 rounded-md border border-line text-[12px] font-medium hover:border-fg">
-                      <Icon size={15} />{name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        <Reveal delay={0.08}>
+          <div className="mt-10 space-y-6">
+            <Row Icon={Mail} label={c.email} href={`mailto:${site.email}`}>{site.email}</Row>
+            <Row Icon={MessageCircle} label={c.wa} href={site.whatsapp}>+243 822 993 775</Row>
+            <div className="flex items-center gap-4">
+              <span className="grid h-[42px] w-[42px] shrink-0 place-items-center border border-line bg-card"><Megaphone size={15} strokeWidth={1.6} /></span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[6.5px] font-semibold uppercase tracking-[0.12em] text-muted">{c.channel}</span>
+                <span className="mt-1 block break-all text-[11px] font-medium text-body">{site.whatsappChannelId}</span>
+              </span>
+              <button onClick={copy} className="btn btn-outline !h-8 !px-3 !text-[9px]">{copied ? <Check size={12} /> : <Copy size={12} />}{copied ? c.copied : c.copy}</button>
             </div>
           </div>
+          <div className="mt-10 flex flex-col gap-4">
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><MessageCircle size={14} />{t.cta.whatsapp}</a>
+            <a href={`mailto:${site.email}`} className="btn btn-outline"><Mail size={14} />{t.cta.email}</a>
+          </div>
+          <p className="label mb-3 mt-10">{c.social}</p>
+          <ul className="grid grid-cols-2 gap-3">
+            {socials.map(({ name, href, Icon }) => (
+              <li key={name}>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="flex h-[42px] items-center gap-2.5 border border-line bg-card px-3.5 text-[10px] font-semibold uppercase tracking-[0.08em] transition-colors hover:border-fg"><Icon size={13} strokeWidth={1.7} />{name}</a>
+              </li>
+            ))}
+          </ul>
         </Reveal>
       </div>
     </section>

@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { site } from "@/data/site";
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 const description = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES. Made in DR Congo. Built for the world.";
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", url: site.url, siteName: site.name, title: "Bless Dev — Software Engineer, Founder & Digital Creator", description, locale: "fr_FR", alternateLocale: ["en_US"] },
   twitter: { card: "summary_large_image", title: "Bless Dev", description },
 };
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f6f4ef" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f11" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f6f3" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f11" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const themeScript = `try{var t=localStorage.getItem('bd-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 

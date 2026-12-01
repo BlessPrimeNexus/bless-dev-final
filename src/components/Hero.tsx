@@ -1,79 +1,96 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
 export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
   const { t } = useApp();
-  const reduce = useReducedMotion();
   const h = t.hero;
-  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 22 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
+  const reduce = useReducedMotion();
+  const [mobile, setMobile] = useState<boolean | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const on = () => setMobile(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  // Animation du template : la carte photo arrive de la droite et se centre au fil du défilement.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
+  const shift = mobile && !reduce ? 190 : 0;
+  const x = useTransform(scrollYProgress, [0, 1], [shift, 0]);
+
+  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
 
   return (
-    <section id="top" className="grid-bg relative overflow-hidden pt-[72px]">
-      <div className="mx-auto max-w-6xl px-5 pb-16 pt-8 md:px-10 md:pb-24 md:pt-16 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
+    <section id="top" className="grid-bg relative overflow-x-clip pb-[90px] pt-[142px] lg:pb-[120px]">
+      <div className="mx-auto max-w-[1120px] px-5 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-10">
         <div>
-          <motion.span {...up(0.05)} className="inline-flex items-center gap-2 rounded-md border border-line bg-card px-3 py-2 text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{h.badge}
+          <motion.span {...up(0.05)} className="inline-flex h-5 items-center gap-2 rounded bg-chip px-3 text-[9px] font-semibold uppercase tracking-[0.07em] text-[#55555b]">
+            <span className="h-[6px] w-[6px] rounded-full bg-[#0f9d78]" />{h.badge}
           </motion.span>
 
-          <motion.h1 {...up(0.15)} className="mt-7 text-[40px] font-bold leading-[1.02] tracking-[-0.03em] md:text-[64px] lg:text-[72px]">
-            {h.t1} <span className="serif-i font-normal tracking-normal">{h.t1i}</span>
-            <br />
-            <span className="serif-i font-normal tracking-normal">{h.t2}</span> {h.t2i}
-            <br />
-            <span className="serif-i font-normal tracking-normal">{h.t3i}</span>
+          <motion.h1 {...up(0.15)} className="mt-[34px] text-[26px] font-bold leading-[34px] tracking-[-0.02em] lg:text-[52px] lg:leading-[1.14]">
+            {h.h.map(([txt, ital], i) => (
+              ital ? <span key={i} className="serif-i text-[1.17em] font-normal tracking-normal" style={{ lineHeight: 0 }}>{txt} </span> : <span key={i}>{txt} </span>
+            ))}
+            <span aria-hidden="true">.</span>
           </motion.h1>
 
-          <motion.p {...up(0.25)} className="mt-6 max-w-md text-[15.5px] leading-[1.65] text-muted">{h.text}</motion.p>
+          <motion.p {...up(0.25)} className="mt-8 max-w-[480px] text-[13px] leading-[21px] text-body lg:text-[15px] lg:leading-[1.7]">{h.text}</motion.p>
+          <motion.p {...up(0.3)} className="mt-3.5 text-[8px] font-semibold uppercase tracking-[0.22em] text-fg">{h.slogan}</motion.p>
 
-          <motion.div {...up(0.35)} className="mt-8 flex flex-col gap-3">
+          <motion.div {...up(0.35)} className="mt-10 flex max-w-[480px] flex-col gap-4">
             <a href="#projects" className="btn btn-dark">{t.cta.explore}</a>
-            <a href="#contact" className="btn btn-outline">{t.cta.contact}</a>
+            <a href="#contact" className="btn btn-outline !h-[46px]">{t.cta.contact}</a>
           </motion.div>
 
-          <motion.dl {...up(0.45)} className="mt-10 grid grid-cols-2 gap-6 md:max-w-md">
-            <div>
-              <dt className="label leading-relaxed">{h.stat1}</dt>
-              <dd className="mt-2 flex items-baseline gap-1.5">
-                <span className="serif-i text-[30px] leading-none">{h.stat1v}</span>
-                <span className="text-[11px] text-muted">{h.stat1s}</span>
-              </dd>
-            </div>
-            <div>
-              <dt className="label leading-relaxed">{h.stat2}</dt>
-              <dd className="mt-2 flex items-baseline gap-1.5">
-                <span className="serif-i text-[30px] leading-none">{h.stat2v}</span>
-                <span className="text-[11px] text-muted">{h.stat2s}</span>
-              </dd>
-            </div>
+          <motion.dl {...up(0.45)} className="mt-16 grid max-w-[480px] grid-cols-2 gap-6">
+            {[[h.s1l, h.s1v, h.s1s], [h.s2l, h.s2v, h.s2s]].map(([l, v, s]) => (
+              <div key={l}>
+                <dt className="label !opacity-70">{l}</dt>
+                <dd className="mt-2 flex flex-wrap items-baseline gap-1.5">
+                  <span className="serif text-[28px] leading-none" style={{ color: "var(--navy)" }}>{v}</span>
+                  <span className="text-[9px] text-muted">{s}</span>
+                </dd>
+              </div>
+            ))}
           </motion.dl>
         </div>
 
-        <motion.div {...up(0.3)} className="relative mt-14 lg:mt-0">
-          <span className="floaty absolute -top-4 right-4 z-10 rounded-md bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111] shadow-md md:right-8">{h.tagTop}</span>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[#c9663b]">
-            {hasPortrait ? (
-              <Image src="/images/portrait.jpg" alt="Blessing Lusakumunu — Bless Dev" fill priority sizes="(max-width:768px) 92vw, 520px" className="object-cover object-top" />
-            ) : (
-              <div className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
-                <span className="serif text-8xl">BD</span>
-                <span className="label !text-white/80">{h.portrait}</span>
+        {/* Carte photo */}
+        <div ref={ref} className="relative mt-[60px] pb-6 lg:mt-0">
+          <motion.div style={{ x }} className="relative">
+            <span className="absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
+            <div className="rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.35)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
+                {hasPortrait ? (
+                  <Image src="/images/portrait.jpg" alt="Blessing Lusakumunu — Bless Dev" fill priority sizes="(max-width:1023px) 90vw, 520px" className="object-cover object-top" />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
+                    <span className="serif text-8xl">BD</span>
+                    <span className="label !text-white/80">{h.portrait}</span>
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          <span className="floaty absolute bottom-[88px] left-4 z-10 rounded-md bg-white px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#111] shadow-md">{h.tagBottom}</span>
-          <div className="absolute -bottom-5 left-4 right-4 flex items-center gap-4 rounded-md bg-[#111] px-5 py-4 text-white shadow-2xl md:left-8 md:right-8">
-            <div className="min-w-0">
-              <p className="text-[9.5px] uppercase tracking-[0.16em] text-white/60">{h.cardLabel}</p>
-              <p className="serif mt-1 text-[30px] leading-none">{h.cardValue}</p>
             </div>
-            <span className="h-10 w-px bg-white/20" />
-            <p className="text-[10.5px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/90">{h.cardSub}</p>
-          </div>
-          <Sparkle className="absolute -right-2 top-[42%] hidden md:block" size={20} />
-        </motion.div>
+            <span className="absolute bottom-[48px] left-[-20px] z-20 flex h-[27px] items-center bg-white pl-[29px] pr-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagBottom}</span>
+            <div className="absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-4 rounded-[3px] bg-[#131313] px-[17px] text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)]">
+              <div>
+                <p className="text-[6.5px] font-semibold uppercase tracking-[0.16em] text-white/60">{h.cardLabel}</p>
+                <p className="serif mt-1 text-[24px] leading-none">{h.cardValue}</p>
+              </div>
+              <span className="h-9 w-px bg-white/20" />
+              <p className="text-[7.5px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/90">{h.cardText}</p>
+            </div>
+          </motion.div>
+          <Sparkle className="absolute -right-1 top-[38%] hidden lg:block" size={20} />
+        </div>
       </div>
     </section>
   );

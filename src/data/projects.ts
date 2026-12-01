@@ -11,6 +11,7 @@ export type Project = {
   features?: L[];
   url?: string;
   icon?: string;
+  screenshot?: string; // ex. "/apps/shots/litora-1.jpg" : s'affiche automatiquement dans la carte
   hue: number; // teinte du visuel de remplacement
   featured?: boolean;
 };
