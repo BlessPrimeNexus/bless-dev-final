@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
 import { site } from "@/data/site";
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 const description = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES. Made in DR Congo. Built for the world.";
