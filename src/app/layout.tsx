@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   keywords: ["Bless Dev", "Blessing Lusakumunu", "MAYELIA TECHNOLOGIES", "Bless Prime Nexus", "software engineer", "développeur Android", "Next.js", "RD Congo"],
   authors: [{ name: site.owner }],
   alternates: { canonical: "/" },
+  verification: { google: "E6ksjCyMbMg9iqmxc2iQyDtkyF-z9jcTP61vfNSwNJA" },
   openGraph: {
     type: "website",
     url: site.url,
