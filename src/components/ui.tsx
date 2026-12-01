@@ -23,9 +23,9 @@ export function Sparkle({ className = "", size = 18 }: { className?: string; siz
 }
 
 // Logo : deux chevrons orange reliés par une barre (proportions 45 × 30 px, comme le template).
-export function Logo() {
+export function Logo({ size = 30 }: { size?: number }) {
   return (
-    <svg aria-hidden width="45" height="30" viewBox="0 0 90 60" className="shrink-0">
+    <svg aria-hidden width={size * 1.5} height={size} viewBox="0 0 90 60" className="shrink-0">
       <defs>
         <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffb21f" />
