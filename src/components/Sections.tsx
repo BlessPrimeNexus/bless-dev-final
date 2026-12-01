@@ -3,6 +3,7 @@ import { Gauge, LayoutGrid, Handshake, Globe, Smartphone, Code2, Layers, Plug, W
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
 import { site } from "@/data/site";
+import { techLogos } from "@/data/techLogos";
 
 const col = "mx-auto w-full max-w-[640px] px-5";
 
@@ -29,13 +30,12 @@ export function About() {
   );
 }
 
-const techs = ["Next.js", "React", "TypeScript", "Tailwind", "Framer Motion", "Android", "Vercel"];
 const vIcons = { perf: Gauge, ux: LayoutGrid, clarity: Handshake } as const;
 
 export function Skills() {
   const { t } = useApp();
   const s = t.tech;
-  const loop = [...techs, ...techs];
+  const loop = [...techLogos, ...techLogos];
   return (
     <section id="skills" className="pb-[90px]">
       <div className={`${col} space-y-8`}>
@@ -46,8 +46,10 @@ export function Skills() {
             <p className="mt-3 max-w-[260px] text-[9.5px] leading-[15px] text-muted">{s.sub}</p>
             <div className="relative mt-[56px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
               <ul className="marquee flex gap-[19px] py-2">
-                {loop.map((n, i) => (
-                  <li key={`${n}-${i}`} className="grid h-[48px] w-[58px] shrink-0 place-items-center rounded-[6px] border border-line bg-white text-center text-[7.5px] font-bold leading-tight text-[#222] shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">{n}</li>
+                {loop.map((tl, i) => (
+                  <li key={`${tl.name}-${i}`} title={tl.name} className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-[6px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">
+                    <svg role="img" aria-label={tl.name} width="24" height="24" viewBox="0 0 24 24" fill={tl.color}><path d={tl.d} /></svg>
+                  </li>
                 ))}
               </ul>
             </div>

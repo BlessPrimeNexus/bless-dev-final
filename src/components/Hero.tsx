@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
@@ -22,8 +22,10 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
   // Animation du template : la carte photo arrive de la droite et se centre au fil du défilement.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
+  // Lissage par ressort : la photo glisse sans à-coups, même quand le défilement du téléphone est saccadé.
+  const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 22, mass: 0.5, restDelta: 0.0005 });
   const shift = mobile && !reduce ? 190 : 0;
-  const x = useTransform(scrollYProgress, [0, 1], [shift, 0]);
+  const x = useTransform(smooth, [0, 1], [shift, 0]);
 
   const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
 
@@ -65,7 +67,7 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
 
         {/* Carte photo */}
         <div ref={ref} className="relative mt-[60px] pb-6 lg:mt-0">
-          <motion.div style={{ x }} className="relative">
+          <motion.div style={{ x, willChange: "transform" }} className="relative">
             <span className="absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
             <div className="rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.35)]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
