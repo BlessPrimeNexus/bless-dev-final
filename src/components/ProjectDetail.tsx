@@ -79,8 +79,12 @@ export function ProjectDetail({ slug }: { slug: string }) {
         </div>
 
         <aside className="card h-fit min-w-0 p-6">
-          <p className="label mb-3">{t.projects.statusLabel}</p>
-          <StatusBadge s={p.status} />
+          {p.status !== "tbd" && (
+            <>
+              <p className="label mb-3">{t.projects.statusLabel}</p>
+              <StatusBadge s={p.status} />
+            </>
+          )}
           {p.version && <p className="mt-4 text-[11px] text-muted">{t.projects.version} {p.version}</p>}
           {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-dark mt-6 w-full">{t.cta.visit} <ArrowUpRight size={13} /></a>
             : <Link href="/#contact" className="btn btn-dark mt-6 w-full">{t.cta.contact}</Link>}
