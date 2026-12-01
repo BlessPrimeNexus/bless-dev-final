@@ -11,7 +11,7 @@ export function About() {
   const { t } = useApp();
   const a = t.about;
   return (
-    <section id="about" className="pb-12 pt-[10px]">
+    <section id="about" className="pb-10 pt-[10px]">
       <Reveal className="mb-14 text-center">
         <p className="text-[8px] font-semibold uppercase tracking-[0.16em] text-fg">{a.kicker}</p>
       </Reveal>
@@ -37,7 +37,7 @@ export function Skills() {
   const s = t.tech;
   const loop = [...techLogos, ...techLogos];
   return (
-    <section id="skills" className="pb-[90px]">
+    <section id="skills" className="pb-[72px]">
       <div className={`${col} space-y-8`}>
         <Reveal>
           <div className="card p-[38px]">
@@ -89,7 +89,7 @@ export function Mayelia() {
   const { t } = useApp();
   const m = t.mayelia;
   return (
-    <section id="mayelia" className="py-[90px]">
+    <section id="mayelia" className="py-[72px]">
       <div className={col}>
         <Reveal>
           <p className="label mb-6 text-center">{m.kicker}</p>
@@ -119,7 +119,7 @@ const sIcons = [Globe, Smartphone, Code2, Layers, Plug, Wrench];
 export function Services() {
   const { t } = useApp();
   return (
-    <section id="services" className="pb-[90px]">
+    <section id="services" className="pb-[72px]">
       <div className={col}>
         <Reveal className="mb-8">
           <p className="label">{t.services.kicker}</p>

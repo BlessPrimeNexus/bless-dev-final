@@ -34,7 +34,7 @@ export function Contact() {
     try { await navigator.clipboard.writeText(site.whatsappChannelId); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
   };
   return (
-    <section id="contact" className="relative pb-[90px]">
+    <section id="contact" className="relative pb-[72px]">
       <Sparkle className="absolute left-5 top-10" size={14} />
       <div className="mx-auto w-full max-w-[640px] px-5">
         <Reveal>

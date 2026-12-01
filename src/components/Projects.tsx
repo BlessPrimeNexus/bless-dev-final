@@ -134,7 +134,7 @@ export function Projects() {
 
   const pr = t.projects;
   return (
-    <section id="projects" className="relative overflow-hidden bg-bg py-[80px] md:py-[110px]">
+    <section id="projects" className="relative overflow-hidden bg-bg py-[64px] md:py-[88px]">
       <Sparkle className="absolute left-[9%] top-[8%]" size={16} />
       <Sparkle className="absolute right-[10%] top-[14%]" size={14} />
       <div className="mx-auto max-w-[1120px] px-5 lg:px-10">

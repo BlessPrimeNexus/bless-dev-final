@@ -12,6 +12,9 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 
 const description = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES. Made in DR Congo. Built for the world.";
 
+const shareDescription = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES.";
+const shareImage = { url: "/og.jpg", width: 1200, height: 630, alt: "Bless Dev — Software Engineer, Founder & Digital Creator" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: "Bless Dev — Software Engineer, Founder & Digital Creator", template: "%s | Bless Dev" },
@@ -19,8 +22,22 @@ export const metadata: Metadata = {
   keywords: ["Bless Dev", "Blessing Lusakumunu", "MAYELIA TECHNOLOGIES", "Bless Prime Nexus", "software engineer", "développeur Android", "Next.js", "RD Congo"],
   authors: [{ name: site.owner }],
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: site.url, siteName: site.name, title: "Bless Dev — Software Engineer, Founder & Digital Creator", description, locale: "fr_FR", alternateLocale: ["en_US"] },
-  twitter: { card: "summary_large_image", title: "Bless Dev", description },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.name,
+    title: "Bless Dev — Software Engineer, Founder & Digital Creator",
+    description: shareDescription,
+    locale: "fr_FR",
+    alternateLocale: ["en_US"],
+    images: [shareImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bless Dev — Software Engineer, Founder & Digital Creator",
+    description: shareDescription,
+    images: ["/og.jpg"],
+  },
 };
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f6f3" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f11" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
 
