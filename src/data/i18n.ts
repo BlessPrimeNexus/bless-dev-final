@@ -43,6 +43,7 @@ const fr = {
     disclaimer: "Medi Reminder est un outil d'aide au suivi et ne remplace pas l'avis d'un professionnel de santé.",
     soon: "Les captures d'écran et la présentation détaillée seront ajoutées prochainement.",
     screenshot: "Capture à venir",
+    prev: "Précédent", next: "Suivant",
     gallery: "Aperçu de l'application", version: "Version", close: "Fermer", enlarge: "Agrandir la capture",
   },
   mayelia: {
@@ -117,6 +118,7 @@ const en: Dict = {
     disclaimer: "Medi Reminder is a tracking aid and does not replace the advice of a healthcare professional.",
     soon: "Screenshots and a detailed presentation will be added soon.",
     screenshot: "Screenshot coming soon",
+    prev: "Previous", next: "Next",
     gallery: "App preview", version: "Version", close: "Close", enlarge: "Enlarge screenshot",
   },
   mayelia: {

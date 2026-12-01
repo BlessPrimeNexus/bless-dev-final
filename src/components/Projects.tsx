@@ -1,9 +1,9 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { useReducedMotion } from "framer-motion";
 import { projects, type Project, type Status } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
@@ -17,7 +17,7 @@ export function Visual({ p, className = "" }: { p: Project; className?: string }
       ) : p.icon ? (
         <Image src={p.icon} alt={`Icône ${p.name}`} width={88} height={88} className="relative rounded-[20px] shadow-2xl" />
       ) : (
-        <span className="serif relative text-7xl text-white/95">{p.name.slice(0, 2).toUpperCase()}</span>
+        <span className="serif relative text-7xl text-fg">{p.name.slice(0, 2).toUpperCase()}</span>
       )}
     </div>
   );
@@ -27,7 +27,7 @@ export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" |
   const { t } = useApp();
   const dot = s === "available" ? "bg-emerald-500" : s === "dev" ? "bg-amber-500" : "bg-zinc-400";
   return (
-    <span className={`inline-flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.13em] ${tone === "dark" ? "text-white/80" : "text-fg"}`}>
+    <span className={`inline-flex items-center gap-2 text-[8px] font-semibold uppercase tracking-[0.13em] ${tone === "dark" ? "text-fg" : "text-fg"}`}>
       <span className={`h-[6px] w-[6px] rounded-full ${dot}`} />{t.projects.status[s]}
     </span>
   );
@@ -38,7 +38,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
   const shot = p.screenshots?.[0];
   return (
     <Link href={`/projets/${p.slug}`} aria-label={`${t.cta.discover} : ${p.name}`}
-      className="group relative flex w-[min(80vw,340px)] shrink-0 flex-col overflow-hidden rounded-[22px] border border-white/[0.09] bg-gradient-to-b from-[#1d1d22] to-[#121215] shadow-[0_30px_60px_-30px_rgba(0,0,0,.95)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-white/20 hover:shadow-[0_40px_80px_-30px_rgba(120,110,255,.35)]">
+      className="group relative flex w-[min(80vw,340px)] shrink-0 flex-col overflow-hidden rounded-[22px] border border-line bg-gradient-to-b from-card to-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,.95)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-muted hover:shadow-[0_40px_80px_-30px_rgba(120,110,255,.35)]">
       {/* Média */}
       <div className="relative m-2.5 overflow-hidden rounded-[14px] bg-black aspect-[4/3]">
         {shot ? (
@@ -48,23 +48,23 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
         <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-white/85 backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
-        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur">
+        <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
           <span className={`h-[6px] w-[6px] rounded-full ${p.status === "available" ? "bg-emerald-400" : p.status === "dev" ? "bg-amber-400" : "bg-zinc-400"}`} />
           {t.projects.status[p.status]}
         </span>
-        {!shot && <span className="absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-white/75">{t.projects.screenshot}</span>}
+        {!shot && <span className="absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-white/80">{t.projects.screenshot}</span>}
       </div>
 
       {/* Texte */}
       <div className="flex flex-1 flex-col px-5 pb-5 pt-3">
-        <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[#a9a9b3]">{p.category[lang]}</p>
-        <h3 className="serif mt-2 text-[26px] leading-[1.05] text-white">{p.name}</h3>
-        {p.tagline && <p className="serif-i mt-1.5 text-[14px] !text-[#b9c3ff]">{p.tagline[lang]}</p>}
-        <p className="mt-3 line-clamp-3 text-[11px] leading-[17px] text-[#9a9aa3]">{p.description[lang]}</p>
+        <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">{p.category[lang]}</p>
+        <h3 className="serif mt-2 text-[26px] leading-[1.05] text-fg">{p.name}</h3>
+        {p.tagline && <p className="serif-i mt-1.5 text-[14px] !text-navy">{p.tagline[lang]}</p>}
+        <p className="mt-3 line-clamp-3 text-[11px] leading-[17px] text-muted">{p.description[lang]}</p>
 
-        <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4 mt-5">
-          <span className="text-[9px] font-medium text-[#8c8c96]">{p.version ? `v${p.version}` : t.cta.discover}</span>
-          <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 text-white transition-all duration-300 group-hover:border-transparent group-hover:bg-[#f26b1d]">
+        <div className="mt-auto flex items-center justify-between border-t border-line pt-4 mt-5">
+          <span className="text-[9px] font-medium text-muted">{p.version ? `v${p.version}` : t.cta.discover}</span>
+          <span className="grid h-9 w-9 place-items-center rounded-full border border-line text-fg transition-all duration-300 group-hover:border-transparent group-hover:bg-[#f26b1d] group-hover:text-white">
             <ArrowUpRight size={15} className="transition-transform duration-300 group-hover:translate-x-px group-hover:-translate-y-px" />
           </span>
         </div>
@@ -73,65 +73,102 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
   );
 }
 
-function Intro() {
-  const { t } = useApp();
-  const p = t.projects;
-  return (
-    <div className="w-[min(82vw,340px)] shrink-0">
-      <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-[#c9c9d0]">{p.kicker}</p>
-      <h2 className="serif mt-7 text-[24px] leading-[30px] text-white">
-        {p.t1} <span className="italic text-[#b9b9c2]">{p.t2}</span>
-      </h2>
-      <p className="mt-6 text-[10px] leading-[16px] text-[#8d8d93]">{p.sub}</p>
-    </div>
-  );
-}
-
-// Défilement horizontal épinglé : en descendant, les projets défilent de droite à gauche (comme le template).
 export function Projects() {
+  const { t } = useApp();
   const reduce = useReducedMotion();
-  const wrap = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  const [maxX, setMaxX] = useState(0);
-  const [vh, setVh] = useState(800);
+  const raf = useRef<number | null>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const [index, setIndex] = useState(0);
+  const [progress, setProgress] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const n = projects.length;
+
+  const sync = useCallback(() => {
+    const el = track.current;
+    if (!el) return;
+    const max = el.scrollWidth - el.clientWidth;
+    const pr = max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0;
+    setProgress(pr);
+    setIndex(Math.round(pr * (n - 1)));
+  }, [n]);
+
+  const onScroll = () => {
+    if (raf.current !== null) return;
+    raf.current = requestAnimationFrame(() => { raf.current = null; sync(); });
+  };
 
   useEffect(() => {
-    const measure = () => {
-      if (!track.current) return;
-      setMaxX(Math.max(0, track.current.scrollWidth - window.innerWidth));
-      setVh(window.innerHeight);
-    };
-    measure();
-    window.addEventListener("resize", measure);
-    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
-    if (ro && track.current) ro.observe(track.current);
-    return () => { window.removeEventListener("resize", measure); ro?.disconnect(); };
-  }, []);
+    sync();
+    window.addEventListener("resize", sync);
+    return () => { window.removeEventListener("resize", sync); if (raf.current !== null) cancelAnimationFrame(raf.current); };
+  }, [sync]);
 
-  const { scrollYProgress } = useScroll({ target: wrap, offset: ["start start", "end end"] });
-  const x = useTransform(scrollYProgress, [0, 1], [0, -maxX]);
+  const go = (dir: 1 | -1) => {
+    const el = track.current;
+    if (!el) return;
+    const first = el.children[0] as HTMLElement | undefined;
+    const step = first ? first.offsetWidth + 16 : 320;
+    el.scrollBy({ left: dir * step, behavior: reduce ? "auto" : "smooth" });
+  };
 
-  if (reduce) {
-    return (
-      <section id="projects" className="dark-section py-[90px]">
-        <div className="no-scrollbar flex snap-x snap-mandatory items-start gap-10 overflow-x-auto px-5">
-          <div className="snap-start"><Intro /></div>
-          {projects.map((p, i) => <div key={p.slug} className="snap-start"><ProjectCard p={p} index={i} /></div>)}
-        </div>
-      </section>
-    );
-  }
+  // Glisser à la souris (ordinateur). Sur téléphone, le balayage tactile natif s'applique.
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== "mouse" || !track.current) return;
+    drag.current = { x: e.clientX, left: track.current.scrollLeft, moved: false };
+    setDragging(true);
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    if (!d || !track.current) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 4) d.moved = true;
+    track.current.scrollLeft = d.left - dx;
+  };
+  const endDrag = () => { drag.current = null; setDragging(false); };
+  const onClickCapture = (e: React.MouseEvent) => { if (drag.current?.moved) { e.preventDefault(); e.stopPropagation(); } };
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+  };
 
+  const pr = t.projects;
   return (
-    <section id="projects" ref={wrap} className="dark-section relative" style={{ height: maxX > 0 ? maxX + vh : "auto" }}>
-      <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
-        <Sparkle className="absolute left-[9%] top-[22%]" size={16} />
-        <Sparkle className="absolute right-[12%] top-[30%]" size={14} />
-        <Sparkle className="absolute bottom-[16%] left-[40%]" size={18} />
-        <motion.div ref={track} style={{ x }} className="flex items-center gap-[56px] pl-5 pr-5 pt-[60px]">
-          <Intro />
-          {projects.map((p, i) => <ProjectCard key={p.slug} p={p} index={i} />)}
-        </motion.div>
+    <section id="projects" className="relative overflow-hidden bg-bg py-[80px] md:py-[110px]">
+      <Sparkle className="absolute left-[9%] top-[8%]" size={16} />
+      <Sparkle className="absolute right-[10%] top-[14%]" size={14} />
+      <div className="mx-auto max-w-[1120px] px-5 lg:px-10">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-[420px]">
+            <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">{pr.kicker}</p>
+            <h2 className="serif mt-6 text-[24px] leading-[30px] text-fg md:text-[34px] md:leading-[40px]">
+              {pr.t1} <span className="italic text-muted">{pr.t2}</span>
+            </h2>
+            <p className="mt-5 text-[10px] leading-[16px] text-muted md:text-[12px] md:leading-[19px]">{pr.sub}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <span className="mr-1 font-mono text-[11px] tracking-[0.1em] text-muted">{String(index + 1).padStart(2, "0")} <span className="text-line">/ {String(n).padStart(2, "0")}</span></span>
+            <button onClick={() => go(-1)} aria-label={pr.prev} disabled={index === 0}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:border-fg disabled:opacity-30 disabled:hover:border-line"><ArrowLeft size={16} /></button>
+            <button onClick={() => go(1)} aria-label={pr.next} disabled={index === n - 1}
+              className="grid h-11 w-11 place-items-center rounded-full border border-line text-fg transition-colors hover:border-fg disabled:opacity-30 disabled:hover:border-line"><ArrowRight size={16} /></button>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto mt-9 max-w-[1120px]">
+        <div ref={track} tabIndex={0} role="region" aria-label={pr.kicker}
+          onScroll={onScroll} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerLeave={endDrag} onClickCapture={onClickCapture} onKeyDown={onKeyDown}
+          className={`no-scrollbar flex gap-4 overflow-x-auto px-5 pb-3 pt-1 lg:px-10 ${dragging ? "cursor-grabbing select-none" : "cursor-grab snap-x snap-mandatory"}`}
+          style={{ scrollPaddingLeft: 20, WebkitOverflowScrolling: "touch", overscrollBehaviorX: "contain" }}>
+          {projects.map((p, i) => (
+            <div key={p.slug} className="snap-start"><ProjectCard p={p} index={i} /></div>
+          ))}
+          <div aria-hidden className="w-1 shrink-0" />
+        </div>
+        <div className="mx-5 mt-6 h-px bg-line lg:mx-10" aria-hidden>
+          <div className="h-px bg-[#f26b1d]" style={{ width: `${Math.max(8, progress * 100)}%`, transition: "width .25s ease-out" }} />
+        </div>
       </div>
     </section>
   );

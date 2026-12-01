@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
@@ -12,6 +12,15 @@ export function ProjectDetail({ slug }: { slug: string }) {
   const p = projects.find((x) => x.slug === slug);
   const [open, setOpen] = useState<number | null>(null);
   const shots = p?.screenshots ?? [];
+
+  // Ouvrir toujours la page projet en haut (et non à l'endroit où le lien a été cliqué).
+  useLayoutEffect(() => {
+    const html = document.documentElement;
+    const prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    html.style.scrollBehavior = prev;
+  }, [slug]);
 
   useEffect(() => {
     if (open === null) return;
@@ -27,24 +36,24 @@ export function ProjectDetail({ slug }: { slug: string }) {
   if (!p) return null;
 
   return (
-    <main className="grid-bg mx-auto min-h-screen max-w-[900px] px-5 pb-24 pt-[110px] lg:px-10">
+    <main className="grid-bg mx-auto min-h-screen w-full max-w-[900px] overflow-hidden px-5 pb-24 pt-[110px] lg:px-10">
       <Link href="/#projects" className="label inline-flex items-center gap-2"><ArrowLeft size={12} />{t.projects.back}</Link>
 
       <div className="mt-6 rounded-[14px] border border-line bg-card p-2 shadow-[0_22px_44px_-26px_rgba(0,0,0,.35)]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-[8px] md:aspect-[16/7]"><Visual p={p} className="h-full w-full" /></div>
       </div>
 
-      <div className="mt-10 grid gap-10 md:grid-cols-[1.5fr_1fr]">
-        <div>
+      <div className="mt-10 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
           <p className="label">{p.category[lang]}</p>
-          <h1 className="serif mt-3 text-[38px] leading-[1.05] md:text-[52px]">{p.name}</h1>
+          <h1 className="serif mt-3 text-[38px] leading-[1.05] [overflow-wrap:anywhere] md:text-[52px]">{p.name}</h1>
           {p.tagline && <p className="serif-i mt-2 text-[18px]">{p.tagline[lang]}</p>}
-          <p className="mt-6 text-[13px] leading-[22px] text-body">{p.description[lang]}</p>
+          <p className="mt-6 text-[13px] leading-[22px] text-body [overflow-wrap:anywhere]">{p.description[lang]}</p>
 
           {p.features && (
             <>
               <h2 className="label mb-4 mt-10">{t.projects.featuresTitle}</h2>
-              <ul className="space-y-3">{p.features.map((f) => <li key={f.fr} className="flex gap-3 text-[12px] leading-[19px]"><Check size={15} className="mt-0.5 shrink-0 text-accent" />{f[lang]}</li>)}</ul>
+              <ul className="space-y-3">{p.features.map((f) => <li key={f.fr} className="flex min-w-0 gap-3 text-[12px] leading-[19px] [overflow-wrap:anywhere]"><Check size={15} className="mt-0.5 shrink-0 text-accent" />{f[lang]}</li>)}</ul>
             </>
           )}
 
@@ -69,7 +78,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
           {!p.features && !shots.length && <p className="mt-8 rounded border border-dashed border-line p-4 text-[11px] leading-[17px] text-muted">{t.projects.soon}</p>}
         </div>
 
-        <aside className="card h-fit p-6">
+        <aside className="card h-fit min-w-0 p-6">
           <p className="label mb-3">{t.projects.statusLabel}</p>
           <StatusBadge s={p.status} />
           {p.version && <p className="mt-4 text-[11px] text-muted">{t.projects.version} {p.version}</p>}
