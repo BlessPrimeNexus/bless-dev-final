@@ -1,13 +1,6 @@
 <div align="center">
 
-<img src="public/og.jpg" alt="Bless Dev — Software Engineer, Founder & Digital Creator" width="100%" />
-
-# Bless Dev — Portfolio
-
-**Software Engineer · Founder · Digital Creator**
-
-Le portfolio officiel de **Blessing Lusakumunu (Bless Dev)**, fondateur de **MAYELIA TECHNOLOGIES**.
-Applications mobiles, sites web et solutions numériques, conçus en République démocratique du Congo.
+<img src="assets/header.svg" alt="Bless Dev — Software Engineer, Founder & Digital Creator" width="100%" />
 
 **INTELLIGENCE • INNOVATION • ENGINEERING**
 
@@ -19,6 +12,8 @@ Applications mobiles, sites web et solutions numériques, conçus en République
 [![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://vercel.com)
 
 ### [🌐 Voir le site en ligne](https://blessdev.xiven.online) · [📱 Medi Reminder](https://medi-reminder-site.vercel.app)
+
+<img src="assets/stats.svg" alt="10 applications créées · MAYELIA TECHNOLOGIES · RD Congo vers le monde entier" width="100%" />
 
 </div>
 
@@ -55,6 +50,10 @@ fluides au défilement et une galerie de produits qui défile horizontalement.
 ---
 
 ## 🧱 Stack technique
+
+<div align="center">
+<img src="assets/tech.svg" alt="Technologies utilisées" width="100%" />
+</div>
 
 | Domaine | Technologies |
 |---|---|
@@ -187,6 +186,17 @@ Mettez à jour `url` dans `src/data/site.ts` avec l'adresse finale.
 
 ---
 
+## ⚖️ Droits d'auteur et licence
+
+© 2026 **Blessing Lusakumunu (Bless Dev)** — **Tous droits réservés.**
+Ce dépôt est une œuvre originale. Toute copie, reproduction, modification ou réutilisation
+du code, du design, des textes, des visuels ou des noms (Bless Dev, Bless Prime Nexus,
+MAYELIA TECHNOLOGIES, Mayelia) est interdite sans autorisation écrite préalable.
+
+➡️ Voir [LICENSE.md](LICENSE.md) et [NOTICE.md](NOTICE.md). Demande d'autorisation : blessinglusakumunu1@gmail.com
+
+---
+
 ## 🤝 Auteur
 
 <table>
@@ -210,8 +220,6 @@ Founder, CEO & Chief Software Engineer
 
 <div align="center">
 
-**MADE IN DR CONGO. BUILT FOR THE WORLD.**
-
-© 2026 Blessing Lusakumunu · MAYELIA TECHNOLOGIES — Tous droits réservés.
+<img src="assets/footer.svg" alt="MADE IN DR CONGO. BUILT FOR THE WORLD." width="100%" />
 
 </div>

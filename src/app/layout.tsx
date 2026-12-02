@@ -20,7 +20,10 @@ export const metadata: Metadata = {
   title: { default: "Bless Dev — Software Engineer, Founder & Digital Creator", template: "%s | Bless Dev" },
   description,
   keywords: ["Bless Dev", "Blessing Lusakumunu", "MAYELIA TECHNOLOGIES", "Bless Prime Nexus", "software engineer", "développeur Android", "Next.js", "RD Congo"],
-  authors: [{ name: site.owner }],
+  authors: [{ name: site.owner, url: site.url }],
+  creator: site.owner,
+  publisher: site.company,
+  other: { copyright: "© 2026 " + site.owner + " — Tous droits réservés. Œuvre originale.", rights: "All rights reserved" },
   alternates: { canonical: "/" },
   verification: { google: "E6ksjCyMbMg9iqmxc2iQyDtkyF-z9jcTP61vfNSwNJA" },
   openGraph: {

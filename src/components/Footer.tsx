@@ -37,7 +37,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-6 text-[10px] text-white/50 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {site.owner} · {site.company}. {t.footer.rights}</p>
+          <p>© {new Date().getFullYear()} {site.owner} · {site.company}. {t.footer.rights} Code, design et contenus originaux : toute reproduction sans autorisation est interdite.</p>
           <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-white"><ArrowUp size={13} />{t.footer.top}</a>
         </div>
       </div>
