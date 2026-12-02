@@ -1,23 +1,217 @@
+<div align="center">
+
+<img src="public/og.jpg" alt="Bless Dev — Software Engineer, Founder & Digital Creator" width="100%" />
+
 # Bless Dev — Portfolio
-Next.js (App Router) · React · TypeScript · Tailwind CSS · Framer Motion · Lucide.
 
-## Démarrer
+**Software Engineer · Founder · Digital Creator**
+
+Le portfolio officiel de **Blessing Lusakumunu (Bless Dev)**, fondateur de **MAYELIA TECHNOLOGIES**.
+Applications mobiles, sites web et solutions numériques, conçus en République démocratique du Congo.
+
+**INTELLIGENCE • INNOVATION • ENGINEERING**
+
+[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Neon](https://img.shields.io/badge/Neon-Postgres-00E599?logo=postgresql&logoColor=black)](https://neon.tech)
+[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://vercel.com)
+
+### [🌐 Voir le site en ligne](https://blessdev.xiven.online) · [📱 Medi Reminder](https://medi-reminder-site.vercel.app)
+
+</div>
+
+---
+
+## ✨ Aperçu
+
+Un portfolio à l'identité forte : fond quadrillé, typographie serif en italique, animations
+fluides au défilement et une galerie de produits qui défile horizontalement.
+
+- 🎨 **Design sur mesure** : cartes, boutons et sections pensés pour un rendu premium.
+- 🌗 **Thème clair / sombre** automatique, avec choix mémorisé.
+- 🇫🇷 🇬🇧 **Français et anglais** : toutes les sections sont traduites.
+- 📱 **Responsive** : version mobile construite pour le téléphone, pas une simple version réduite.
+- ♿ **Accessible** : navigation au clavier, libellés ARIA, réduction des animations respectée.
+- 🔍 **SEO** : métadonnées, Open Graph, Twitter Cards, sitemap, robots.txt et données structurées.
+- 💬 **Avis des visiteurs** : enregistrés dans une base Neon Postgres, validés avant publication.
+
+---
+
+## 🧭 Sections
+
+| Section | Contenu |
+|---|---|
+| **Accueil** | Présentation, statistiques, photo avec animation de défilement |
+| **À propos** | Parcours, philosophie, identité (Bless Dev · Bless Prime Nexus · MAYELIA) |
+| **Compétences** | Technologies utilisées au quotidien, défilement de logos officiels |
+| **Projets** | Galerie horizontale des applications, avec pages de détail et captures d'écran |
+| **Mayelia** | Présentation de MAYELIA TECHNOLOGIES et de ses domaines |
+| **Services** | Sites web, applications Android, logiciels, plateformes, intégrations d'API |
+| **Avis** | Témoignages de visiteurs, avec formulaire et validation |
+| **Contact** | Email, WhatsApp, chaîne WhatsApp et réseaux sociaux |
+
+---
+
+## 🧱 Stack technique
+
+| Domaine | Technologies |
+|---|---|
+| Framework | **Next.js 15** (App Router), **React 19**, **TypeScript** |
+| Interface | **Tailwind CSS**, **Framer Motion**, **Lucide** |
+| Données | Fichiers TypeScript typés (`src/data`), **Neon Postgres** pour les avis |
+| Déploiement | **Vercel** (build automatique à chaque mise à jour du dépôt) |
+| Polices | **Plus Jakarta Sans** et **Instrument Serif** (Google Fonts, optimisées par Next.js) |
+
+---
+
+## 📁 Structure du projet
+
 ```
+bless-dev-final/
+├── public/
+│   ├── images/portrait.jpg      # Photo de profil
+│   ├── apps/                    # Icônes des applications
+│   │   └── shots/               # Captures d'écran des applications
+│   └── og.jpg                   # Image de partage (1200 × 630)
+├── src/
+│   ├── app/                     # Pages, métadonnées, sitemap, robots, API
+│   │   ├── api/comments/        # API des avis (Neon)
+│   │   └── projets/[slug]/      # Pages de détail des projets
+│   ├── components/             # Sections et composants réutilisables
+│   └── data/
+│       ├── site.ts              # Identité, contacts, réseaux, URL du site
+│       ├── projects.ts          # Applications, captures, descriptions, fonctionnalités
+│       ├── i18n.ts              # Textes français / anglais
+│       └── techLogos.ts         # Logos des technologies
+└── README.md
+```
+
+---
+
+## 🚀 Démarrage local
+
+**Prérequis :** Node.js 20 ou plus récent.
+
+```bash
 npm install
-npm run dev
-npm run typecheck && npm run build
+npm run dev          # Serveur de développement sur http://localhost:3000
 ```
-## Modifier le contenu
-- `src/data/site.ts` : identité, contacts, réseaux, URL du site.
-- `src/data/projects.ts` : ajouter/modifier une application (une entrée = une carte + une page `/projets/<slug>`).
-- `src/data/i18n.ts` : textes FR/EN.
-- Photo : déposez `public/images/portrait.jpg` (détectée automatiquement).
-- Icônes d'apps : `public/apps/<slug>.png`, puis renseigner `icon` dans `projects.ts`.
-- Logo : remplacer le composant `Logo` dans `src/components/ui.tsx`.
-## Déploiement
-Vercel détecte Next.js automatiquement (aucune variable d'environnement requise).
 
-## Avis des visiteurs (Neon)
-Variable d'environnement requise sur Vercel : `DATABASE_URL` (chaîne de connexion Neon).
-Les avis sont enregistrés avec `approved = false` : pour les publier, exécute
-`UPDATE comments SET approved = TRUE WHERE id = <id>;` dans la console Neon.
+Vérifications avant mise en ligne :
+
+```bash
+npm run typecheck    # Vérification TypeScript
+npm run build        # Build de production
+npm run start        # Lancer la version de production en local
+```
+
+---
+
+## ✏️ Modifier le contenu
+
+Tout le contenu se modifie sans toucher à la mise en page.
+
+| Pour modifier… | Fichier |
+|---|---|
+| Nom, email, numéro WhatsApp, chaîne, réseaux sociaux | `src/data/site.ts` |
+| Une application (texte, captures, fonctionnalités, statut) | `src/data/projects.ts` |
+| Les textes en français et en anglais | `src/data/i18n.ts` |
+| Les technologies affichées | `src/data/techLogos.ts` |
+| La photo de profil | `public/images/portrait.jpg` |
+| Les icônes d'applications | `public/apps/<slug>.png` |
+| Les captures d'écran d'une application | `public/apps/shots/` puis `screenshots` dans `projects.ts` |
+
+**Ajouter une application :** créez une entrée dans `projects.ts` avec un `slug`, puis déposez
+l'icône dans `public/apps/`. La page de détail est générée automatiquement à l'adresse `/projets/<slug>`.
+
+**Statut d'une application :** le badge se calcule automatiquement.
+Une application avec un `url` affiche **Disponible**, sans `url` elle affiche **En développement**.
+
+---
+
+## 💬 Avis des visiteurs
+
+Les avis sont stockés dans une base **Neon Postgres**. Chaque avis est enregistré en attente de validation.
+
+**Configuration (une seule fois) :**
+
+1. Créez un projet sur [neon.tech](https://neon.tech) et récupérez la chaîne de connexion.
+2. Sur Vercel, ajoutez la variable d'environnement `DATABASE_URL` au projet.
+3. Créez la table dans la console Neon :
+
+```sql
+CREATE TABLE IF NOT EXISTS comments (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 60),
+  message TEXT NOT NULL CHECK (char_length(message) BETWEEN 5 AND 600),
+  rating SMALLINT CHECK (rating BETWEEN 1 AND 5),
+  approved BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+**Publier un avis :**
+
+```sql
+UPDATE comments SET approved = TRUE WHERE id = <numéro>;
+```
+
+> Les champs sont contrôlés côté serveur, et un champ piège invisible bloque les robots.
+
+---
+
+## 🌍 Déploiement
+
+Le projet est prévu pour **Vercel** :
+
+1. Importez le dépôt GitHub dans Vercel.
+2. Vercel détecte Next.js automatiquement : aucune configuration de build n'est nécessaire.
+3. Ajoutez `DATABASE_URL` dans les variables d'environnement pour les avis.
+4. Chaque commit sur la branche `main` déclenche un nouveau déploiement.
+
+**Domaine personnalisé :** ajoutez le domaine dans les paramètres Vercel, puis créez le
+CNAME et l'enregistrement TXT de vérification chez votre fournisseur DNS.
+Mettez à jour `url` dans `src/data/site.ts` avec l'adresse finale.
+
+---
+
+## 🔎 Référencement
+
+- Métadonnées complètes et canoniques dans `src/app/layout.tsx`
+- Open Graph et Twitter Cards avec image de partage dédiée (`public/og.jpg`)
+- Données structurées `Person`, `Organization` et `WebSite`
+- `sitemap.xml` et `robots.txt` générés automatiquement
+- Balise de vérification Google Search Console
+
+---
+
+## 🤝 Auteur
+
+<table>
+<tr>
+<td align="center" width="100%">
+
+**Blessing Lusakumunu — « Bless Dev »**
+Founder, CEO & Chief Software Engineer
+
+**Bless Prime Nexus** · **MAYELIA TECHNOLOGIES**
+
+📧 blessinglusakumunu1@gmail.com
+💬 [WhatsApp](https://wa.me/243802506198) · [Chaîne WhatsApp](https://whatsapp.com/channel/0029Vb78ycrInlqYocbYLX0P)
+📸 [Instagram](https://www.instagram.com/justmeblessingdev11) · [Facebook](https://www.facebook.com/justmeblessingdev11) · [Telegram](https://t.me/justmeblessingdev) · [YouTube](https://www.youtube.com/@mayela_technologies)
+
+</td>
+</tr>
+</table>
+
+---
+
+<div align="center">
+
+**MADE IN DR CONGO. BUILT FOR THE WORLD.**
+
+© 2026 Blessing Lusakumunu · MAYELIA TECHNOLOGIES — Tous droits réservés.
+
+</div>
