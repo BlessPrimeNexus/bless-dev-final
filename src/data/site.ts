@@ -7,9 +7,10 @@ export const site = {
   slogan: "INTELLIGENCE • INNOVATION • ENGINEERING",
   signature: "MADE IN DR CONGO. BUILT FOR THE WORLD.",
   url: "https://blessdev.xiven.online",
-  email: "contact.nexoralabss@gmail.com",
+  email: "blessinglusakumunu1@gmail.com",
   whatsapp: "https://wa.me/243802506198",
   whatsappChannelId: "120363423626898675@newsletter",
+  whatsappChannelUrl: "https://whatsapp.com/channel/0029Vb78ycrInlqYocbYLX0P",
   social: {
     instagram: "https://www.instagram.com/justmeblessingdev11",
     facebook: "https://www.facebook.com/justmeblessingdev11",

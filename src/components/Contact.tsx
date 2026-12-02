@@ -31,7 +31,7 @@ export function Contact() {
   const c = t.contact;
   const [copied, setCopied] = useState(false);
   const copy = async () => {
-    try { await navigator.clipboard.writeText(site.whatsappChannelId); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
+    try { await navigator.clipboard.writeText(site.whatsappChannelUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
   };
   return (
     <section id="contact" className="relative pb-[72px]">
@@ -51,7 +51,7 @@ export function Contact() {
               <span className="grid h-[42px] w-[42px] shrink-0 place-items-center border border-line bg-card"><Megaphone size={15} strokeWidth={1.6} /></span>
               <span className="min-w-0 flex-1">
                 <span className="block text-[6.5px] font-semibold uppercase tracking-[0.12em] text-muted">{c.channel}</span>
-                <span className="mt-1 block break-all text-[11px] font-medium text-body">{site.whatsappChannelId}</span>
+                <a href={site.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all text-[11px] font-medium text-body hover:text-fg">{site.whatsappChannelUrl}</a>
               </span>
               <button onClick={copy} className="btn btn-outline !h-8 !px-3 !text-[9px]">{copied ? <Check size={12} /> : <Copy size={12} />}{copied ? c.copied : c.copy}</button>
             </div>

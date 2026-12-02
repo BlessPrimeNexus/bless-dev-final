@@ -77,7 +77,7 @@ export function Skills() {
             <span className="inline-flex h-[18px] items-center gap-1.5 rounded bg-chip px-2.5 text-[7px] font-bold uppercase tracking-[0.1em] text-[#444]"><Sparkles size={9} />{t.teaser.badge}</span>
             <h3 className="serif mt-5 text-[19px] leading-[26px]">{t.teaser.title}</h3>
             <p className="mt-3 text-[9.5px] leading-[15.5px] text-muted">{t.teaser.text}</p>
-            <a href="#mayelia" className="btn btn-yellow mt-7 w-full !h-[45px] !text-[9px]"><Layers size={13} />{t.cta.mayelia}</a>
+            <a href={site.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="btn btn-yellow mt-7 w-full !h-[45px] !text-[9px]"><Layers size={13} />{t.cta.mayelia}</a>
           </div>
         </Reveal>
       </div>
