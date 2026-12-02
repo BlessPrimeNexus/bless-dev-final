@@ -46,7 +46,7 @@ export function Contact() {
         <Reveal delay={0.08}>
           <div className="mt-10 space-y-6">
             <Row Icon={Mail} label={c.email} href={`mailto:${site.email}`}>{site.email}</Row>
-            <Row Icon={MessageCircle} label={c.wa} href={site.whatsapp}>+243 822 993 775</Row>
+            <Row Icon={MessageCircle} label={c.wa} href={site.whatsapp}>+243 802 506 198</Row>
             <div className="flex items-center gap-4">
               <span className="grid h-[42px] w-[42px] shrink-0 place-items-center border border-line bg-card"><Megaphone size={15} strokeWidth={1.6} /></span>
               <span className="min-w-0 flex-1">

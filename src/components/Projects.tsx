@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
-import { projects, type Project, type Status } from "@/data/projects";
+import { projects, statusOf, type Project, type Status } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
@@ -48,10 +48,10 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
         )}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
         <span className="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 font-mono text-[9px] tracking-[0.12em] text-white/85 backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
-        {p.status !== "tbd" && (
+        {(
         <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-[8px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur">
-          <span className={`h-[6px] w-[6px] rounded-full ${p.status === "available" ? "bg-emerald-400" : p.status === "dev" ? "bg-amber-400" : "bg-zinc-400"}`} />
-          {t.projects.status[p.status]}
+          <span className={`h-[6px] w-[6px] rounded-full ${statusOf(p) === "available" ? "bg-emerald-400" : statusOf(p) === "dev" ? "bg-amber-400" : "bg-zinc-400"}`} />
+          {t.projects.status[statusOf(p)]}
         </span>
         )}
         {!shot && <span className="absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-[7px] font-semibold uppercase tracking-[0.12em] text-white/80">{t.projects.screenshot}</span>}

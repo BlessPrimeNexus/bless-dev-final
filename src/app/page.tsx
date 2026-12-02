@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { About, Skills, Services, Mayelia } from "@/components/Sections";
 import { Projects } from "@/components/Projects";
 import { Contact } from "@/components/Contact";
+import { Reviews } from "@/components/Reviews";
 
 export default function Home() {
   const hasPortrait = fs.existsSync(path.join(process.cwd(), "public", "images", "portrait.jpg"));
@@ -15,6 +16,7 @@ export default function Home() {
       <Projects />
       <Mayelia />
       <Services />
+      <Reviews />
       <Contact />
     </main>
   );

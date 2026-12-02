@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
-import { projects } from "@/data/projects";
+import { projects, statusOf } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Visual, StatusBadge } from "./Projects";
 
@@ -79,10 +79,10 @@ export function ProjectDetail({ slug }: { slug: string }) {
         </div>
 
         <aside className="card h-fit min-w-0 p-6">
-          {p.status !== "tbd" && (
+          {(
             <>
               <p className="label mb-3">{t.projects.statusLabel}</p>
-              <StatusBadge s={p.status} />
+              <StatusBadge s={statusOf(p)} />
             </>
           )}
           {p.version && <p className="mt-4 text-[11px] text-muted">{t.projects.version} {p.version}</p>}

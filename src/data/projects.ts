@@ -2,6 +2,11 @@
 // Icône : déposez un fichier dans /public/apps/<slug>.png puis renseignez `icon`.
 export type L = { fr: string; en: string };
 export type Status = "available" | "dev" | "tbd";
+
+// Statut affiché : Disponible si l'application a un lien de téléchargement, sinon En développement.
+export function statusOf(p: { url?: string }): Status {
+  return p.url ? "available" : "dev";
+}
 export type Project = {
   slug: string;
   name: string;

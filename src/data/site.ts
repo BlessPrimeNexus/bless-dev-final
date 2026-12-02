@@ -8,7 +8,7 @@ export const site = {
   signature: "MADE IN DR CONGO. BUILT FOR THE WORLD.",
   url: "https://blessdev.xiven.online",
   email: "contact.nexoralabss@gmail.com",
-  whatsapp: "https://wa.me/243822993775",
+  whatsapp: "https://wa.me/243802506198",
   whatsappChannelId: "120363423626898675@newsletter",
   social: {
     instagram: "https://www.instagram.com/justmeblessingdev11",

@@ -16,3 +16,8 @@ npm run typecheck && npm run build
 - Logo : remplacer le composant `Logo` dans `src/components/ui.tsx`.
 ## Déploiement
 Vercel détecte Next.js automatiquement (aucune variable d'environnement requise).
+
+## Avis des visiteurs (Neon)
+Variable d'environnement requise sur Vercel : `DATABASE_URL` (chaîne de connexion Neon).
+Les avis sont enregistrés avec `approved = false` : pour les publier, exécute
+`UPDATE comments SET approved = TRUE WHERE id = <id>;` dans la console Neon.
