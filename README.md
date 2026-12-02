@@ -132,7 +132,8 @@ Une application avec un `url` affiche **Disponible**, sans `url` elle affiche **
 
 ## 💬 Avis des visiteurs
 
-Les avis sont stockés dans une base **Neon Postgres**. Chaque avis est enregistré en attente de validation.
+Les avis sont stockés dans une base **Neon Postgres** et publiés automatiquement dès leur envoi.
+Un champ piège invisible bloque les robots, et les champs sont contrôlés côté serveur.
 
 **Configuration (une seule fois) :**
 
@@ -146,20 +147,16 @@ CREATE TABLE IF NOT EXISTS comments (
   name TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 60),
   message TEXT NOT NULL CHECK (char_length(message) BETWEEN 5 AND 600),
   rating SMALLINT CHECK (rating BETWEEN 1 AND 5),
-  approved BOOLEAN NOT NULL DEFAULT FALSE,
+  approved BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ```
 
-**Publier un avis :**
+**Supprimer un avis indésirable :**
 
 ```sql
-UPDATE comments SET approved = TRUE WHERE id = <numéro>;
+DELETE FROM comments WHERE id = <numéro>;
 ```
-
-> Les champs sont contrôlés côté serveur, et un champ piège invisible bloque les robots.
-
----
 
 ## 🌍 Déploiement
 

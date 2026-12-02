@@ -21,7 +21,7 @@ export async function GET() {
   }
 }
 
-// Écriture : l'avis est enregistré en attente de validation (approved = false).
+// Écriture : l'avis est publié immédiatement (approved = true).
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 
   try {
     const sql = db();
-    await sql`INSERT INTO comments (name, message, rating) VALUES (${name}, ${message}, ${rating})`;
+    await sql`INSERT INTO comments (name, message, rating, approved) VALUES (${name}, ${message}, ${rating}, TRUE)`;
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "server" }, { status: 500 });
