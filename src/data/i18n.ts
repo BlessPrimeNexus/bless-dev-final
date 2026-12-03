@@ -80,7 +80,17 @@ const fr = {
     invalid: "Nom (2 caractères minimum) et avis (5 caractères minimum) requis.",
     empty: "Soyez le premier à laisser un avis.",
   },
-  footer: { nav: "Liens", follow: "Suivre", top: "Retour en haut", rights: "Tous droits réservés.", lang: "Langue", theme: "Thème" },
+  cookies: {
+    text: "Ce site utilise uniquement les réglages nécessaires (thème, langue) et les avis que vous publiez. Aucun cookie publicitaire ni outil de suivi n'est utilisé.",
+    accept: "Compris", refuse: "Refuser", learn: "En savoir plus",
+    pageTitle: "Confidentialité et cookies", back: "Retour au site",
+    s1t: "Ce que le site enregistre", s1: "Thème clair ou sombre et langue choisis : mémorisés dans votre navigateur, pour garder vos préférences.",
+    s2t: "Votre choix sur cette bannière", s2: "Votre réponse (« compris » ou « refuser ») est mémorisée dans votre navigateur pour ne pas afficher la bannière à chaque visite.",
+    s3t: "Les avis", s3: "Le nom, la note, le message et la date des avis sont conservés dans une base de données pour être affichés. Pour en demander la suppression, écrivez à blessinglusakumunu1@gmail.com.",
+    s4t: "Ce qui n'est pas utilisé", s4: "Aucun cookie publicitaire, aucun outil d'analyse d'audience et aucun pixel de suivi. Si cela change, cette page et la bannière seront mises à jour et votre accord sera demandé avant tout suivi.",
+    s5t: "Effacer vos données", s5: "Vous pouvez effacer les données du site à tout moment dans les paramètres de votre navigateur (cookies et stockage local du site).",
+  },
+  footer: { nav: "Liens", follow: "Suivre", top: "Retour en haut", rights: "Tous droits réservés.", lang: "Langue", theme: "Thème", privacy: "Confidentialité et cookies" },
   a11y: { theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp" },
 };
 export type Dict = typeof fr;
@@ -165,7 +175,17 @@ const en: Dict = {
     invalid: "A name (2 characters minimum) and a review (5 characters minimum) are required.",
     empty: "Be the first to leave a review.",
   },
-  footer: { nav: "Links", follow: "Follow", top: "Back to top", rights: "All rights reserved.", lang: "Language", theme: "Theme" },
+  cookies: {
+    text: "This site only uses the settings you need (theme, language) and the reviews you post. No advertising cookies or tracking tools are used.",
+    accept: "Got it", refuse: "Decline", learn: "Learn more",
+    pageTitle: "Privacy and cookies", back: "Back to the site",
+    s1t: "What the site stores", s1: "Your light or dark theme and language choices are kept in your browser so your preferences are remembered.",
+    s2t: "Your choice on this banner", s2: "Your answer (\"got it\" or \"decline\") is kept in your browser so the banner is not shown on every visit.",
+    s3t: "Reviews", s3: "The name, rating, message and date of reviews are stored in a database so they can be displayed. To request deletion, write to blessinglusakumunu1@gmail.com.",
+    s4t: "What is not used", s4: "No advertising cookies, no audience analytics and no tracking pixels. If this changes, this page and the banner will be updated and your consent will be requested before any tracking.",
+    s5t: "Clearing your data", s5: "You can clear the site's data at any time in your browser settings (cookies and local storage for this site).",
+  },
+  footer: { nav: "Links", follow: "Follow", top: "Back to top", rights: "All rights reserved.", lang: "Language", theme: "Theme", privacy: "Privacy and cookies" },
   a11y: { theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp" },
 };
 
