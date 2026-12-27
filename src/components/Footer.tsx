@@ -19,7 +19,6 @@ const socials = [
 
 export function Footer() {
   const { t, lang, setLang, theme, toggleTheme } = useApp();
-  const year = new Date().getFullYear();
 
   return (
     <footer className="dark-section relative overflow-hidden">
@@ -101,7 +100,7 @@ export function Footer() {
       {/* Barre de bas de page */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1120px] flex-col gap-4 px-5 py-6 text-[11px] text-white/50 sm:flex-row sm:items-center sm:justify-between lg:px-10">
-          <p>© {year} {site.owner} · {site.company}. {t.footer.rights}</p>
+          <p>{site.company}. {t.footer.rights}</p>
           <p className="serif-i text-[14px] !text-[#aab6ff]">{site.signature}</p>
           <a href="#top" className="inline-flex items-center gap-2 transition-colors hover:text-white"><ArrowUp size={13} />{t.footer.top}</a>
         </div>
