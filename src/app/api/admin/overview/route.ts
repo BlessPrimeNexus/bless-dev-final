@@ -38,7 +38,7 @@ export async function GET(req: Request) {
       } else if (r.kind === "view") {
         if (d) d.views += r.count;
         add(pages, r.name, r.count);
-      } else add(clicks, r.name, r.count);
+      } else if (r.kind === "click") add(clicks, r.name, r.count);
     }
     const top = (m: Map<string, number>) => [...m].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count).slice(0, 8);
     return NextResponse.json({ days, series, previousVisits, hasPrevious: !!bounds.first && bounds.first < bounds.start, since: bounds.first, pages: top(pages), sources: top(sources), devices: top(devices), clicks: top(clicks) });

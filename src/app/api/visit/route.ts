@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const body = await req.json().catch(() => null);
   const kind = body?.kind;
   const name = typeof body?.name === "string" ? body.name.slice(0, 80) : "";
-  if (kind !== "visit" && kind !== "view" && kind !== "click") return done();
+  if (kind !== "visit" && kind !== "view" && kind !== "click" && kind !== "visitor") return done();
 
   // Seuls les pages et boutons qui existent sont comptés.
   const slugs = new Set((await getContent()).projects.map((p) => p.slug));
@@ -42,7 +42,7 @@ export async function POST(req: Request) {
       const [n] = await sql`SELECT count(DISTINCT source)::int AS n, coalesce(bool_or(source = ${source}), false) AS seen FROM portfolio_stats WHERE day = (now() AT TIME ZONE 'Africa/Kinshasa')::date`;
       if (!n.seen && n.n >= 100) source = "autre";
     }
-    await sql`INSERT INTO portfolio_stats (day, kind, name, source, device, count) VALUES ((now() AT TIME ZONE 'Africa/Kinshasa')::date, ${kind}, ${name}, ${source}, ${device}, 1)
+    await sql`INSERT INTO portfolio_stats (day, kind, name, source, device, count) VALUES ((now() AT TIME ZONE 'Africa/Kinshasa')::date, ${kind}, ${kind === "visitor" ? "*" : name}, ${kind === "visitor" ? "direct" : source}, ${device}, 1)
       ON CONFLICT (day, kind, name, source, device) DO UPDATE SET count = portfolio_stats.count + 1`;
   } catch (e) {
     console.error(e);

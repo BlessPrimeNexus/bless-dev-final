@@ -3,13 +3,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Star } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
-
-type Review = { id: number; name: string; message: string; rating: number | null; created_at: string; reply?: string | null };
+import { ReviewsCarousel, type Review } from "./ReviewsCarousel";
 
 const field = "w-full rounded-md border border-line bg-bg px-4 py-3 text-[14px] outline-none transition-colors focus:border-fg";
 
 export function Reviews() {
-  const { t, lang, site } = useApp();
+  const { t } = useApp();
   const r = t.reviews;
   const [items, setItems] = useState<Review[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -60,9 +59,6 @@ export function Reviews() {
     }
   };
 
-  const dateLabel = (iso: string) =>
-    new Date(iso).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", { day: "numeric", month: "long", year: "numeric" });
-
   return (
     <section id="avis" className="relative pb-[72px]">
       <Sparkle className="absolute right-5 top-8" size={14} />
@@ -72,7 +68,20 @@ export function Reviews() {
           <h2 className="serif mt-5 text-[27px] leading-[32px]">{r.title} <span className="serif-i">{r.titleI}</span></h2>
           <p className="mt-5 text-[10.5px] leading-[17px] text-muted">{r.sub}</p>
         </Reveal>
+      </div>
 
+      {/* Les avis d'abord, en carrousel : la page garde la même longueur quel que soit leur nombre. */}
+      <Reveal delay={0.05} className="mx-auto mt-8 w-full max-w-[640px]">
+        {items.length > 0 ? (
+          <ReviewsCarousel items={items} />
+        ) : loaded ? (
+          <p className="px-5 text-center text-[12px] text-muted">{r.empty}</p>
+        ) : (
+          <div className="mx-5 h-[210px] animate-pulse rounded-[20px] border border-line bg-card" aria-hidden />
+        )}
+      </Reveal>
+
+      <div className="mx-auto w-full max-w-[640px] px-5">
         <Reveal delay={0.05}>
           <form onSubmit={submit} className="card mt-8 space-y-5 p-6 md:p-8">
             <div>
@@ -111,38 +120,6 @@ export function Reviews() {
           </form>
         </Reveal>
 
-        <div className="mt-8 space-y-4">
-          {loaded && items.length === 0 && <p className="text-center text-[12px] text-muted">{r.empty}</p>}
-          {items.map((it, i) => (
-            <Reveal key={it.id} delay={(i % 3) * 0.04}>
-              <article className="card p-6">
-                <div className="flex items-start gap-4">
-                  <span className="serif grid h-10 w-10 shrink-0 place-items-center rounded-full bg-chip text-[18px] text-navy">{it.name.charAt(0).toUpperCase()}</span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <p className="text-[13px] font-semibold">{it.name}</p>
-                      <p className="text-[10px] text-muted">{dateLabel(it.created_at)}</p>
-                    </div>
-                    {it.rating && (
-                      <div className="mt-1 flex gap-0.5">
-                        {[1, 2, 3, 4, 5].map((n) => (
-                          <Star key={n} size={11} className={n <= (it.rating ?? 0) ? "fill-[#f9c70c] text-[#f9c70c]" : "text-line"} />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <p className="serif-i mt-4 text-[17px] leading-[26px] [overflow-wrap:anywhere]">« {it.message} »</p>
-                {it.reply && (
-                  <div className="mt-4 border-l-2 border-accent pl-3">
-                    <p className="text-[11px] font-semibold">{r.reply} · {site.name}</p>
-                    <p className="mt-1 text-[12px] leading-[19px] text-body [overflow-wrap:anywhere]">{it.reply}</p>
-                  </div>
-                )}
-              </article>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

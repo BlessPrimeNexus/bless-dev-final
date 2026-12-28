@@ -1,170 +1,69 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="Bless Dev — Software Engineer, Founder & Digital Creator" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="Bless Dev : je conçois des produits numériques qui transforment vos idées en solutions concrètes. Blessing Lusakumunu, fondateur de MAYELIA TECHNOLOGIES.">
+</picture>
 
-**INTELLIGENCE • INNOVATION • ENGINEERING**
+<a href="https://blessdev.xiven.online"><img src="assets/btn-site.svg" width="48%" alt="Voir le site"></a>
+<a href="https://wa.me/243802506198"><img src="assets/btn-whatsapp.svg" width="48%" alt="WhatsApp"></a>
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Neon](https://img.shields.io/badge/Neon-Postgres-00E599?logo=postgresql&logoColor=black)](https://neon.tech)
-[![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?logo=vercel&logoColor=white)](https://vercel.com)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/apps-dark.svg">
+  <img src="assets/apps-light.svg" width="100%" alt="Les applications Mayelia : Medi Reminder, DevPath, AVELIS, Grin, PASSLOCK, Formexa, Fuzoria, APIHUB, KINEVO, Quotia">
+</picture>
 
-### [🌐 Voir le site en ligne](https://blessdev.xiven.online) · [📱 Medi Reminder](https://medi-reminder-site.vercel.app)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/site-dark.svg">
+  <img src="assets/site-light.svg" width="100%" alt="Ce que fait le site : avis en carrousel, tableau de bord privé, français et anglais, thème clair et sombre">
+</picture>
 
-<img src="assets/stats.svg" alt="10 applications créées · MAYELIA TECHNOLOGIES · RD Congo vers le monde entier" width="100%" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img src="assets/stack-light.svg" width="100%" alt="La stack : Next.js, React, TypeScript, Tailwind CSS, Framer Motion et plus">
+</picture>
 
 </div>
 
----
-
-## ✨ Aperçu
-
-Un portfolio à l'identité forte : fond quadrillé, typographie serif en italique, animations
-fluides au défilement et une galerie de produits qui défile horizontalement.
-
-- 🎨 **Design sur mesure** : cartes, boutons et sections pensés pour un rendu premium.
-- 🌗 **Thème clair / sombre** automatique, avec choix mémorisé.
-- 🇫🇷 🇬🇧 **Français et anglais** : toutes les sections sont traduites.
-- 📱 **Responsive** : version mobile construite pour le téléphone, pas une simple version réduite.
-- ♿ **Accessible** : navigation au clavier, libellés ARIA, réduction des animations respectée.
-- 🔍 **SEO** : métadonnées, Open Graph, Twitter Cards, sitemap, robots.txt et données structurées.
-- 💬 **Avis des visiteurs** : enregistrés dans une base Neon Postgres, validés avant publication.
-
----
-
-## 🧭 Sections
+## Le portfolio
 
 | Section | Contenu |
 |---|---|
-| **Accueil** | Présentation, statistiques, photo avec animation de défilement |
-| **À propos** | Parcours, philosophie, identité (Bless Dev · Bless Prime Nexus · MAYELIA) |
-| **Compétences** | Technologies utilisées au quotidien, défilement de logos officiels |
-| **Projets** | Galerie horizontale des applications, avec pages de détail et captures d'écran |
-| **Mayelia** | Présentation de MAYELIA TECHNOLOGIES et de ses domaines |
-| **Services** | Sites web, applications Android, logiciels, plateformes, intégrations d'API |
-| **Avis** | Témoignages de visiteurs, avec formulaire et validation |
-| **Contact** | Formulaire, email, WhatsApp, chaîne WhatsApp et réseaux sociaux |
+| **Accueil** | Présentation, chiffres clés et photo |
+| **À propos** | Parcours, philosophie, Bless Dev · Bless Prime Nexus · MAYELIA |
+| **Compétences** | Technologies utilisées au quotidien |
+| **Projets** | Galerie des applications, avec une page détaillée pour chacune |
+| **Mayelia et services** | L'entreprise, ses domaines et ses offres |
+| **Avis** | Carrousel des avis, publiés après validation |
+| **Contact** | Formulaire, e-mail, WhatsApp et réseaux sociaux |
 
----
+Un **tableau de bord privé** permet de gérer les messages, les avis, les applications, les textes et les
+contacts, et de suivre les visiteurs par jour, semaine et mois.
 
-## 🧱 Stack technique
+**Vie privée :** sur le portfolio, les visites ne sont comptées qu'avec l'accord du visiteur. Aucune
+adresse IP ni identifiant n'est enregistré, seulement des totaux par jour.
 
-<div align="center">
-<img src="assets/tech.svg" alt="Technologies utilisées" width="100%" />
-</div>
+<details>
+<summary><b>Démarrer en local</b></summary>
 
-| Domaine | Technologies |
-|---|---|
-| Framework | **Next.js 15** (App Router), **React 19**, **TypeScript** |
-| Interface | **Tailwind CSS**, **Framer Motion**, **Lucide** |
-| Données | Fichiers TypeScript typés (`src/data`), **Neon Postgres** pour les avis |
-| Déploiement | **Vercel** (build automatique à chaque mise à jour du dépôt) |
-| Polices | **Plus Jakarta Sans** et **Instrument Serif** (Google Fonts, optimisées par Next.js) |
-
----
-
-## 📁 Structure du projet
-
-```
-bless-dev-final/
-├── public/
-│   ├── images/portrait.jpg      # Photo de profil
-│   ├── apps/                    # Icônes des applications
-│   │   └── shots/               # Captures d'écran des applications
-│   └── og.jpg                   # Image de partage (1200 × 630)
-├── src/
-│   ├── app/                     # Pages, métadonnées, sitemap, robots, API
-│   │   ├── api/comments/        # API des avis (Neon)
-│   │   └── projets/[slug]/      # Pages de détail des projets
-│   ├── components/             # Sections et composants réutilisables
-│   └── data/
-│       ├── site.ts              # Identité, contacts, réseaux, URL du site
-│       ├── projects.ts          # Applications, captures, descriptions, fonctionnalités
-│       ├── i18n.ts              # Textes français / anglais
-│       └── techLogos.ts         # Logos des technologies
-└── README.md
-```
-
----
-
-## 🚀 Démarrage local
-
-**Prérequis :** Node.js 20 ou plus récent.
+Node.js 20 ou plus récent.
 
 ```bash
 npm install
-npm run dev          # Serveur de développement sur http://localhost:3000
+npm run dev        # http://localhost:3000
+npm run typecheck  # avant de mettre en ligne
+npm run build
 ```
 
-Vérifications avant mise en ligne :
+</details>
 
-```bash
-npm run typecheck    # Vérification TypeScript
-npm run build        # Build de production
-npm run start        # Lancer la version de production en local
-```
+<details>
+<summary><b>Mettre en ligne sur Vercel</b></summary>
 
----
-
-## 🔐 Tableau de bord
-
-À l'adresse `/admin`, installable sur l'écran d'accueil du téléphone :
-
-- **Accueil** : visites, pages vues, provenance, appareils, clics, choses à traiter, activité récente.
-- **Messages** : ceux du formulaire de contact (lu, archivé, réponse par e-mail ou WhatsApp).
-- **Avis** : publier, masquer, supprimer, répondre.
-- **Applications** : ajouter, modifier, dupliquer, masquer, ordonner, avec aperçu de la carte.
-- **Textes** (français et anglais), **contacts et photo**, **historique** (restauration), **sauvegarde**.
-
-**Mesure d'audience :** seulement pour les visiteurs qui acceptent la bannière, en totaux par jour, sans
-adresse IP ni identifiant (table `portfolio_stats`).
-
-**Activation :** sur Vercel, ajoutez la variable d'environnement `ADMIN_PASSWORD` (10 caractères
-minimum, longue et unique), puis redéployez. Sans elle, le tableau de bord reste fermé. Ne l'écrivez
-jamais dans le dépôt. La changer déconnecte toutes les sessions.
-
-**Contenu :** ce que vous enregistrez est stocké dans Neon (`portfolio_content`, `portfolio_media`, `portfolio_history`) et
-**remplace** les fichiers de `src/data`. Ces fichiers servent de secours : une partie jamais modifiée dans
-le tableau de bord, ou la base indisponible, affiche leur contenu.
-
----
-
-## ✏️ Modifier le contenu
-
-Le plus simple est le tableau de bord ci-dessus. Les fichiers suivants restent le contenu de départ :
-une fois les applications, les textes ou les contacts enregistrés dans le tableau de bord, leurs
-modifications ne sont plus reprises pour cette partie.
-
-| Pour modifier… | Fichier |
-|---|---|
-| Nom, email, numéro WhatsApp, chaîne, réseaux sociaux | `src/data/site.ts` |
-| Une application (texte, captures, fonctionnalités, statut) | `src/data/projects.ts` |
-| Les textes en français et en anglais | `src/data/i18n.ts` |
-| Les technologies affichées | `src/data/techLogos.ts` |
-| La photo de profil | `public/images/portrait.jpg` |
-| Les icônes d'applications | `public/apps/<slug>.png` |
-| Les captures d'écran d'une application | `public/apps/shots/` puis `screenshots` dans `projects.ts` |
-
-**Ajouter une application :** créez une entrée dans `projects.ts` avec un `slug`, puis déposez
-l'icône dans `public/apps/`. La page de détail est générée automatiquement à l'adresse `/projets/<slug>`.
-
-**Statut d'une application :** le badge se calcule automatiquement.
-Une application avec un `url` affiche **Disponible**, sans `url` elle affiche **En développement**.
-
----
-
-## 💬 Avis des visiteurs
-
-Les avis sont stockés dans une base **Neon Postgres** et **n'apparaissent qu'après votre validation**. Chaque visiteur est limité à 3 envois par heure.
-Un champ piège invisible bloque les robots, et les champs sont contrôlés côté serveur.
-
-**Configuration (une seule fois) :**
-
-1. Créez un projet sur [neon.tech](https://neon.tech) et récupérez la chaîne de connexion.
-2. Sur Vercel, ajoutez la variable d'environnement `DATABASE_URL` au projet.
-3. Créez la table dans la console Neon :
+1. Importez le dépôt dans Vercel (Next.js est détecté automatiquement).
+2. Ajoutez les variables d'environnement `DATABASE_URL` (base Neon Postgres) et `ADMIN_PASSWORD`
+   (tableau de bord). Leurs valeurs ne vont jamais dans le dépôt.
+3. Créez la table des avis dans la console Neon :
 
 ```sql
 CREATE TABLE IF NOT EXISTS comments (
@@ -177,78 +76,52 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 ```
 
-**Valider un avis :** dans le tableau de bord (`/admin`), ou dans la console Neon (SQL Editor) :
+4. Chaque commit sur `main` redéploie le site.
 
-```sql
-SELECT id, name, message, rating FROM comments WHERE approved = FALSE ORDER BY created_at DESC;
-UPDATE comments SET approved = TRUE WHERE id = <numéro>;
+</details>
+
+<details>
+<summary><b>Modifier le contenu</b></summary>
+
+Le plus simple est le tableau de bord. Ce que vous y enregistrez **remplace** les fichiers ci-dessous,
+qui restent le contenu de départ.
+
+| Pour modifier… | Fichier |
+|---|---|
+| Nom, e-mail, WhatsApp, réseaux | `src/data/site.ts` |
+| Les applications | `src/data/projects.ts` |
+| Les textes en français et en anglais | `src/data/i18n.ts` |
+| Les technologies affichées | `src/data/techLogos.ts` |
+| Les sites dont on compte les visiteurs | `src/data/sites.ts` |
+| La photo et les images | `public/images`, `public/apps` |
+
+</details>
+
+<details>
+<summary><b>Compter les visiteurs d'un autre site</b></summary>
+
+Ajoutez son adresse dans `src/data/sites.ts`, puis cette ligne sur le site :
+
+```html
+<script defer src="https://blessdev.xiven.online/m.js"></script>
 ```
 
-**Supprimer un avis indésirable :**
+Le script n'utilise ni cookie ni identifiant : le navigateur retient seulement la date de la dernière
+visite comptée. Ouvrez un site avec `?moi=1` à la fin de son adresse pour ne pas compter votre appareil.
 
-```sql
-DELETE FROM comments WHERE id = <numéro>;
-```
+</details>
 
-## 🌍 Déploiement
+## Droits d'auteur
 
-Le projet est prévu pour **Vercel** :
+© 2026 **Blessing Lusakumunu (Bless Dev)**, tous droits réservés. Le code, le design, les textes, les
+visuels et les noms Bless Dev, Bless Prime Nexus et MAYELIA TECHNOLOGIES ne peuvent pas être réutilisés
+sans autorisation écrite. Voir [LICENSE.md](LICENSE.md) et [NOTICE.md](NOTICE.md).
 
-1. Importez le dépôt GitHub dans Vercel.
-2. Vercel détecte Next.js automatiquement : aucune configuration de build n'est nécessaire.
-3. Ajoutez `DATABASE_URL` dans les variables d'environnement pour les avis.
-4. Chaque commit sur la branche `main` déclenche un nouveau déploiement.
+**Contact :** [e-mail](mailto:blessinglusakumunu1@gmail.com) · [Chaîne WhatsApp](https://whatsapp.com/channel/0029Vb78ycrInlqYocbYLX0P) ·
+[Instagram](https://www.instagram.com/justmeblessingdev11) · [Facebook](https://www.facebook.com/justmeblessingdev11) ·
+[Telegram](https://t.me/justmeblessingdev) · [YouTube](https://www.youtube.com/@mayela_technologies)
 
-**Domaine personnalisé :** ajoutez le domaine dans les paramètres Vercel, puis créez le
-CNAME et l'enregistrement TXT de vérification chez votre fournisseur DNS.
-Mettez à jour `url` dans `src/data/site.ts` avec l'adresse finale.
-
----
-
-## 🔎 Référencement
-
-- Métadonnées complètes et canoniques dans `src/app/layout.tsx`
-- Open Graph et Twitter Cards avec image de partage dédiée (`public/og.jpg`)
-- Données structurées `Person`, `Organization` et `WebSite`
-- `sitemap.xml` et `robots.txt` générés automatiquement
-- Balise de vérification Google Search Console
-
----
-
-## ⚖️ Droits d'auteur et licence
-
-© 2026 **Blessing Lusakumunu (Bless Dev)** — **Tous droits réservés.**
-Ce dépôt est une œuvre originale. Toute copie, reproduction, modification ou réutilisation
-du code, du design, des textes, des visuels ou des noms (Bless Dev, Bless Prime Nexus,
-MAYELIA TECHNOLOGIES, Mayelia) est interdite sans autorisation écrite préalable.
-
-➡️ Voir [LICENSE.md](LICENSE.md) et [NOTICE.md](NOTICE.md). Demande d'autorisation : blessinglusakumunu1@gmail.com
-
----
-
-## 🤝 Auteur
-
-<table>
-<tr>
-<td align="center" width="100%">
-
-**Blessing Lusakumunu — « Bless Dev »**
-Founder, CEO & Chief Software Engineer
-
-**Bless Prime Nexus** · **MAYELIA TECHNOLOGIES**
-
-📧 blessinglusakumunu1@gmail.com
-💬 [WhatsApp](https://wa.me/243802506198) · [Chaîne WhatsApp](https://whatsapp.com/channel/0029Vb78ycrInlqYocbYLX0P)
-📸 [Instagram](https://www.instagram.com/justmeblessingdev11) · [Facebook](https://www.facebook.com/justmeblessingdev11) · [Telegram](https://t.me/justmeblessingdev) · [YouTube](https://www.youtube.com/@mayela_technologies)
-
-</td>
-</tr>
-</table>
-
----
-
-<div align="center">
-
-<img src="assets/footer.svg" alt="MADE IN DR CONGO. BUILT FOR THE WORLD." width="100%" />
-
-</div>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg">
+  <img src="assets/footer-light.svg" width="100%" alt="Made in DR Congo. Built for the world.">
+</picture>

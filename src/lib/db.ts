@@ -33,7 +33,14 @@ export async function ensureMessagesTable(sql: ReturnType<typeof db>) {
 }
 // Compteurs anonymes par jour : aucune adresse IP ni identifiant de visiteur.
 export async function ensureStatsTable(sql: ReturnType<typeof db>) {
-  await sql`CREATE TABLE IF NOT EXISTS portfolio_stats (day DATE NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, source TEXT NOT NULL, device TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, name, source, device))`;
+  // Deux premières visites simultanées peuvent se gêner à la création : on réessaie une fois.
+  const create = () => sql`CREATE TABLE IF NOT EXISTS portfolio_stats (day DATE NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, source TEXT NOT NULL, device TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, name, source, device))`;
+  await create().catch(create);
+}
+export async function ensureSiteStatsTable(sql: ReturnType<typeof db>) {
+  // Deux premières visites simultanées peuvent se gêner à la création : on réessaie une fois.
+  const create = () => sql`CREATE TABLE IF NOT EXISTS portfolio_site_stats (day DATE NOT NULL, site TEXT NOT NULL, kind TEXT NOT NULL, device TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, site, kind, device))`;
+  await create().catch(create);
 }
 export async function ensureReplyColumn(sql: ReturnType<typeof db>) {
   await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS reply TEXT`;

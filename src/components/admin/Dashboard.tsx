@@ -1,10 +1,11 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { AppWindow, History, Home, Inbox, LayoutGrid, MessageSquareText, Search, Settings, Type, UserRound, ExternalLink } from "lucide-react";
+import { AppWindow, History, Home, Inbox, LayoutGrid, MessageSquareText, Search, Settings, Type, UserRound, ExternalLink, Users } from "lucide-react";
 import type { ContentKey } from "@/lib/content-schema";
 import { Logo } from "@/components/ui";
 import { call } from "./api";
 import { Overview } from "./Overview";
+import { VisitorsPanel } from "./VisitorsPanel";
 import { MessagesPanel } from "./MessagesPanel";
 import { ReviewsPanel } from "./ReviewsPanel";
 import { ProjectsPanel } from "./ProjectsPanel";
@@ -18,6 +19,7 @@ import { go, reviewState, type Data, type Message, type Review, type Version, ty
 
 const views: Record<View, { title: string; icon: typeof Home }> = {
   accueil: { title: "Accueil", icon: Home },
+  visiteurs: { title: "Visiteurs", icon: Users },
   messages: { title: "Messages", icon: Inbox },
   avis: { title: "Avis", icon: MessageSquareText },
   applications: { title: "Applications", icon: AppWindow },
@@ -27,7 +29,7 @@ const views: Record<View, { title: string; icon: typeof Home }> = {
   reglages: { title: "Réglages", icon: Settings },
 };
 const tabs: View[] = ["accueil", "messages", "avis", "applications"];
-const more: View[] = ["textes", "profil", "historique", "reglages"];
+const more: View[] = ["visiteurs", "textes", "profil", "historique", "reglages"];
 
 function useHash() {
   const [hash, setHash] = useState("");
@@ -178,6 +180,7 @@ function Shell() {
 
         <main className="mx-auto max-w-[1040px] px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-4 lg:px-8 lg:pb-12">
           {panel("accueil", <Overview data={data} reviews={reviews.items} messages={messages.items} versions={history.items} active={view === "accueil"} />)}
+          {panel("visiteurs", <VisitorsPanel notify={notify} active={view === "visiteurs"} />)}
           {panel("messages", <MessagesPanel items={messages.items} error={messages.error} reload={messages.reload} patch={(fn) => messages.setItems((l) => l && fn(l))} notify={notify} />)}
           {panel("avis", <ReviewsPanel items={reviews.items} error={reviews.error} reload={reviews.reload} notify={notify} />)}
           {panel("applications", data ? <ProjectsPanel projects={data.projects} sub={view === "applications" ? sub : ""} saving={saving} notify={notify} onDirty={dirtyProjects} save={(next, message) => save("projects", "projects", next, message)} /> : loading)}

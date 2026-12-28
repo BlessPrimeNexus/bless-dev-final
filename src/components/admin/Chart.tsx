@@ -1,11 +1,10 @@
 "use client";
 import { useState } from "react";
 
-type Day = { day: string; visits: number; views: number };
 const short = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
 
 // Visites par jour. Une seule série : le titre la nomme. Toucher une barre affiche le jour.
-export function VisitsChart({ series, selected, onSelect }: { series: Day[]; selected: number | null; onSelect: (i: number | null) => void }) {
+export function VisitsChart({ series, selected, onSelect, name = short, unit = "visites" }: { series: { day: string; visits: number }[]; selected: number | null; onSelect: (i: number | null) => void; name?: (day: string) => string; unit?: string }) {
   const max = Math.max(1, ...series.map((d) => d.visits));
   const top = max <= 4 ? 4 : Math.ceil(max / 4) * 4;
   return (
@@ -19,7 +18,7 @@ export function VisitsChart({ series, selected, onSelect }: { series: Day[]; sel
         ))}
         <div className="absolute inset-y-0 left-0 right-8 flex items-end" style={{ gap: series.length > 45 ? 1 : 2 }} onMouseLeave={() => onSelect(null)}>
           {series.map((d, i) => (
-            <button key={d.day} type="button" aria-label={`${short(d.day)} : ${d.visits} visites`}
+            <button key={d.day} type="button" aria-label={`${name(d.day)} : ${d.visits} ${unit}`}
               onMouseEnter={() => onSelect(i)} onClick={() => onSelect(selected === i ? null : i)} onFocus={() => onSelect(i)}
               className="flex h-full flex-1 items-end">
               <span className="block w-full rounded-t-[3px] bg-[var(--bar)] transition-opacity"
@@ -29,8 +28,8 @@ export function VisitsChart({ series, selected, onSelect }: { series: Day[]; sel
         </div>
       </div>
       <div className="mt-1.5 flex justify-between pr-8 text-[11px] text-[var(--panel-muted)]">
-        <span>{series[0] && short(series[0].day)}</span>
-        <span>{series.length > 0 && short(series[series.length - 1].day)}</span>
+        <span>{series[0] && name(series[0].day)}</span>
+        <span>{series.length > 1 && name(series[series.length - 1].day)}</span>
       </div>
     </div>
   );

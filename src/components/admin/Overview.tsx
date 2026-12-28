@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { AppWindow, ChevronRight, Inbox, MessageSquareText, Plus, Star, CheckCircle2, History as HistoryIcon } from "lucide-react";
+import { AppWindow, ChevronRight, Inbox, MessageSquareText, Plus, Star, CheckCircle2, History as HistoryIcon, Users } from "lucide-react";
 import { call } from "./api";
 import { short, VisitsChart } from "./Chart";
 import { Loading, Segmented, when } from "./ui";
@@ -76,7 +76,7 @@ export function Overview({ data, reviews, messages, versions, active }: { data: 
         <section className="order-1 overflow-hidden rounded-[24px] bg-[var(--panel)] p-5 text-[var(--panel-ink)]" aria-label="Visites">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[13px] text-[var(--panel-muted)]">{day ? `Visites le ${short(day.day)}` : `Visites sur ${days} jours`}</p>
+              <p className="text-[13px] text-[var(--panel-muted)]">{day ? `Visites du portfolio le ${short(day.day)}` : `Visites du portfolio sur ${days} jours`}</p>
               <p className="a-title a-num mt-1 text-[56px] !leading-none">{day ? day.visits : stats ? visits : "…"}</p>
             </div>
             <div className="flex rounded-[10px] bg-white/10 p-0.5">
@@ -101,15 +101,9 @@ export function Overview({ data, reviews, messages, versions, active }: { data: 
             <div><dt className="text-[12px] text-[var(--panel-muted)]">Pages vues</dt><dd className="a-num text-[20px] font-bold">{views}</dd></div>
             <div><dt className="text-[12px] text-[var(--panel-muted)]">Clics vers vous et vos apps</dt><dd className="a-num text-[20px] font-bold">{clicks}</dd></div>
           </dl>
-          {stats && visits > 0 && (
-            <details className="mt-3 text-[12px]">
-              <summary className="cursor-pointer text-[var(--panel-muted)]">Voir les chiffres par jour</summary>
-              <table className="a-num mt-2 w-full">
-                <thead><tr className="text-left text-[var(--panel-muted)]"><th className="py-1 font-medium">Jour</th><th className="text-right font-medium">Visites</th><th className="text-right font-medium">Pages vues</th></tr></thead>
-                <tbody>{[...stats.series].reverse().filter((d) => d.views || d.visits).map((d) => <tr key={d.day} className="border-t border-[var(--panel-line)]"><td className="py-1">{short(d.day)}</td><td className="text-right">{d.visits}</td><td className="text-right">{d.views}</td></tr>)}</tbody>
-              </table>
-            </details>
-          )}
+          <button type="button" onClick={() => go("visiteurs")} className="a-btn mt-4 w-full !border-[var(--panel-line)] bg-white/10">
+            <Users size={16} />Visiteurs par jour, tous vos sites<ChevronRight size={16} />
+          </button>
         </section>
 
         {stats && (stats.pages.length > 0 || stats.clicks.length > 0) && (
