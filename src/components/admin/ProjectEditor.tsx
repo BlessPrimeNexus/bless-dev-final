@@ -150,7 +150,7 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
         <Sheet title="Aperçu de la carte" onClose={() => setPreview(false)}>
           {/* La même carte que sur le site, sans le lien. */}
           <div className="flex justify-center pb-2" onClickCapture={(e) => { e.preventDefault(); e.stopPropagation(); }}>
-            <ProjectCard p={{ ...p, name: p.name || "Nouvelle application" }} index={0} preview />
+            <div className="pj-slide" data-active="true"><ProjectCard p={{ ...p, name: p.name || "Nouvelle application" }} preview /></div>
           </div>
           <p className="mt-2 text-center text-[12px] text-muted">{dirty || isNew ? "Pas encore enregistré." : "Version en ligne."}</p>
         </Sheet>

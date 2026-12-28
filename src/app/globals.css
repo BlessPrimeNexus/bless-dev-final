@@ -41,6 +41,20 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-sans), s
 @keyframes waring { 0% { transform: scale(1); opacity: .65; } 100% { transform: scale(1.55); opacity: 0; } }
 .wapulse { box-shadow: 0 8px 22px -6px rgba(37,211,102,.7); }
 .wapulse::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid rgba(37,211,102,.6); animation: waring 2.6s ease-out infinite; pointer-events: none; }
+/* Carrousel des applications : la carte au centre ressort, ses téléphones s'écartent. */
+.pj-track { --slide: min(76vw, 310px); padding-inline: calc(50% - var(--slide) / 2); overscroll-behavior-x: contain; }
+.pj-slide { opacity: .55; transform: scale(.93); transition: opacity .35s ease, transform .35s ease; }
+.pj-slide[data-active="true"], .pj-slide:hover, .pj-slide:focus-within { opacity: 1; }
+.pj-slide[data-active="true"] { transform: scale(1); }
+@media (min-width: 768px) { .pj-slide { opacity: .82; } }
+.pj-slide[data-active="true"], .pj-slide:hover { opacity: 1; }
+.pj-card { box-shadow: 0 10px 18px -12px rgba(20,20,40,.22); }
+.pj-stage { background: radial-gradient(130% 90% at 50% 105%, hsl(var(--h) 62% 76%), hsl(var(--h) 55% 93%) 72%); }
+.pj-halo { border: 1px solid hsl(var(--h) 55% 55% / .35); }
+[data-theme="dark"] .pj-stage { background: radial-gradient(130% 90% at 50% 105%, hsl(var(--h) 48% 30%), hsl(var(--h) 28% 12%) 72%); }
+.pj-front, .pj-back { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.pj-slide[data-active="true"] span.pj-front, .pj-card:hover span.pj-front { transform: rotate(-4deg) translateX(-4%); }
+.pj-slide[data-active="true"] .pj-back, .pj-card:hover .pj-back { transform: rotate(8deg) translateX(7%); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
