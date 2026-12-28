@@ -5,8 +5,8 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "fr
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
-export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
-  const { t } = useApp();
+export function Hero() {
+  const { t, site } = useApp();
   const h = t.hero;
   const reduce = useReducedMotion();
   const [mobile, setMobile] = useState<boolean | null>(null);
@@ -71,8 +71,8 @@ export function Hero({ hasPortrait }: { hasPortrait: boolean }) {
             <span className="absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
             <div className="rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.35)]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
-                {hasPortrait ? (
-                  <Image src="/images/portrait.jpg" alt="Blessing Lusakumunu — Bless Dev" fill priority sizes="(max-width:1023px) 90vw, 520px" className="object-cover object-top" />
+                {site.portrait ? (
+                  <Image src={site.portrait} alt={`${site.owner} — ${site.name}`} fill priority sizes="(max-width:1023px) 90vw, 520px" className="object-cover object-top" />
                 ) : (
                   <div className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
                     <span className="serif text-8xl">BD</span>

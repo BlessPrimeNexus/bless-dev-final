@@ -2,10 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
-import { Header } from "@/components/Header";
-import { Footer } from "@/components/Footer";
-import { WhatsAppFab } from "@/components/WhatsAppFab";
-import { CookieBanner } from "@/components/CookieBanner";
+import { SiteChrome } from "@/components/SiteChrome";
+import { getContent } from "@/lib/content";
 import { site } from "@/data/site";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -15,6 +13,9 @@ const description = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Foun
 
 const shareDescription = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES.";
 const shareImage = { url: "/og.jpg", width: 1200, height: 630, alt: "Bless Dev — Software Engineer, Founder & Digital Creator" };
+
+// Le contenu modifié dans le tableau de bord est repris tout de suite (et au plus tard après 5 minutes).
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -48,29 +49,27 @@ export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme
 
 const themeScript = `try{var t=localStorage.getItem('bd-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "Person", name: site.owner, alternateName: "Bless Dev", jobTitle: "Founder, CEO & Chief Software Engineer", url: site.url, email: site.email, worksFor: { "@type": "Organization", name: site.company }, sameAs: Object.values(site.social) },
-    { "@type": "Organization", name: site.company, founder: { "@type": "Person", name: site.owner }, email: site.email },
-    { "@type": "WebSite", name: site.name, url: site.url },
-  ],
-};
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const content = await getContent();
+  const info = content.site;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Person", name: info.owner, alternateName: info.name, jobTitle: "Founder, CEO & Chief Software Engineer", url: info.url, email: info.email, worksFor: { "@type": "Organization", name: info.company }, sameAs: Object.values(info.social) },
+      { "@type": "Organization", name: info.company, founder: { "@type": "Person", name: info.owner }, email: info.email },
+      { "@type": "WebSite", name: info.name, url: info.url },
+    ],
+  };
   return (
     <html lang="fr" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        {/* « < » est échappé : un texte saisi ne peut pas fermer la balise script. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>
       <body id="top">
-        <Providers>
-          <Header />
-          {children}
-          <Footer />
-          <WhatsAppFab />
-          <CookieBanner />
+        <Providers content={content}>
+          <SiteChrome>{children}</SiteChrome>
         </Providers>
       </body>
     </html>

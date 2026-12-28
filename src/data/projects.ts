@@ -3,9 +3,9 @@
 export type L = { fr: string; en: string };
 export type Status = "available" | "dev" | "tbd";
 
-// Statut affiché : Disponible si l'application a un lien de téléchargement, sinon En développement.
-export function statusOf(p: { url?: string }): Status {
-  return p.url ? "available" : "dev";
+// Statut affiché : celui choisi dans le tableau de bord, sinon Disponible si l'application a un lien de téléchargement, sinon En développement.
+export function statusOf(p: { url?: string; statusOverride?: Status }): Status {
+  return p.statusOverride ?? (p.url ? "available" : "dev");
 }
 export type Project = {
   slug: string;
@@ -23,6 +23,8 @@ export type Project = {
   screenshot?: string; // ex. "/apps/shots/nom-1.jpg" : s'affiche automatiquement dans la carte
   hue: number; // teinte du visuel de remplacement
   featured?: boolean;
+  statusOverride?: Status;
+  hidden?: boolean; // masquée sur le site public
 };
 
 

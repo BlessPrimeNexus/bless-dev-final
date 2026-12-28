@@ -3,12 +3,12 @@ import { useEffect, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowUpRight, Check, X } from "lucide-react";
-import { projects, statusOf } from "@/data/projects";
+import { statusOf } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Visual, StatusBadge } from "./Projects";
 
 export function ProjectDetail({ slug }: { slug: string }) {
-  const { t, lang } = useApp();
+  const { t, lang, projects } = useApp();
   const p = projects.find((x) => x.slug === slug);
   const [open, setOpen] = useState<number | null>(null);
   const shots = p?.screenshots ?? [];

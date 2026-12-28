@@ -108,9 +108,26 @@ npm run start        # Lancer la version de production en local
 
 ---
 
+## 🔐 Tableau de bord
+
+À l'adresse `/admin` : valider, masquer ou supprimer les avis, gérer les applications (textes, liens,
+statut, icônes, captures, ordre, visibilité), modifier les textes (français et anglais), les contacts et la photo.
+
+**Activation :** sur Vercel, ajoutez la variable d'environnement `ADMIN_PASSWORD` (10 caractères
+minimum, longue et unique), puis redéployez. Sans elle, le tableau de bord reste fermé. Ne l'écrivez
+jamais dans le dépôt. La changer déconnecte toutes les sessions.
+
+**Contenu :** ce que vous enregistrez est stocké dans Neon (`portfolio_content`, `portfolio_media`) et
+**remplace** les fichiers de `src/data`. Ces fichiers servent de secours : une partie jamais modifiée dans
+le tableau de bord, ou la base indisponible, affiche leur contenu.
+
+---
+
 ## ✏️ Modifier le contenu
 
-Tout le contenu se modifie sans toucher à la mise en page.
+Le plus simple est le tableau de bord ci-dessus. Les fichiers suivants restent le contenu de départ :
+une fois les applications, les textes ou les contacts enregistrés dans le tableau de bord, leurs
+modifications ne sont plus reprises pour cette partie.
 
 | Pour modifier… | Fichier |
 |---|---|
@@ -152,7 +169,7 @@ CREATE TABLE IF NOT EXISTS comments (
 );
 ```
 
-**Valider un avis (console Neon, SQL Editor) :**
+**Valider un avis :** dans le tableau de bord (`/admin`), ou dans la console Neon (SQL Editor) :
 
 ```sql
 SELECT id, name, message, rating FROM comments WHERE approved = FALSE ORDER BY created_at DESC;

@@ -2,7 +2,6 @@
 import { Gauge, LayoutGrid, Handshake, Globe, Smartphone, Code2, Layers, Plug, Wrench, Sparkles } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
-import { site } from "@/data/site";
 import { techLogos } from "@/data/techLogos";
 
 const col = "mx-auto w-full max-w-[640px] px-5";
@@ -33,7 +32,7 @@ export function About() {
 const vIcons = { perf: Gauge, ux: LayoutGrid, clarity: Handshake } as const;
 
 export function Skills() {
-  const { t } = useApp();
+  const { t, site } = useApp();
   const s = t.tech;
   const loop = [...techLogos, ...techLogos];
   return (
@@ -86,7 +85,7 @@ export function Skills() {
 }
 
 export function Mayelia() {
-  const { t } = useApp();
+  const { t, site } = useApp();
   const m = t.mayelia;
   return (
     <section id="mayelia" className="py-[72px]">

@@ -3,14 +3,6 @@ import { useState } from "react";
 import { Check, Copy, Facebook, Instagram, Mail, MessageCircle, Megaphone, Send, Youtube } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
-import { site } from "@/data/site";
-
-export const socials = [
-  { name: "Instagram", href: site.social.instagram, Icon: Instagram },
-  { name: "Facebook", href: site.social.facebook, Icon: Facebook },
-  { name: "Telegram", href: site.social.telegram, Icon: Send },
-  { name: "YouTube", href: site.social.youtube, Icon: Youtube },
-];
 
 function Row({ Icon, label, children, href }: { Icon: typeof Mail; label: string; children: React.ReactNode; href?: string }) {
   const inner = (
@@ -27,8 +19,14 @@ function Row({ Icon, label, children, href }: { Icon: typeof Mail; label: string
 }
 
 export function Contact() {
-  const { t } = useApp();
+  const { t, site } = useApp();
   const c = t.contact;
+  const socials = [
+    { name: "Instagram", href: site.social.instagram, Icon: Instagram },
+    { name: "Facebook", href: site.social.facebook, Icon: Facebook },
+    { name: "Telegram", href: site.social.telegram, Icon: Send },
+    { name: "YouTube", href: site.social.youtube, Icon: Youtube },
+  ];
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try { await navigator.clipboard.writeText(site.whatsappChannelUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
@@ -46,7 +44,7 @@ export function Contact() {
         <Reveal delay={0.08}>
           <div className="mt-10 space-y-6">
             <Row Icon={Mail} label={c.email} href={`mailto:${site.email}`}>{site.email}</Row>
-            <Row Icon={MessageCircle} label={c.wa} href={site.whatsapp}>+243 802 506 198</Row>
+            <Row Icon={MessageCircle} label={c.wa} href={site.whatsapp}>{site.whatsappDisplay}</Row>
             <div className="flex items-center gap-4">
               <span className="grid h-[42px] w-[42px] shrink-0 place-items-center border border-line bg-card"><Megaphone size={15} strokeWidth={1.6} /></span>
               <span className="min-w-0 flex-1">

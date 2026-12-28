@@ -1,12 +1,14 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { dict, type Dict, type Lang } from "@/data/i18n";
+import type { Dict, Lang } from "@/data/i18n";
+import type { Content, SiteInfo } from "@/lib/content-schema";
+import type { Project } from "@/data/projects";
 
 type Theme = "light" | "dark";
-type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict; theme: Theme; toggleTheme: () => void };
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: Dict; site: SiteInfo; projects: Project[]; theme: Theme; toggleTheme: () => void };
 const C = createContext<Ctx | null>(null);
 
-export function Providers({ children }: { children: ReactNode }) {
+export function Providers({ content, children }: { content: Content; children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("fr");
   const [theme, setTheme] = useState<Theme>("light");
 
@@ -50,7 +52,7 @@ export function Providers({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  return <C.Provider value={{ lang, setLang, t: dict[lang], theme, toggleTheme }}>{children}</C.Provider>;
+  return <C.Provider value={{ lang, setLang, t: content.dict[lang], site: content.site, projects: content.projects, theme, toggleTheme }}>{children}</C.Provider>;
 }
 
 export function useApp() {

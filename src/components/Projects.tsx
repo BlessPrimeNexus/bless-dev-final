@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
-import { projects, statusOf, type Project, type Status } from "@/data/projects";
+import { statusOf, type Project, type Status } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
@@ -76,7 +76,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 }
 
 export function Projects() {
-  const { t } = useApp();
+  const { t, projects } = useApp();
   const reduce = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   const raf = useRef<number | null>(null);

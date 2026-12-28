@@ -8,7 +8,7 @@ const links = ["about", "skills", "projects", "mayelia", "services", "contact"] 
 
 // Mobile : logo + bouton uniquement (identique à la vidéo). Bureau : navigation et sélecteurs en plus.
 export function Header() {
-  const { t, lang, setLang, theme, toggleTheme } = useApp();
+  const { t, site, lang, setLang, theme, toggleTheme } = useApp();
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 4);
@@ -21,9 +21,9 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-40 transition-[background-color,backdrop-filter] duration-300"
       style={{ background: solid ? "color-mix(in srgb, var(--bg) 82%, transparent)" : "color-mix(in srgb, var(--bg) 60%, transparent)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
       <div className="mx-auto flex h-[79px] max-w-[1120px] items-center justify-between px-5 lg:px-10">
-        <a href="#top" className="flex items-center gap-[3px]" aria-label="Bless Dev">
+        <a href="#top" className="flex items-center gap-[3px]" aria-label={site.name}>
           <Logo />
-          <span className="text-[15px] font-bold tracking-[-0.01em] text-fg">Bless Dev</span>
+          <span className="text-[15px] font-bold tracking-[-0.01em] text-fg">{site.name}</span>
         </a>
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Principal">
           {links.map((l) => (
