@@ -17,7 +17,7 @@ export function Reviews() {
   const [message, setMessage] = useState("");
   const [rating, setRating] = useState(0);
   const [hp, setHp] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error" | "invalid">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "ok" | "error" | "invalid" | "limit">("idle");
 
   const load = async () => {
     try {
@@ -46,6 +46,10 @@ export function Reviews() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, message, rating: rating || null, website: hp }),
       });
+      if (res.status === 429) {
+        setStatus("limit");
+        return;
+      }
       if (!res.ok) throw new Error("server");
       setStatus("ok");
       setName("");
@@ -102,6 +106,7 @@ export function Reviews() {
 
             {status === "ok" && <p className="text-[12px] leading-[18px] text-muted">{r.thanks}</p>}
             {status === "error" && <p className="text-[12px] leading-[18px] text-[#c0392b]">{r.error}</p>}
+            {status === "limit" && <p className="text-[12px] leading-[18px] text-[#c0392b]">{r.limit}</p>}
             {status === "invalid" && <p className="text-[12px] leading-[18px] text-[#c0392b]">{r.invalid}</p>}
           </form>
         </Reveal>

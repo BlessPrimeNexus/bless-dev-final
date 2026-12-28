@@ -1,8 +1,11 @@
+import { createHash } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+const MAX_PER_HOUR = 3; // envois acceptés par visiteur et par heure
 
 function db() {
   const url = process.env.DATABASE_URL;
@@ -21,7 +24,23 @@ export async function GET() {
   }
 }
 
-// Écriture : l'avis est publié immédiatement (approved = true).
+// Empreinte de l'adresse IP : on ne stocke jamais l'adresse elle-même.
+function visitorHash(req: Request) {
+  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "inconnu";
+  return createHash("sha256").update(`${process.env.DATABASE_URL}:${ip}`).digest("hex");
+}
+
+// Vrai si ce visiteur a dépassé la limite. La table est créée automatiquement.
+async function tooMany(sql: ReturnType<typeof db>, hash: string) {
+  await sql`CREATE TABLE IF NOT EXISTS comment_limits (ip_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+  await sql`DELETE FROM comment_limits WHERE created_at < now() - INTERVAL '1 day'`;
+  const rows = await sql`SELECT count(*)::int AS n FROM comment_limits WHERE ip_hash = ${hash} AND created_at > now() - INTERVAL '1 hour'`;
+  if (Number(rows[0]?.n ?? 0) >= MAX_PER_HOUR) return true;
+  await sql`INSERT INTO comment_limits (ip_hash) VALUES (${hash})`;
+  return false;
+}
+
+// Écriture : l'avis attend la validation du propriétaire (approved = false).
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
   try {
@@ -48,7 +67,10 @@ export async function POST(req: Request) {
 
   try {
     const sql = db();
-    await sql`INSERT INTO comments (name, message, rating, approved) VALUES (${name}, ${message}, ${rating}, TRUE)`;
+    if (await tooMany(sql, visitorHash(req))) {
+      return NextResponse.json({ error: "limit" }, { status: 429 });
+    }
+    await sql`INSERT INTO comments (name, message, rating, approved) VALUES (${name}, ${message}, ${rating}, FALSE)`;
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "server" }, { status: 500 });

@@ -132,7 +132,7 @@ Une application avec un `url` affiche **Disponible**, sans `url` elle affiche **
 
 ## 💬 Avis des visiteurs
 
-Les avis sont stockés dans une base **Neon Postgres** et publiés automatiquement dès leur envoi.
+Les avis sont stockés dans une base **Neon Postgres** et **n'apparaissent qu'après votre validation**. Chaque visiteur est limité à 3 envois par heure.
 Un champ piège invisible bloque les robots, et les champs sont contrôlés côté serveur.
 
 **Configuration (une seule fois) :**
@@ -147,9 +147,16 @@ CREATE TABLE IF NOT EXISTS comments (
   name TEXT NOT NULL CHECK (char_length(name) BETWEEN 2 AND 60),
   message TEXT NOT NULL CHECK (char_length(message) BETWEEN 5 AND 600),
   rating SMALLINT CHECK (rating BETWEEN 1 AND 5),
-  approved BOOLEAN NOT NULL DEFAULT TRUE,
+  approved BOOLEAN NOT NULL DEFAULT FALSE,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+```
+
+**Valider un avis (console Neon, SQL Editor) :**
+
+```sql
+SELECT id, name, message, rating FROM comments WHERE approved = FALSE ORDER BY created_at DESC;
+UPDATE comments SET approved = TRUE WHERE id = <numéro>;
 ```
 
 **Supprimer un avis indésirable :**
