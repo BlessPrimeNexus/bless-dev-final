@@ -22,8 +22,9 @@ export async function POST(req: Request) {
   if (!site) return done();
 
   const body = await req.text().then((t) => JSON.parse(t.slice(0, 200))).catch(() => null);
-  if (!body) return done();
-  const kinds = ["view", ...(body.visit === true ? ["visit"] : []), ...(body.visitor === true ? ["visitor"] : [])];
+  // Seul le premier passage du jour est compté (une ancienne copie de m.js pouvait envoyer plus).
+  if (body?.visitor !== true) return done();
+  const kinds = ["view", "visit", "visitor"];
   const device = /Mobi|Android|iPhone/i.test(agent) ? "mobile" : "ordinateur";
 
   try {

@@ -165,18 +165,14 @@ export function VisitorsPanel({ notify, active }: { notify: Notify; active: bool
               <thead>
                 <tr className="border-b border-line text-left text-[12px] text-muted">
                   <th className="py-3 pl-4 font-medium">{by === "day" ? "Jour" : by === "week" ? "Semaine" : "Mois"}</th>
-                  <th className="py-3 text-right font-medium">Visiteurs</th>
-                  <th className="py-3 text-right font-medium">Visites</th>
-                  <th className="py-3 pr-4 text-right font-medium">Pages</th>
+                  <th className="py-3 pr-4 text-right font-medium">Visiteurs</th>
                 </tr>
               </thead>
               <tbody>
                 {[...rows].reverse().map((r) => (
                   <tr key={r.day} className="border-b border-line last:border-0">
                     <td className="py-2.5 pl-4 first-letter:uppercase">{label(r.day, by)}</td>
-                    <td className="py-2.5 text-right text-[15px] font-bold">{shown(r.visitors)}</td>
-                    <td className="py-2.5 text-right text-muted">{r.visits}</td>
-                    <td className="py-2.5 pr-4 text-right text-muted">{r.views}</td>
+                    <td className="py-2.5 pr-4 text-right text-[15px] font-bold">{shown(r.visitors)}</td>
                   </tr>
                 ))}
               </tbody>

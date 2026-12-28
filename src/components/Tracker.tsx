@@ -1,9 +1,10 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { CONSENT_EVENT, CONSENT_KEY } from "./CookieBanner";
 
 const DAY_KEY = "bd-visit-day";
+const PAGES_KEY = "bd-visit-pages";
 
 const accepted = () => {
   try { return localStorage.getItem(CONSENT_KEY) === "accepted"; } catch { return false; }
@@ -17,29 +18,29 @@ function send(kind: "visit" | "view" | "click" | "visitor", name: string, ref = 
 // Mesure d'audience anonyme, uniquement après « Accepter ».
 export function Tracker() {
   const path = usePathname();
-  const counted = useRef("");
 
   useEffect(() => {
     const view = () => {
-      if (!accepted() || counted.current === path) return;
-      counted.current = path;
+      if (!accepted()) return;
+      // Une personne compte une seule fois par jour : le navigateur retient la date et les pages déjà comptées, aucun identifiant.
       try {
-        if (!sessionStorage.getItem("bd-visit")) {
-          sessionStorage.setItem("bd-visit", "1");
-          send("visit", path, document.referrer);
-        }
-        // Une seule fois par jour et par appareil : le navigateur retient la date, aucun identifiant.
         const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Kinshasa" });
         if (localStorage.getItem(DAY_KEY) !== today) {
           localStorage.setItem(DAY_KEY, today);
+          localStorage.removeItem(PAGES_KEY);
+          send("visit", path, document.referrer);
           send("visitor", path);
         }
+        const seen: string[] = JSON.parse(localStorage.getItem(PAGES_KEY) || "[]");
+        if (!seen.includes(path)) {
+          localStorage.setItem(PAGES_KEY, JSON.stringify([...seen, path]));
+          send("view", path);
+        }
       } catch {}
-      send("view", path);
     };
     const changed = () => {
-      // Choix retiré : la date gardée sur l'appareil est effacée.
-      if (!accepted()) try { localStorage.removeItem(DAY_KEY); } catch {}
+      // Choix retiré : ce qui est gardé sur l'appareil est effacé.
+      if (!accepted()) try { localStorage.removeItem(DAY_KEY); localStorage.removeItem(PAGES_KEY); } catch {}
       view();
     };
     view();

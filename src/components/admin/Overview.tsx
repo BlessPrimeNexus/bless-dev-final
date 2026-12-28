@@ -51,7 +51,6 @@ export function Overview({ data, reviews, messages, versions, active }: { data: 
   const online = data?.projects.filter((p) => !p.hidden).length;
 
   const visits = stats?.series.reduce((s, d) => s + d.visits, 0) ?? 0;
-  const views = stats?.series.reduce((s, d) => s + d.views, 0) ?? 0;
   const clicks = stats?.clicks.reduce((s, c) => s + c.count, 0) ?? 0;
   const day = selected !== null ? stats?.series[selected] : undefined;
   const delta = stats?.hasPrevious && stats.previousVisits > 0 ? Math.round(((visits - stats.previousVisits) / stats.previousVisits) * 100) : null;
@@ -73,10 +72,10 @@ export function Overview({ data, reviews, messages, versions, active }: { data: 
   return (
     <div className="flex flex-col gap-4 lg:grid lg:grid-cols-[1.6fr_1fr] lg:items-start">
       <div className="contents lg:block lg:space-y-4">
-        <section className="order-1 overflow-hidden rounded-[24px] bg-[var(--panel)] p-5 text-[var(--panel-ink)]" aria-label="Visites">
+        <section className="order-1 overflow-hidden rounded-[24px] bg-[var(--panel)] p-5 text-[var(--panel-ink)]" aria-label="Visiteurs">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-[13px] text-[var(--panel-muted)]">{day ? `Visites du portfolio le ${short(day.day)}` : `Visites du portfolio sur ${days} jours`}</p>
+              <p className="text-[13px] text-[var(--panel-muted)]">{day ? `Visiteurs du portfolio le ${short(day.day)}` : `Visiteurs du portfolio sur ${days} jours`}</p>
               <p className="a-title a-num mt-1 text-[56px] !leading-none">{day ? day.visits : stats ? visits : "…"}</p>
             </div>
             <div className="flex rounded-[10px] bg-white/10 p-0.5">
@@ -86,19 +85,18 @@ export function Overview({ data, reviews, messages, versions, active }: { data: 
             </div>
           </div>
           <p className="mt-2 min-h-[18px] text-[12px] text-[var(--panel-muted)]">
-            {day ? `${day.views} pages vues` : delta !== null ? `${delta >= 0 ? "+" : ""}${delta} % par rapport aux ${days} jours précédents` : ""}
+            {!day && delta !== null ? `${delta >= 0 ? "+" : ""}${delta} % par rapport aux ${days} jours précédents` : ""}
           </p>
           {error ? (
             <div className="mt-4 text-[13px]"><p>{error}</p><button type="button" onClick={load} className="a-btn mt-3 !border-white/25">Réessayer</button></div>
           ) : !stats ? (
             <div className="mt-3 h-[150px] animate-pulse rounded-[12px] bg-white/10" />
           ) : visits === 0 ? (
-            <p className="mt-4 rounded-[12px] border border-[var(--panel-line)] p-4 text-[13px] leading-[20px] text-[var(--panel-muted)]">Aucune visite comptée sur cette période. Seuls les visiteurs qui acceptent la bannière sont comptés, et vos propres visites sont ignorées.</p>
+            <p className="mt-4 rounded-[12px] border border-[var(--panel-line)] p-4 text-[13px] leading-[20px] text-[var(--panel-muted)]">Aucun visiteur compté sur cette période. Seuls les visiteurs qui acceptent la bannière sont comptés, et vos propres passages sont ignorés.</p>
           ) : (
-            <div className="mt-3"><VisitsChart series={stats.series} selected={selected} onSelect={setSelected} /></div>
+            <div className="mt-3"><VisitsChart series={stats.series} selected={selected} onSelect={setSelected} unit="visiteurs" /></div>
           )}
-          <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[var(--panel-line)] pt-4">
-            <div><dt className="text-[12px] text-[var(--panel-muted)]">Pages vues</dt><dd className="a-num text-[20px] font-bold">{views}</dd></div>
+          <dl className="mt-4 border-t border-[var(--panel-line)] pt-4">
             <div><dt className="text-[12px] text-[var(--panel-muted)]">Clics vers vous et vos apps</dt><dd className="a-num text-[20px] font-bold">{clicks}</dd></div>
           </dl>
           <button type="button" onClick={() => go("visiteurs")} className="a-btn mt-4 w-full !border-[var(--panel-line)] bg-white/10">
