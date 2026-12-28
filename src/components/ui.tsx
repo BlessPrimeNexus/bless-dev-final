@@ -1,6 +1,6 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
   const reduce = useReducedMotion();
@@ -24,17 +24,18 @@ export function Sparkle({ className = "", size = 18 }: { className?: string; siz
 
 // Logo : deux chevrons orange reliés par une barre (proportions 45 × 30 px, comme le template).
 export function Logo({ size = 30 }: { size?: number }) {
+  const id = useId();
   return (
     <svg aria-hidden width={size * 1.5} height={size} viewBox="0 0 90 60" className="shrink-0">
       <defs>
-        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#ffb21f" />
           <stop offset="1" stopColor="#f2551d" />
         </linearGradient>
       </defs>
-      <path fillRule="evenodd" fill="url(#lg)" d="M3 32 L40 9 L40 55 Z M15 32 L31 22 L31 42 Z" />
-      <rect x="44" y="1" width="8" height="58" rx="3" fill="url(#lg)" />
-      <path fill="url(#lg)" d="M56 13 L88 32 L56 53 Z" />
+      <path fillRule="evenodd" fill={`url(#${id})`} d="M3 32 L40 9 L40 55 Z M15 32 L31 22 L31 42 Z" />
+      <rect x="44" y="1" width="8" height="58" rx="3" fill={`url(#${id})`} />
+      <path fill={`url(#${id})`} d="M56 13 L88 32 L56 53 Z" />
     </svg>
   );
 }

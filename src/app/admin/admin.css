@@ -1,0 +1,35 @@
+/* Tableau de bord : mêmes couleurs et polices que le portfolio. */
+.adm {
+  --panel: #161e48; --panel-line: rgba(255,255,255,.12); --panel-ink: #f5f3ee; --panel-muted: #adb3d6; --bar: #ff8a3d;
+  --ok: #137a55; --warn: #a75a06; --bad: #b8362a; --soft: #f0eeea;
+  min-height: 100vh; min-height: 100dvh; background: var(--bg); color: var(--fg); -webkit-tap-highlight-color: transparent;
+}
+[data-theme="dark"] .adm { --panel: #171c38; --panel-line: rgba(255,255,255,.1); --ok: #4cc79a; --warn: #e8a24a; --bad: #ff8b7e; --soft: #202025; }
+
+.a-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.a-list > * + * { border-top: 1px solid var(--line); }
+.a-title { font-family: var(--font-serif), Georgia, serif; font-weight: 400; line-height: 1.1; }
+.a-h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.a-num { font-variant-numeric: tabular-nums; }
+
+.a-btn { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 1px solid transparent; padding: 0 16px; font-size: 14px; font-weight: 600; white-space: nowrap; transition: background-color .15s, border-color .15s, opacity .15s, transform .1s; }
+.a-btn:active { transform: scale(.98); }
+.a-btn:disabled { opacity: .45; }
+.a-primary { background: var(--fg); color: var(--bg); }
+.a-ghost { border-color: var(--line); background: var(--card); color: var(--fg); }
+.a-ghost:hover { border-color: var(--muted); }
+.a-danger { border-color: var(--line); background: var(--card); color: var(--bad); }
+.a-icon { display: grid; height: 44px; width: 44px; flex-shrink: 0; place-items: center; border-radius: 12px; color: var(--fg); transition: background-color .15s; }
+.a-icon:hover, .a-icon:active { background: var(--soft); }
+
+.a-input { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--card); padding: 11px 14px; font-size: 16px; line-height: 1.45; outline: none; transition: border-color .15s, box-shadow .15s; }
+.a-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+
+.a-row { display: flex; width: 100%; align-items: center; gap: 12px; padding: 14px 16px; text-align: left; transition: background-color .15s; }
+button.a-row:hover, a.a-row:hover { background: var(--soft); }
+
+.a-skeleton { border-radius: 12px; background: var(--soft); animation: a-pulse 1.2s ease-in-out infinite; }
+@keyframes a-pulse { 50% { opacity: .55; } }
+
+.a-sheet { animation: a-up .22s cubic-bezier(.22,1,.36,1); }
+@keyframes a-up { from { transform: translateY(24px); opacity: 0; } }

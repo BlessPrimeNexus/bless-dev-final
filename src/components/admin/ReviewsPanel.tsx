@@ -1,77 +1,80 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
-import { Star, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { MessageSquareText, Reply, Star, Trash2 } from "lucide-react";
 import { call } from "./api";
-import { btn, iconButton, Pills, type Notify } from "./ui";
+import { Empty, Loading, plain, SearchInput, Segmented, Sheet, useConfirm, when, type Notify } from "./ui";
+import { reviewState, type Review } from "./types";
 
-type Review = { id: number; name: string; message: string; rating: number | null; approved: boolean; hidden: boolean; created_at: string };
-type Tab = "pending" | "published" | "hidden";
+type Tab = ReturnType<typeof reviewState>;
 
-const tabOf = (r: Review): Tab => (r.approved ? "published" : r.hidden ? "hidden" : "pending");
-
-export function ReviewsPanel({ notify, onPending }: { notify: Notify; onPending: (n: number) => void }) {
-  const [items, setItems] = useState<Review[] | null>(null);
-  const [error, setError] = useState("");
-  const [tab, setTab] = useState<Tab>("pending");
+export function ReviewsPanel({ items, error, reload, notify }: { items: Review[] | null; error: string; reload: () => Promise<void>; notify: Notify }) {
+  const [tab, setTab] = useState<Tab | null>(null);
+  const [query, setQuery] = useState("");
   const [busy, setBusy] = useState<number | null>(null);
+  const [replying, setReplying] = useState<{ review: Review; text: string } | null>(null);
+  const confirm = useConfirm();
+  if (!items) return <Loading error={error} retry={reload} />;
 
-  const load = useCallback(async () => {
-    try {
-      const data = await call<{ items: Review[] }>("/api/admin/comments");
-      setItems(data.items);
-      setError("");
-    } catch (e) {
-      setError((e as Error).message);
-    }
-  }, []);
-  useEffect(() => { load(); }, [load]);
-  useEffect(() => { onPending(items?.filter((r) => tabOf(r) === "pending").length ?? 0); }, [items, onPending]);
+  const count = (t: Tab) => items.filter((r) => reviewState(r) === t).length;
+  const current: Tab = tab ?? (count("pending") ? "pending" : "published");
+  const q = plain(query);
+  const list = items.filter((r) => reviewState(r) === current && (!q || plain(`${r.name} ${r.message}`).includes(q)));
 
-  const act = async (r: Review, action: "publish" | "hide" | "delete") => {
-    if (action === "delete" && !window.confirm(`Supprimer définitivement l'avis de ${r.name} ?`)) return;
+  const act = async (r: Review, action: "publish" | "hide" | "delete" | "reply", reply?: string) => {
+    if (action === "delete" && !(await confirm({ title: "Supprimer l'avis ?", text: `L'avis de ${r.name} sera effacé définitivement.`, action: "Supprimer", danger: true }))) return false;
     setBusy(r.id);
     try {
       if (action === "delete") await call("/api/admin/comments", "DELETE", { id: r.id });
-      else await call("/api/admin/comments", "PATCH", { id: r.id, action });
-      notify(action === "publish" ? "Avis publié" : action === "hide" ? "Avis masqué" : "Avis supprimé");
-      await load();
+      else await call("/api/admin/comments", "PATCH", { id: r.id, action, reply });
+      notify(action === "publish" ? "Avis publié" : action === "hide" ? "Avis masqué" : action === "delete" ? "Avis supprimé" : reply?.trim() ? "Réponse enregistrée" : "Réponse retirée");
+      await reload();
+      return true;
     } catch (e) {
       notify((e as Error).message, true);
+      return false;
     } finally {
       setBusy(null);
     }
   };
 
-  if (error) return <div className="card p-6 text-[13px]"><p>{error}</p><button onClick={load} className={`${btn} btn-outline mt-4`}>Réessayer</button></div>;
-  if (!items) return <p className="py-10 text-center text-[13px] text-muted">Chargement…</p>;
-
-  const count = (t: Tab) => items.filter((r) => tabOf(r) === t).length;
-  const list = items.filter((r) => tabOf(r) === tab);
-
   return (
-    <div>
-      <Pills label="Filtrer les avis" value={tab} onChange={setTab} options={[["pending", `En attente · ${count("pending")}`], ["published", `Publiés · ${count("published")}`], ["hidden", `Masqués · ${count("hidden")}`]]} />
-      <div className="mt-5 space-y-4">
-        {!list.length && <p className="py-10 text-center text-[13px] text-muted">{tab === "pending" ? "Aucun avis à valider." : tab === "published" ? "Aucun avis publié." : "Aucun avis masqué."}</p>}
-        {list.map((r) => (
-          <article key={r.id} className="card p-5">
-            <div className="flex items-start gap-3">
-              <span className="serif grid h-10 w-10 shrink-0 place-items-center rounded-full bg-chip text-[18px] text-navy">{r.name.charAt(0).toUpperCase()}</span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-semibold [overflow-wrap:anywhere]">{r.name}</p>
-                <p className="mt-0.5 text-[11px] text-muted">{new Date(r.created_at).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</p>
-                {r.rating && <div className="mt-1 flex gap-0.5" aria-label={`${r.rating}/5`}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={12} className={n <= r.rating! ? "fill-[#f9c70c] text-[#f9c70c]" : "text-line"} />)}</div>}
+    <div className="mx-auto max-w-[720px] space-y-3">
+      <Segmented label="Filtrer les avis" value={current} onChange={setTab} options={[["pending", "En attente", count("pending")], ["published", "Publiés", count("published")], ["hidden", "Masqués", count("hidden")]]} />
+      {items.length > 5 && <SearchInput value={query} onChange={setQuery} placeholder="Chercher un avis" />}
+      {!list.length && (
+        <div className="a-card"><Empty icon={<MessageSquareText size={20} />} title={query ? "Aucun avis trouvé" : current === "pending" ? "Aucun avis à valider" : current === "published" ? "Aucun avis publié" : "Aucun avis masqué"} /></div>
+      )}
+      {list.map((r) => (
+        <article key={r.id} className="a-card p-4">
+          <div className="flex items-center gap-3">
+            <span className="a-title grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[var(--soft)] text-[19px] text-navy">{r.name.charAt(0).toUpperCase()}</span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[14px] font-bold">{r.name}</p>
+              <div className="flex items-center gap-2 text-[12px] text-muted">
+                {r.rating && <span className="flex gap-0.5" aria-label={`${r.rating} sur 5`}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={11} className={n <= r.rating! ? "fill-[#f9c70c] text-[#f9c70c]" : "text-line"} />)}</span>}
+                <span>{when(r.created_at)}</span>
               </div>
             </div>
-            <p className="serif-i mt-3 text-[18px] leading-[26px] [overflow-wrap:anywhere]">« {r.message} »</p>
-            <div className="mt-4 flex gap-2">
-              {tab !== "published" && <button disabled={busy === r.id} onClick={() => act(r, "publish")} className={`${btn} btn-dark !h-10 flex-1`}>Publier</button>}
-              {tab !== "hidden" && <button disabled={busy === r.id} onClick={() => act(r, "hide")} className={`${btn} btn-outline !h-10 flex-1`}>Masquer</button>}
-              <button disabled={busy === r.id} onClick={() => act(r, "delete")} aria-label="Supprimer" className={`${iconButton} !text-[#c0392b]`}><Trash2 size={15} /></button>
-            </div>
-          </article>
-        ))}
-      </div>
+            <button type="button" disabled={busy === r.id} onClick={() => act(r, "delete")} aria-label="Supprimer" className="a-icon !text-muted"><Trash2 size={17} /></button>
+          </div>
+          <p className="mt-3 text-[15px] leading-[23px] [overflow-wrap:anywhere]">{r.message}</p>
+          {r.reply && <p className="mt-3 border-l-2 border-accent pl-3 text-[13px] leading-[20px] text-body [overflow-wrap:anywhere]">{r.reply}</p>}
+          <div className="mt-4 flex gap-2">
+            {current !== "published" && <button type="button" disabled={busy === r.id} onClick={() => act(r, "publish")} className="a-btn a-primary flex-1">Publier</button>}
+            {current !== "hidden" && <button type="button" disabled={busy === r.id} onClick={() => act(r, "hide")} className="a-btn a-ghost flex-1">Masquer</button>}
+            <button type="button" disabled={busy === r.id} onClick={() => setReplying({ review: r, text: r.reply ?? "" })} className="a-btn a-ghost flex-1"><Reply size={16} />{r.reply ? "Modifier" : "Répondre"}</button>
+          </div>
+        </article>
+      ))}
+
+      {replying && (
+        <Sheet title={`Répondre à ${replying.review.name}`} onClose={() => setReplying(null)}>
+          <p className="mb-3 text-[13px] leading-[19px] text-muted">La réponse s'affiche sous l'avis, sur votre site.</p>
+          <textarea aria-label="Votre réponse" autoFocus rows={4} maxLength={600} value={replying.text} onChange={(e) => setReplying({ ...replying, text: e.target.value })} className="a-input" />
+          <button type="button" disabled={busy !== null} className="a-btn a-primary mt-3 w-full"
+            onClick={async () => { if (await act(replying.review, "reply", replying.text)) setReplying(null); }}>Enregistrer la réponse</button>
+        </Sheet>
+      )}
     </div>
   );
 }

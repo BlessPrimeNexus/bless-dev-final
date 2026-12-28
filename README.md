@@ -45,7 +45,7 @@ fluides au défilement et une galerie de produits qui défile horizontalement.
 | **Mayelia** | Présentation de MAYELIA TECHNOLOGIES et de ses domaines |
 | **Services** | Sites web, applications Android, logiciels, plateformes, intégrations d'API |
 | **Avis** | Témoignages de visiteurs, avec formulaire et validation |
-| **Contact** | Email, WhatsApp, chaîne WhatsApp et réseaux sociaux |
+| **Contact** | Formulaire, email, WhatsApp, chaîne WhatsApp et réseaux sociaux |
 
 ---
 
@@ -110,14 +110,22 @@ npm run start        # Lancer la version de production en local
 
 ## 🔐 Tableau de bord
 
-À l'adresse `/admin` : valider, masquer ou supprimer les avis, gérer les applications (textes, liens,
-statut, icônes, captures, ordre, visibilité), modifier les textes (français et anglais), les contacts et la photo.
+À l'adresse `/admin`, installable sur l'écran d'accueil du téléphone :
+
+- **Accueil** : visites, pages vues, provenance, appareils, clics, choses à traiter, activité récente.
+- **Messages** : ceux du formulaire de contact (lu, archivé, réponse par e-mail ou WhatsApp).
+- **Avis** : publier, masquer, supprimer, répondre.
+- **Applications** : ajouter, modifier, dupliquer, masquer, ordonner, avec aperçu de la carte.
+- **Textes** (français et anglais), **contacts et photo**, **historique** (restauration), **sauvegarde**.
+
+**Mesure d'audience :** seulement pour les visiteurs qui acceptent la bannière, en totaux par jour, sans
+adresse IP ni identifiant (table `portfolio_stats`).
 
 **Activation :** sur Vercel, ajoutez la variable d'environnement `ADMIN_PASSWORD` (10 caractères
 minimum, longue et unique), puis redéployez. Sans elle, le tableau de bord reste fermé. Ne l'écrivez
 jamais dans le dépôt. La changer déconnecte toutes les sessions.
 
-**Contenu :** ce que vous enregistrez est stocké dans Neon (`portfolio_content`, `portfolio_media`) et
+**Contenu :** ce que vous enregistrez est stocké dans Neon (`portfolio_content`, `portfolio_media`, `portfolio_history`) et
 **remplace** les fichiers de `src/data`. Ces fichiers servent de secours : une partie jamais modifiée dans
 le tableau de bord, ou la base indisponible, affiche leur contenu.
 

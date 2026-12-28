@@ -17,7 +17,7 @@ function db() {
 export async function GET() {
   try {
     const sql = db();
-    const rows = await sql`SELECT id, name, message, rating, created_at FROM comments WHERE approved = TRUE ORDER BY created_at DESC LIMIT 50`;
+    const rows = await sql`SELECT id, name, message, rating, created_at, to_jsonb(comments)->>'reply' AS reply FROM comments WHERE approved = TRUE ORDER BY created_at DESC LIMIT 50`;
     return NextResponse.json({ items: rows });
   } catch {
     return NextResponse.json({ items: [] });

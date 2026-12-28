@@ -25,3 +25,16 @@ export async function ensureLoginTable(sql: ReturnType<typeof db>) {
 export async function ensureCommentsHidden(sql: ReturnType<typeof db>) {
   await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS hidden BOOLEAN NOT NULL DEFAULT FALSE`;
 }
+export async function ensureHistoryTable(sql: ReturnType<typeof db>) {
+  await sql`CREATE TABLE IF NOT EXISTS portfolio_history (id BIGSERIAL PRIMARY KEY, key TEXT NOT NULL, value JSONB NOT NULL, saved_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+}
+export async function ensureMessagesTable(sql: ReturnType<typeof db>) {
+  await sql`CREATE TABLE IF NOT EXISTS portfolio_messages (id BIGSERIAL PRIMARY KEY, name TEXT NOT NULL, contact TEXT NOT NULL, message TEXT NOT NULL, read BOOLEAN NOT NULL DEFAULT FALSE, archived BOOLEAN NOT NULL DEFAULT FALSE, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
+}
+// Compteurs anonymes par jour : aucune adresse IP ni identifiant de visiteur.
+export async function ensureStatsTable(sql: ReturnType<typeof db>) {
+  await sql`CREATE TABLE IF NOT EXISTS portfolio_stats (day DATE NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL, source TEXT NOT NULL, device TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, kind, name, source, device))`;
+}
+export async function ensureReplyColumn(sql: ReturnType<typeof db>) {
+  await sql`ALTER TABLE comments ADD COLUMN IF NOT EXISTS reply TEXT`;
+}

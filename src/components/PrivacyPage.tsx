@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { useApp } from "./Providers";
+import { resetConsent } from "./CookieBanner";
 
 export function PrivacyPage() {
   const { t } = useApp();
@@ -19,6 +20,7 @@ export function PrivacyPage() {
           </section>
         ))}
       </div>
+      <button type="button" onClick={resetConsent} className="btn btn-outline mt-6">{c.change}</button>
     </main>
   );
 }

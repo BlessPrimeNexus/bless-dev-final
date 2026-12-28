@@ -1,7 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import { defaultSite, type SiteInfo } from "@/lib/content-schema";
-import { btn, Field, ImagePicker, input, SaveBar, Thumb, type Notify } from "./ui";
+import { Field, ImagePicker, SaveBar, Thumb, type Notify } from "./ui";
+
+const input = "a-input";
 
 export function ContactsPanel({ info, save, saving, notify, onDirty }: {
   info: SiteInfo; save: (next: SiteInfo) => Promise<SiteInfo | null>; saving: boolean; notify: Notify; onDirty: (d: boolean) => void;
@@ -9,6 +11,7 @@ export function ContactsPanel({ info, save, saving, notify, onDirty }: {
   const [draft, setDraft] = useState(info);
   const dirty = JSON.stringify(draft) !== JSON.stringify(info);
   useEffect(() => { onDirty(dirty); }, [dirty, onDirty]);
+  useEffect(() => { setDraft(info); }, [info]);
 
   const text = (key: "name" | "owner" | "entrepreneurial" | "company" | "signature" | "email" | "whatsappDisplay" | "whatsappChannelUrl", label: string, type = "text", hint?: string) => (
     <Field label={label} hint={hint}><input className={input} type={type} value={draft[key]} onChange={(e) => setDraft((d) => ({ ...d, [key]: e.target.value }))} /></Field>
@@ -18,8 +21,9 @@ export function ContactsPanel({ info, save, saving, notify, onDirty }: {
   );
 
   return (
-    <div>
-      <section className="card space-y-5 p-5">
+    <div className="mx-auto max-w-[720px]">
+      <h2 className="a-h2 mb-2 px-1">Contacts et réseaux</h2>
+      <section className="a-card space-y-5 p-4">
         {text("email", "E-mail", "email")}
         {text("whatsappDisplay", "Numéro WhatsApp", "tel", "Avec l'indicatif du pays.")}
         {text("whatsappChannelUrl", "Chaîne WhatsApp", "url")}
@@ -28,12 +32,13 @@ export function ContactsPanel({ info, save, saving, notify, onDirty }: {
         {social("telegram", "Telegram")}
         {social("youtube", "YouTube")}
       </section>
-      <section className="card mt-4 space-y-5 p-5">
+      <h2 className="a-h2 mb-2 mt-6 px-1">Photo et identité</h2>
+      <section className="a-card space-y-5 p-4">
         <div className="flex items-start gap-4">
-          <Thumb src={draft.portrait} alt="Portrait" className="h-[100px] w-[80px] rounded-[8px]" />
+          <Thumb src={draft.portrait} alt="Portrait" className="h-[100px] w-[80px] rounded-[12px]" />
           <div className="flex flex-col gap-2">
             <ImagePicker label="Changer la photo" max={1400} notify={notify} onDone={(src) => setDraft((d) => ({ ...d, portrait: src }))} />
-            {draft.portrait !== defaultSite.portrait && <button type="button" onClick={() => setDraft((d) => ({ ...d, portrait: defaultSite.portrait }))} className={`${btn} btn-outline !h-10`}>Photo d'origine</button>}
+            {draft.portrait !== defaultSite.portrait && <button type="button" onClick={() => setDraft((d) => ({ ...d, portrait: defaultSite.portrait }))} className="a-btn a-ghost">Photo d'origine</button>}
           </div>
         </div>
         {text("name", "Nom affiché")}

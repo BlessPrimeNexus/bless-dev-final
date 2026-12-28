@@ -33,11 +33,11 @@ export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" |
   );
 }
 
-function ProjectCard({ p, index }: { p: Project; index: number }) {
+export function ProjectCard({ p, index, preview = false }: { p: Project; index: number; preview?: boolean }) {
   const { t, lang } = useApp();
   const shot = p.cardImage === "icon" ? undefined : p.screenshots?.[0];
   return (
-    <Link href={`/projets/${p.slug}`} aria-label={`${t.cta.discover} : ${p.name}`}
+    <Link href={`/projets/${p.slug}`} prefetch={preview ? false : undefined} aria-label={`${t.cta.discover} : ${p.name}`}
       className="group relative flex w-[min(80vw,340px)] shrink-0 flex-col overflow-hidden rounded-[22px] border border-line bg-gradient-to-b from-card to-bg shadow-[0_30px_60px_-30px_rgba(0,0,0,.95)] transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1.5 hover:border-muted hover:shadow-[0_40px_80px_-30px_rgba(120,110,255,.35)]">
       {/* Média */}
       <div className="relative m-2.5 overflow-hidden rounded-[14px] bg-black aspect-[4/3]">

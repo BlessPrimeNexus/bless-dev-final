@@ -1,30 +1,76 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { ExternalLink, LogOut, Moon, Sun } from "lucide-react";
-import type { Project } from "@/data/projects";
-import type { ContentKey, SiteInfo, TextOverrides } from "@/lib/content-schema";
-import { useApp } from "@/components/Providers";
+import { AppWindow, History, Home, Inbox, LayoutGrid, MessageSquareText, Search, Settings, Type, UserRound, ExternalLink } from "lucide-react";
+import type { ContentKey } from "@/lib/content-schema";
 import { Logo } from "@/components/ui";
 import { call } from "./api";
+import { Overview } from "./Overview";
+import { MessagesPanel } from "./MessagesPanel";
 import { ReviewsPanel } from "./ReviewsPanel";
 import { ProjectsPanel } from "./ProjectsPanel";
 import { TextsPanel } from "./TextsPanel";
 import { ContactsPanel } from "./ContactsPanel";
-import { btn, iconButton, Toast } from "./ui";
+import { HistoryPanel } from "./HistoryPanel";
+import { SettingsPanel } from "./SettingsPanel";
+import { SearchSheet } from "./SearchSheet";
+import { ConfirmProvider, Loading, Sheet, Toast, useConfirm } from "./ui";
+import { go, reviewState, type Data, type Message, type Review, type Version, type View } from "./types";
 
-type Data = { projects: Project[]; site: SiteInfo; texts: TextOverrides; versions: Partial<Record<ContentKey, string>> };
-type Tab = "reviews" | "projects" | "texts" | "contacts";
-const tabs: [Tab, string][] = [["reviews", "Avis"], ["projects", "Applications"], ["texts", "Textes"], ["contacts", "Contacts"]];
+const views: Record<View, { title: string; icon: typeof Home }> = {
+  accueil: { title: "Accueil", icon: Home },
+  messages: { title: "Messages", icon: Inbox },
+  avis: { title: "Avis", icon: MessageSquareText },
+  applications: { title: "Applications", icon: AppWindow },
+  textes: { title: "Textes du site", icon: Type },
+  profil: { title: "Contacts et photo", icon: UserRound },
+  historique: { title: "Historique", icon: History },
+  reglages: { title: "Réglages", icon: Settings },
+};
+const tabs: View[] = ["accueil", "messages", "avis", "applications"];
+const more: View[] = ["textes", "profil", "historique", "reglages"];
 
-export function Dashboard() {
-  const { theme, toggleTheme } = useApp();
-  const [tab, setTab] = useState<Tab>("reviews");
-  const [data, setData] = useState<Data | null>(null);
+function useHash() {
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const read = () => setHash(window.location.hash.slice(1));
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
+  const [name, sub = ""] = hash.split("/");
+  return { view: (Object.hasOwn(views, name) ? name : "accueil") as View, sub };
+}
+
+/** Une liste chargée depuis le serveur, avec son erreur et son rechargement. */
+function useList<T>(url: string) {
+  const [items, setItems] = useState<T[] | null>(null);
   const [error, setError] = useState("");
+  const reload = useCallback(async () => {
+    try {
+      setItems((await call<{ items: T[] }>(url)).items);
+      setError("");
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }, [url]);
+  useEffect(() => { reload(); }, [reload]);
+  return { items, setItems, error, reload };
+}
+
+function Shell() {
+  const { view, sub } = useHash();
+  const confirm = useConfirm();
+  const [data, setData] = useState<Data | null>(null);
+  const [dataError, setDataError] = useState("");
   const [saving, setSaving] = useState(false);
-  const [pending, setPending] = useState(0);
   const [toast, setToast] = useState<{ message: string; error?: boolean; id: number } | null>(null);
   const [dirty, setDirty] = useState({ projects: false, texts: false, contacts: false });
+  const [sheet, setSheet] = useState<"more" | "search" | null>(null);
+  const [find, setFind] = useState("");
+  const [visited, setVisited] = useState<Set<View>>(new Set(["accueil"]));
+  const reviews = useList<Review>("/api/admin/comments");
+  const messages = useList<Message>("/api/admin/messages");
+  const history = useList<Version>("/api/admin/history");
 
   const notify = useCallback((message: string, isError?: boolean) => setToast({ message, error: isError, id: Date.now() }), []);
   const dirtyProjects = useCallback((d: boolean) => setDirty((s) => ({ ...s, projects: d })), []);
@@ -34,12 +80,26 @@ export function Dashboard() {
   const load = useCallback(async () => {
     try {
       setData(await call<Data>("/api/admin/content"));
-      setError("");
+      setDataError("");
     } catch (e) {
-      setError((e as Error).message);
+      setDataError((e as Error).message);
     }
   }, []);
   useEffect(() => { load(); }, [load]);
+
+  useEffect(() => {
+    setVisited((v) => (v.has(view) ? v : new Set(v).add(view)));
+    window.scrollTo(0, 0);
+  }, [view]);
+
+  // Nouveaux messages et avis : relus quand vous revenez sur l'application.
+  const { reload: reloadReviews } = reviews;
+  const { reload: reloadMessages } = messages;
+  useEffect(() => {
+    const back = () => { if (document.visibilityState === "visible") { reloadReviews(); reloadMessages(); } };
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
+  }, [reloadReviews, reloadMessages]);
 
   const unsaved = Object.values(dirty).some(Boolean);
   useEffect(() => {
@@ -55,6 +115,7 @@ export function Dashboard() {
       const res = await call<{ value: T; version: string }>("/api/admin/content", "PUT", { key, value, version: data?.versions[key] ?? null });
       setData((d) => d && { ...d, [field]: res.value, versions: { ...d.versions, [key]: res.version } });
       notify(message);
+      history.reload();
       return res.value;
     } catch (e) {
       notify((e as Error).message, true);
@@ -63,9 +124,13 @@ export function Dashboard() {
       setSaving(false);
     }
   };
+  const restore = async (key: ContentKey, value: unknown) => {
+    const field = key === "site" ? "site" : key;
+    return (await save(key, field, value, "Version restaurée")) !== null;
+  };
 
   const logout = async () => {
-    if (unsaved && !window.confirm("Des modifications ne sont pas enregistrées. Se déconnecter ?")) return;
+    if (unsaved && !(await confirm({ title: "Se déconnecter ?", text: "Des modifications ne sont pas enregistrées.", action: "Se déconnecter", danger: true }))) return;
     try {
       await call("/api/admin/logout", "POST");
       setDirty({ projects: false, texts: false, contacts: false });
@@ -75,54 +140,86 @@ export function Dashboard() {
     }
   };
 
-  const loading = error ? (
-    <div className="card p-6 text-[13px]"><p>{error}</p><button onClick={load} className={`${btn} btn-outline mt-4`}>Réessayer</button></div>
-  ) : (
-    <p className="py-10 text-center text-[13px] text-muted">Chargement…</p>
-  );
+  const badge: Partial<Record<View, number>> = {
+    messages: messages.items?.filter((m) => !m.read && !m.archived).length,
+    avis: reviews.items?.filter((r) => reviewState(r) === "pending").length,
+  };
+  const loading = <Loading error={dataError} retry={load} />;
+  const panel = (name: View, content: React.ReactNode) => visited.has(name) && <div hidden={view !== name}>{content}</div>;
 
   return (
-    <div className="grid-bg min-h-screen">
-      <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
-        <div className="mx-auto max-w-[640px] px-4">
-          <div className="flex h-16 items-center justify-between gap-3">
-            <div className="flex items-center gap-2">
-              <Logo size={24} />
-              <h1 className="serif text-[21px] leading-none">Tableau <span className="serif-i">de bord</span></h1>
-            </div>
-            <div className="flex gap-1.5">
-              <a href="/" target="_blank" rel="noopener" aria-label="Voir le site" className={iconButton}><ExternalLink size={15} /></a>
-              <button onClick={toggleTheme} aria-label="Changer de thème" className={iconButton}>{theme === "dark" ? <Sun size={15} /> : <Moon size={15} />}</button>
-              <button onClick={logout} aria-label="Se déconnecter" className={iconButton}><LogOut size={15} /></button>
-            </div>
-          </div>
-          <nav className="grid grid-cols-[1fr_1.4fr_1fr_1fr]" aria-label="Sections">
-            {tabs.map(([key, name]) => (
-              <button key={key} onClick={() => setTab(key)} aria-current={tab === key}
-                className={`flex h-11 items-center justify-center gap-1.5 border-b-2 text-[12.5px] font-semibold transition-colors ${tab === key ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg"}`}>
-                {name}
-                {key === "reviews" && pending > 0 && <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-accent px-1 text-[10px] text-white">{pending}</span>}
+    <div className="lg:flex">
+      {/* Ordinateur : menu à gauche */}
+      <aside className="sticky top-0 hidden h-screen w-[240px] shrink-0 flex-col border-r border-line bg-card p-3 lg:flex">
+        <div className="flex items-center gap-2 px-3 py-3"><Logo size={22} /><span className="a-title text-[20px]">Bless Dev</span></div>
+        <nav className="mt-2 space-y-1" aria-label="Sections">
+          {(Object.keys(views) as View[]).map((v) => {
+            const Icon = views[v].icon;
+            return (
+              <button key={v} type="button" onClick={() => go(v)} aria-current={view === v ? "page" : undefined}
+                className={`flex min-h-[42px] w-full items-center gap-3 rounded-[12px] px-3 text-[14px] font-semibold ${view === v ? "bg-[var(--panel)] text-[var(--panel-ink)]" : "text-muted hover:bg-[var(--soft)] hover:text-fg"}`}>
+                <Icon size={17} /><span className="flex-1 text-left">{views[v].title}</span>
+                {!!badge[v] && <span className="a-num rounded-full bg-accent px-1.5 text-[11px] text-white">{badge[v]}</span>}
               </button>
-            ))}
-          </nav>
-        </div>
-      </header>
+            );
+          })}
+        </nav>
+      </aside>
 
+      <div className="min-w-0 flex-1">
+        <header className="sticky top-0 z-30 border-b border-line bg-bg/90 backdrop-blur">
+          <div className="mx-auto flex h-[60px] max-w-[1040px] items-center gap-2 px-4 lg:px-8">
+            <button type="button" onClick={() => go("accueil")} aria-label="Accueil" className="lg:hidden"><Logo size={22} /></button>
+            <h1 className="a-title min-w-0 flex-1 truncate pl-1 text-[24px]">{views[view].title}</h1>
+            <button type="button" onClick={() => setSheet("search")} aria-label="Rechercher" className="a-icon"><Search size={19} /></button>
+            <a href="/" target="_blank" rel="noopener" aria-label="Voir le site" className="a-icon"><ExternalLink size={19} /></a>
+          </div>
+        </header>
+
+        <main className="mx-auto max-w-[1040px] px-4 pb-[calc(96px+env(safe-area-inset-bottom))] pt-4 lg:px-8 lg:pb-12">
+          {panel("accueil", <Overview data={data} reviews={reviews.items} messages={messages.items} versions={history.items} active={view === "accueil"} />)}
+          {panel("messages", <MessagesPanel items={messages.items} error={messages.error} reload={messages.reload} patch={(fn) => messages.setItems((l) => l && fn(l))} notify={notify} />)}
+          {panel("avis", <ReviewsPanel items={reviews.items} error={reviews.error} reload={reviews.reload} notify={notify} />)}
+          {panel("applications", data ? <ProjectsPanel projects={data.projects} sub={view === "applications" ? sub : ""} saving={saving} notify={notify} onDirty={dirtyProjects} save={(next, message) => save("projects", "projects", next, message)} /> : loading)}
+          {panel("textes", data ? <TextsPanel texts={data.texts} find={find} saving={saving} onDirty={dirtyTexts} save={(next) => save("texts", "texts", next, "Textes enregistrés")} /> : loading)}
+          {panel("profil", data ? <ContactsPanel info={data.site} saving={saving} notify={notify} onDirty={dirtyContacts} save={(next) => save("site", "site", next, "Contacts enregistrés")} /> : loading)}
+          {panel("historique", <HistoryPanel items={history.items} error={history.error} reload={history.reload} restore={restore} saving={saving} notify={notify} />)}
+          {panel("reglages", <SettingsPanel onLogout={logout} />)}
+        </main>
+      </div>
+
+      {/* Téléphone : menu en bas, à portée du pouce */}
+      <nav aria-label="Sections" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-card pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {[...tabs, "plus" as const].map((v) => {
+          const Icon = v === "plus" ? LayoutGrid : views[v].icon;
+          const on = v === "plus" ? more.includes(view) : view === v;
+          return (
+            <button key={v} type="button" onClick={() => (v === "plus" ? setSheet("more") : go(v))} aria-current={on ? "page" : undefined}
+              className={`relative flex h-[62px] flex-col items-center justify-center gap-1 text-[11px] font-semibold ${on ? "text-fg" : "text-muted"}`}>
+              <span className={`grid h-7 w-12 place-items-center rounded-full transition-colors ${on ? "bg-accent/15 text-accent" : ""}`}><Icon size={19} /></span>
+              {v === "plus" ? "Plus" : v === "applications" ? "Apps" : views[v].title}
+              {v !== "plus" && !!badge[v] && <span className="a-num absolute left-1/2 top-1.5 ml-2 min-w-[17px] rounded-full bg-accent px-1 text-[10px] leading-[17px] text-white">{badge[v]}</span>}
+            </button>
+          );
+        })}
+      </nav>
+
+      {sheet === "more" && (
+        <Sheet title="Plus" onClose={() => setSheet(null)}>
+          <div className="a-card a-list overflow-hidden">
+            {more.map((v) => {
+              const Icon = views[v].icon;
+              return <button key={v} type="button" className="a-row" onClick={() => { go(v); setSheet(null); }}><Icon size={18} /><span className="text-[14px] font-semibold">{views[v].title}</span></button>;
+            })}
+          </div>
+        </Sheet>
+      )}
+      {sheet === "search" && <SearchSheet data={data} reviews={reviews.items} messages={messages.items} onText={setFind} onClose={() => setSheet(null)} />}
       <Toast toast={toast} />
-
-      {/* Les sections restent ouvertes : changer d'onglet ne fait rien perdre. */}
-      <main className="mx-auto max-w-[640px] px-4 pb-16 pt-5">
-        <div hidden={tab !== "reviews"}><ReviewsPanel notify={notify} onPending={setPending} /></div>
-        <div hidden={tab !== "projects"}>
-          {data ? <ProjectsPanel projects={data.projects} saving={saving} notify={notify} onDirty={dirtyProjects} save={(next, message) => save("projects", "projects", next, message)} /> : loading}
-        </div>
-        <div hidden={tab !== "texts"}>
-          {data ? <TextsPanel texts={data.texts} saving={saving} onDirty={dirtyTexts} save={(next) => save("texts", "texts", next, "Textes enregistrés")} /> : loading}
-        </div>
-        <div hidden={tab !== "contacts"}>
-          {data ? <ContactsPanel info={data.site} saving={saving} notify={notify} onDirty={dirtyContacts} save={(next) => save("site", "site", next, "Contacts enregistrés")} /> : loading}
-        </div>
-      </main>
     </div>
   );
+}
+
+export function Dashboard() {
+  return <div className="adm"><ConfirmProvider><Shell /></ConfirmProvider></div>;
 }

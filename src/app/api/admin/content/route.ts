@@ -1,8 +1,8 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { fail, guard } from "@/lib/auth";
-import { build, Invalid, parsers, parseTexts, type ContentKey } from "@/lib/content-schema";
-import { db, ensureContentTable } from "@/lib/db";
+import { build, defaultProjects, defaultSite, Invalid, parsers, parseTexts, type ContentKey } from "@/lib/content-schema";
+import { db, ensureContentTable, ensureHistoryTable } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,11 +47,17 @@ export async function PUT(req: Request) {
     await ensureContentTable(sql);
     const json = JSON.stringify(value);
     const base = typeof body.version === "string" ? body.version : null;
+    await ensureHistoryTable(sql);
+    // La version remplacée est gardée pour pouvoir la restaurer.
+    const [before] = await sql`SELECT value FROM portfolio_content WHERE key = ${key}`;
+    const previous = JSON.stringify(before?.value ?? { projects: defaultProjects, site: defaultSite, texts: { fr: {}, en: {} } }[key]);
     // La version évite d'écraser une modification faite entre-temps sur un autre appareil.
     const rows = base
       ? await sql`UPDATE portfolio_content SET value = ${json}::jsonb, updated_at = now() WHERE key = ${key} AND updated_at::text = ${base} RETURNING updated_at::text AS version`
       : await sql`INSERT INTO portfolio_content (key, value) VALUES (${key}, ${json}::jsonb) ON CONFLICT (key) DO NOTHING RETURNING updated_at::text AS version`;
     if (!rows.length) return fail("Ce contenu a changé sur un autre appareil. Actualisez la page puis recommencez.", 409);
+    await sql`INSERT INTO portfolio_history (key, value) VALUES (${key}, ${previous}::jsonb)`;
+    await sql`DELETE FROM portfolio_history WHERE key = ${key} AND id NOT IN (SELECT id FROM portfolio_history WHERE key = ${key} ORDER BY id DESC LIMIT 30)`;
     revalidateTag("content");
     revalidatePath("/", "layout");
     return NextResponse.json({ value, version: rows[0].version });

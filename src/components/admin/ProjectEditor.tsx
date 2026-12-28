@@ -1,9 +1,13 @@
 "use client";
 import { useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowUp, Eye, Plus, Trash2 } from "lucide-react";
+import { ProjectCard } from "@/components/Projects";
 import type { L, Project, Status } from "@/data/projects";
 import { slugify } from "@/lib/content-schema";
-import { Field, iconButton, ImagePicker, input, Pills, SaveBar, btn, Thumb, type Notify } from "./ui";
+import { Field, ImagePicker, SaveBar, Segmented, Sheet, Thumb, type Notify } from "./ui";
+
+const input = "a-input";
+const iconButton = "a-icon border border-line !h-10 !w-10 disabled:opacity-25";
 
 type Lang = "fr" | "en";
 const empty: L = { fr: "", en: "" };
@@ -21,12 +25,13 @@ function move<T>(list: T[], i: number, dir: 1 | -1) {
   return next;
 }
 
-export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, onClose, onDelete, notify }: {
+export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, onClose, onDiscard, onDelete, notify }: {
   draft: Project; setDraft: (fn: (p: Project) => Project) => void; isNew: boolean; dirty: boolean; saving: boolean;
-  onSave: () => void; onClose: () => void; onDelete: () => void; notify: Notify;
+  onSave: () => void; onClose: () => void; onDiscard: () => void; onDelete: () => void; notify: Notify;
 }) {
   const [lang, setLang] = useState<Lang>("fr");
   const [slugTouched, setSlugTouched] = useState(false);
+  const [preview, setPreview] = useState(false);
   const p = draft;
   const set = (patch: Partial<Project>) => setDraft((d) => ({ ...d, ...patch }));
   const setText = (k: "category" | "tagline" | "description", v: string) => setDraft((d) => ({ ...d, [k]: setL(d[k], lang, v) }));
@@ -35,11 +40,14 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
   const en = lang === "en";
 
   return (
-    <div>
-      <button type="button" onClick={onClose} className="inline-flex h-10 items-center gap-2 text-[12px] font-semibold"><ArrowLeft size={14} />Toutes les applications</button>
-      <h2 className="serif mt-2 text-[30px] leading-[1.1] [overflow-wrap:anywhere]">{p.name || "Nouvelle application"}</h2>
+    <div className="mx-auto max-w-[720px]">
+      <div className="flex items-center justify-between gap-2">
+        <button type="button" onClick={onClose} className="a-btn !px-0"><ArrowLeft size={16} />Applications</button>
+        <button type="button" onClick={() => setPreview(true)} className="a-btn a-ghost"><Eye size={16} />Aperçu</button>
+      </div>
+      <h2 className="a-title mt-3 text-[30px] [overflow-wrap:anywhere]">{p.name || "Nouvelle application"}</h2>
 
-      <section className="card mt-5 space-y-5 p-5">
+      <section className="a-card mt-4 space-y-5 p-4">
         <div className="flex items-center gap-4">
           <Thumb src={p.icon} alt="Icône" className="h-16 w-16 rounded-[16px]" />
           <ImagePicker label={p.icon ? "Changer l'icône" : "Ajouter l'icône"} max={512} notify={notify} onDone={(src) => set({ icon: src })} />
@@ -54,9 +62,9 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
         )}
       </section>
 
-      <section className="card mt-4 space-y-5 p-5">
+      <section className="a-card mt-4 space-y-5 p-4">
         <div>
-          <Pills label="Langue des textes" value={lang} onChange={setLang} options={[["fr", "Français"], ["en", "English"]]} />
+          <Segmented label="Langue des textes" value={lang} onChange={setLang} options={[["fr", "Français"], ["en", "English"]]} />
           {en && <p className="mt-2 text-[11px] text-muted">Sans traduction, le texte français est repris.</p>}
         </div>
         <Field label="Catégorie"><input className={input} value={p.category[lang]} maxLength={80} onChange={(e) => setText("category", e.target.value)} /></Field>
@@ -76,11 +84,11 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
               </li>
             ))}
           </ul>
-          <button type="button" onClick={() => set({ features: [...features, { ...empty }] })} className={`${btn} btn-outline mt-3 !h-10`}><Plus size={14} />Ajouter une fonctionnalité</button>
+          <button type="button" onClick={() => set({ features: [...features, { ...empty }] })} className="a-btn a-ghost mt-3"><Plus size={14} />Ajouter une fonctionnalité</button>
         </div>
       </section>
 
-      <section className="card mt-4 space-y-5 p-5">
+      <section className="a-card mt-4 space-y-5 p-4">
         <Field label="Lien (téléchargement ou site)" hint="Sans lien, le bouton de la page propose de vous contacter.">
           <input className={input} type="url" inputMode="url" placeholder="https://…" value={p.url ?? ""} onChange={(e) => set({ url: e.target.value })} />
         </Field>
@@ -95,7 +103,7 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
         <Field label="Version"><input className={input} value={p.version ?? ""} maxLength={30} onChange={(e) => set({ version: e.target.value })} /></Field>
       </section>
 
-      <section className="card mt-4 p-5">
+      <section className="a-card mt-4 p-4">
         <p className="mb-3 text-[12px] font-semibold">Captures d'écran</p>
         <ul className="space-y-3">
           {shots.map((s, i) => (
@@ -115,7 +123,7 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
         <div className="mt-3"><ImagePicker label="Ajouter des captures" max={1600} multiple notify={notify} onDone={(src) => setDraft((d) => ({ ...d, screenshots: [...(d.screenshots ?? []), { src, alt: { fr: d.name, en: d.name } }] }))} /></div>
       </section>
 
-      <section className="card mt-4 space-y-5 p-5">
+      <section className="a-card mt-4 space-y-5 p-4">
         <Field label="Image de la carte">
           <select className={input} value={p.cardImage === "icon" ? "icon" : "screenshot"} onChange={(e) => set({ cardImage: e.target.value === "icon" ? "icon" : undefined })}>
             <option value="screenshot">Première capture</option>
@@ -134,9 +142,19 @@ export function ProjectEditor({ draft, setDraft, isNew, dirty, saving, onSave, o
         </label>
       </section>
 
-      {!isNew && <button type="button" disabled={saving} onClick={onDelete} className={`${btn} btn-outline mt-4 w-full !text-[#c0392b]`}><Trash2 size={14} />Supprimer l'application</button>}
+      {!isNew && <button type="button" disabled={saving} onClick={onDelete} className="a-btn a-danger mt-4 w-full"><Trash2 size={16} />Supprimer l'application</button>}
 
-      <SaveBar show={dirty || isNew} saving={saving} onSave={onSave} onCancel={onClose} />
+      <SaveBar show={dirty || isNew} saving={saving} onSave={onSave} onCancel={onDiscard} />
+
+      {preview && (
+        <Sheet title="Aperçu de la carte" onClose={() => setPreview(false)}>
+          {/* La même carte que sur le site, sans le lien. */}
+          <div className="flex justify-center pb-2" onClickCapture={(e) => { e.preventDefault(); e.stopPropagation(); }}>
+            <ProjectCard p={{ ...p, name: p.name || "Nouvelle application" }} index={0} preview />
+          </div>
+          <p className="mt-2 text-center text-[12px] text-muted">{dirty || isNew ? "Pas encore enregistré." : "Version en ligne."}</p>
+        </Sheet>
+      )}
     </div>
   );
 }

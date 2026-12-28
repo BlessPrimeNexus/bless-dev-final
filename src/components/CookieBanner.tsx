@@ -3,7 +3,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useApp } from "./Providers";
 
-const KEY = "bd-cookies";
+// Nouvelle clé : la mesure d'audience demande un accord, même à ceux qui avaient déjà fermé l'ancienne bannière.
+export const CONSENT_KEY = "bd-consent-v2";
+export const CONSENT_EVENT = "bd-consent";
+
+export function resetConsent() {
+  try { localStorage.removeItem(CONSENT_KEY); } catch {}
+  window.dispatchEvent(new Event(CONSENT_EVENT));
+}
 
 export function CookieBanner() {
   const { t } = useApp();
@@ -11,16 +18,22 @@ export function CookieBanner() {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    try {
-      if (!localStorage.getItem(KEY)) setShow(true);
-    } catch {
-      setShow(false);
-    }
+    const check = () => {
+      try {
+        setShow(!localStorage.getItem(CONSENT_KEY));
+      } catch {
+        setShow(false);
+      }
+    };
+    check();
+    window.addEventListener(CONSENT_EVENT, check);
+    return () => window.removeEventListener(CONSENT_EVENT, check);
   }, []);
 
   const answer = (value: "accepted" | "refused") => {
-    try { localStorage.setItem(KEY, value); } catch {}
+    try { localStorage.setItem(CONSENT_KEY, value); } catch {}
     setShow(false);
+    window.dispatchEvent(new Event(CONSENT_EVENT));
   };
 
   if (!show) return null;

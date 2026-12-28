@@ -4,12 +4,12 @@ import { Star } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
 
-type Review = { id: number; name: string; message: string; rating: number | null; created_at: string };
+type Review = { id: number; name: string; message: string; rating: number | null; created_at: string; reply?: string | null };
 
 const field = "w-full rounded-md border border-line bg-bg px-4 py-3 text-[14px] outline-none transition-colors focus:border-fg";
 
 export function Reviews() {
-  const { t, lang } = useApp();
+  const { t, lang, site } = useApp();
   const r = t.reviews;
   const [items, setItems] = useState<Review[]>([]);
   const [loaded, setLoaded] = useState(false);
@@ -133,6 +133,12 @@ export function Reviews() {
                   </div>
                 </div>
                 <p className="serif-i mt-4 text-[17px] leading-[26px] [overflow-wrap:anywhere]">« {it.message} »</p>
+                {it.reply && (
+                  <div className="mt-4 border-l-2 border-accent pl-3">
+                    <p className="text-[11px] font-semibold">{r.reply} · {site.name}</p>
+                    <p className="mt-1 text-[12px] leading-[19px] text-body [overflow-wrap:anywhere]">{it.reply}</p>
+                  </div>
+                )}
               </article>
             </Reveal>
           ))}

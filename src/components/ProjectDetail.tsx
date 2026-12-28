@@ -86,7 +86,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
             </>
           )}
           {p.version && <p className="mt-4 text-[11px] text-muted">{t.projects.version} {p.version}</p>}
-          {p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn btn-dark mt-6 w-full">{t.cta.visit} <ArrowUpRight size={13} /></a>
+          {p.url ? <a href={p.url} data-track={`app:${p.slug}`} target="_blank" rel="noopener noreferrer" className="btn btn-dark mt-6 w-full">{t.cta.visit} <ArrowUpRight size={13} /></a>
             : <Link href="/#contact" className="btn btn-dark mt-6 w-full">{t.cta.contact}</Link>}
         </aside>
       </div>

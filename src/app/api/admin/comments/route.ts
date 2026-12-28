@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { fail, guard } from "@/lib/auth";
-import { db, ensureCommentsHidden } from "@/lib/db";
+import { db, ensureCommentsHidden, ensureReplyColumn } from "@/lib/db";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,7 +11,8 @@ export async function GET(req: Request) {
   try {
     const sql = db();
     await ensureCommentsHidden(sql);
-    const items = await sql`SELECT id::int AS id, name, message, rating, approved, hidden, created_at FROM comments ORDER BY created_at DESC LIMIT 300`;
+    await ensureReplyColumn(sql);
+    const items = await sql`SELECT id::int AS id, name, message, rating, approved, hidden, reply, created_at FROM comments ORDER BY created_at DESC LIMIT 300`;
     return NextResponse.json({ items });
   } catch (e) {
     console.error(e);
@@ -25,9 +26,16 @@ export async function PATCH(req: Request) {
   const body = await req.json().catch(() => null);
   const id = Number(body?.id);
   const action = body?.action;
-  if (!Number.isInteger(id) || (action !== "publish" && action !== "hide")) return fail("Demande invalide.", 400);
+  if (!Number.isInteger(id) || (action !== "publish" && action !== "hide" && action !== "reply")) return fail("Demande invalide.", 400);
   try {
     const sql = db();
+    if (action === "reply") {
+      // Réponse vide : la réponse est retirée.
+      const reply = String(body.reply ?? "").trim().slice(0, 600) || null;
+      await ensureReplyColumn(sql);
+      await sql`UPDATE comments SET reply = ${reply} WHERE id = ${id}`;
+      return NextResponse.json({ ok: true });
+    }
     await ensureCommentsHidden(sql);
     const publish = action === "publish";
     await sql`UPDATE comments SET approved = ${publish}, hidden = ${!publish} WHERE id = ${id}`;

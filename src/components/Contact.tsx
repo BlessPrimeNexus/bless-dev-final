@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Check, Copy, Facebook, Instagram, Mail, MessageCircle, Megaphone, Send, Youtube } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
+import { ContactForm } from "./ContactForm";
 
 function Row({ Icon, label, children, href }: { Icon: typeof Mail; label: string; children: React.ReactNode; href?: string }) {
   const inner = (
@@ -58,6 +59,7 @@ export function Contact() {
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><MessageCircle size={14} />{t.cta.whatsapp}</a>
             <a href={`mailto:${site.email}`} className="btn btn-outline"><Mail size={14} />{t.cta.email}</a>
           </div>
+          <ContactForm />
           <p className="label mb-3 mt-10">{c.social}</p>
           <ul className="grid grid-cols-2 gap-3">
             {socials.map(({ name, href, Icon }) => (
