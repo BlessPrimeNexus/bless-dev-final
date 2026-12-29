@@ -3,12 +3,12 @@ import { dict, type Dict } from "@/data/i18n";
 import { projects as fileProjects, type L, type Project, type Status } from "@/data/projects";
 import { site as fileSite } from "@/data/site";
 
-export type SiteInfo = typeof fileSite & { whatsappDisplay: string; portrait: string };
+export type SiteInfo = typeof fileSite & { whatsappDisplay: string; portrait: string; portrait2: string };
 export type TextOverrides = { fr: Record<string, string>; en: Record<string, string> };
 export type Content = { projects: Project[]; site: SiteInfo; dict: { fr: Dict; en: Dict } };
 export type ContentKey = "projects" | "site" | "texts";
 
-export const defaultSite: SiteInfo = { ...fileSite, whatsappDisplay: "+243 802 506 198", portrait: "/images/portrait.jpg" };
+export const defaultSite: SiteInfo = { ...fileSite, whatsappDisplay: "+243 802 506 198", portrait: "/images/portrait.jpg", portrait2: "/images/portrait-2.jpg" };
 export const defaultProjects: Project[] = fileProjects;
 
 export class Invalid extends Error {}
@@ -131,6 +131,7 @@ export function parseSite(v: unknown): SiteInfo {
       youtube: link(social.youtube, "YouTube"),
     },
     portrait: imageSrc(s.portrait) ?? defaultSite.portrait,
+    portrait2: imageSrc(s.portrait2) ?? defaultSite.portrait2,
   };
 }
 

@@ -49,6 +49,9 @@ export function Hero() {
   };
   const offTilt = () => { tiltX.set(0); tiltY.set(0); };
   let word = 0;
+  const [photo, setPhoto] = useState(0);
+  // Positions de la carte de devant et de celle de derrière.
+  const poses = { front: { x: "1%", y: "0%", rotate: -3, scale: 1, zIndex: 10 }, back: { x: "29%", y: "5%", rotate: 7, scale: 0.9, zIndex: 0 } };
 
   const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 22, rotateX: 40, transformPerspective: 800 }, animate: { opacity: 1, y: 0, rotateX: 0 }, transition: { duration: 0.85, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
   // Chaque mot du titre bascule à son tour.
@@ -109,17 +112,26 @@ export function Hero() {
           <motion.div style={{ x, rotateY, willChange: "transform" }} className="relative [transform-style:preserve-3d]">
           <motion.div style={{ rotateX: tiltX, rotateY: tiltY }} className="relative [transform-style:preserve-3d]">
             <span className="hz absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
-            <div className="rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.35)]">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
-                {site.portrait ? (
-                  <Image src={site.portrait} alt={`${site.owner} — ${site.name}`} fill priority sizes="(max-width:1023px) 90vw, 520px" className="object-cover object-top" />
-                ) : (
-                  <div className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
-                    <span className="serif text-8xl">BD</span>
-                    <span className="label !text-white/80">{h.portrait}</span>
-                  </div>
-                )}
-              </div>
+            {/* Les deux photos en éventail, comme les écrans des cartes de projets : un appui les échange. */}
+            <div className="relative">
+              {/* Gabarit invisible : il donne à l'ensemble la hauteur d'une carte. */}
+              <div className="invisible w-[78%] p-[10px]" aria-hidden><div className="aspect-[4/5]" /></div>
+              {[site.portrait, site.portrait2].map((src, i) => (
+                <motion.button key={i} type="button" onClick={() => setPhoto((p) => 1 - p)} aria-label={t.a11y.photo} aria-pressed={photo === i}
+                  initial={false} animate={photo === i ? "front" : "back"} variants={poses} transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 150, damping: 20 }}
+                  className="absolute left-0 top-0 block w-[78%] rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.45)]">
+                  <span className="relative block aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
+                    {src ? (
+                      <Image src={src} alt={`${site.owner} — ${site.name}`} fill priority sizes="(max-width:1023px) 70vw, 400px" className="object-cover object-top" />
+                    ) : (
+                      <span className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
+                        <span className="serif text-8xl">BD</span>
+                        <span className="label !text-white/80">{h.portrait}</span>
+                      </span>
+                    )}
+                  </span>
+                </motion.button>
+              ))}
             </div>
             <span className="hz absolute bottom-[48px] left-[-20px] z-20 flex h-[27px] items-center bg-white pl-[29px] pr-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagBottom}</span>
             <a href="#projects" className="hz group absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-3 rounded-[3px] bg-[#131313] pl-[17px] pr-3 text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)] sm:gap-4">

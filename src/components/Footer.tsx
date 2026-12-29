@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, ArrowUp, Moon, Sun, Mail } from "lucide-react";
@@ -12,7 +13,7 @@ function Choice<T extends string>({ label, value, options, onPick }: { label: st
     <div role="group" aria-label={label} className="ft-surface inline-flex rounded-full border border-line p-[3px]">
       {options.map(([v, content, name]) => (
         <button key={v} type="button" aria-label={name} title={name} aria-pressed={value === v} onClick={() => value !== v && onPick(v)}
-          className={`grid h-8 min-w-[40px] place-items-center rounded-full px-2.5 text-[11px] font-semibold transition-colors ${value === v ? "bg-fg text-bg" : "text-body hover:text-fg"}`}>
+          className={`inline-flex h-9 items-center justify-center gap-1.5 rounded-full px-3.5 text-[11px] font-semibold transition-colors ${value === v ? "bg-fg text-bg" : "text-body hover:text-fg"}`}>
           {content}
         </button>
       ))}
@@ -84,10 +85,10 @@ export function Footer() {
               </li>
             ))}
           </ul>
-          <div className="flex gap-2.5">
-            <Choice label={t.footer.lang} value={lang} onPick={setLang} options={[["fr", "FR", "Français"], ["en", "EN", "English"]]} />
+          <div className="flex flex-wrap gap-2.5">
+            <Choice label={t.footer.lang} value={lang} onPick={setLang} options={[["fr", "Français", "Français"], ["en", "English", "English"]]} />
             <Choice label={t.footer.theme} value={theme} onPick={toggleTheme}
-              options={[["light", <Sun key="l" size={14} aria-hidden />, t.footer.light], ["dark", <Moon key="d" size={14} aria-hidden />, t.footer.dark]]} />
+              options={[["light", <Fragment key="l"><Sun size={13} aria-hidden />{t.footer.light}</Fragment>, t.footer.light], ["dark", <Fragment key="d"><Moon size={13} aria-hidden />{t.footer.dark}</Fragment>, t.footer.dark]]} />
           </div>
         </div>
 
