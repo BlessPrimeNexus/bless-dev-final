@@ -2,12 +2,22 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import { useApp } from "./Providers";
-import { Sparkle } from "./ui";
+import { BRAND, Sparkle } from "./ui";
 
 export function Hero() {
-  const { t, site } = useApp();
+  const { t, site, projects } = useApp();
   const h = t.hero;
+  const icons = projects.filter((p) => p.icon).slice(0, 3);
+  const stroke = h.h.findIndex(([, ital]) => ital);
+  const socials = [
+    { name: "Instagram", href: site.social.instagram, key: "instagram" },
+    { name: "Facebook", href: site.social.facebook, key: "facebook" },
+    { name: "Telegram", href: site.social.telegram, key: "telegram" },
+    { name: "YouTube", href: site.social.youtube, key: "youtube" },
+    { name: "WhatsApp", href: site.whatsapp, key: "whatsapp" },
+  ];
   const reduce = useReducedMotion();
   const [mobile, setMobile] = useState<boolean | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -39,7 +49,7 @@ export function Hero() {
 
           <motion.h1 {...up(0.15)} className="mt-[34px] text-[26px] font-bold leading-[34px] tracking-[-0.02em] lg:text-[52px] lg:leading-[1.14]">
             {h.h.map(([txt, ital], i) => (
-              ital ? <span key={i} className="serif-i text-[1.17em] font-normal tracking-normal" style={{ lineHeight: 0 }}>{txt} </span> : <span key={i}>{txt} </span>
+              ital ? <span key={i} className="serif-i text-[1.17em] font-normal tracking-normal" style={{ lineHeight: 0 }}><span className={i === stroke ? "hr-stroke" : undefined}>{txt}</span>{i < h.h.length - 1 ? " " : ""}</span> : <span key={i}>{txt} </span>
             ))}
             <span aria-hidden="true">.</span>
           </motion.h1>
@@ -52,7 +62,19 @@ export function Hero() {
             <a href="#contact" className="btn btn-outline !h-[46px]">{t.cta.contact}</a>
           </motion.div>
 
-          <motion.dl {...up(0.45)} className="mt-16 grid max-w-[480px] grid-cols-2 gap-6">
+          {/* Les réseaux, à portée de main dès l'arrivée */}
+          <motion.ul {...up(0.4)} className="mt-7 flex gap-2.5">
+            {socials.map((s) => (
+              <li key={s.key}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}
+                  className="grid h-10 w-10 place-items-center rounded border border-line bg-card text-fg transition-[color,border-color,transform] hover:-translate-y-0.5 hover:border-accent hover:text-accent">
+                  <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d={BRAND[s.key]} /></svg>
+                </a>
+              </li>
+            ))}
+          </motion.ul>
+
+          <motion.dl {...up(0.45)} className="mt-12 grid max-w-[480px] grid-cols-2 gap-6">
             {[[h.s1l, h.s1v, h.s1s], [h.s2l, h.s2v, h.s2s]].map(([l, v, s]) => (
               <div key={l}>
                 <dt className="label !opacity-70">{l}</dt>
@@ -82,14 +104,20 @@ export function Hero() {
               </div>
             </div>
             <span className="absolute bottom-[48px] left-[-20px] z-20 flex h-[27px] items-center bg-white pl-[29px] pr-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagBottom}</span>
-            <div className="absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-4 rounded-[3px] bg-[#131313] px-[17px] text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)]">
+            <a href="#projects" className="group absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-3 rounded-[3px] bg-[#131313] pl-[17px] pr-3 text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)] sm:gap-4">
               <div>
                 <p className="text-[6.5px] font-semibold uppercase tracking-[0.16em] text-white/60">{h.cardLabel}</p>
                 <p className="serif mt-1 text-[24px] leading-none">{h.cardValue}</p>
               </div>
               <span className="h-9 w-px bg-white/20" />
-              <p className="text-[7.5px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/90">{h.cardText}</p>
-            </div>
+              <p className="min-w-0 text-[7.5px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/90">{h.cardText}</p>
+              <span aria-hidden className="ml-auto flex shrink-0 items-center gap-2">
+                <span className="hidden -space-x-2 min-[355px]:flex">
+                  {icons.map((p, i) => <Image key={p.slug} src={p.icon!} alt="" width={28} height={28} className={`h-7 w-7 rounded-[8px] border-[1.5px] border-[#131313] ${i > 1 ? "max-[399px]:hidden" : ""}`} />)}
+                </span>
+                <ArrowUpRight size={15} className="text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+            </a>
           </motion.div>
           <Sparkle className="absolute -right-1 top-[38%] hidden lg:block" size={20} />
         </div>

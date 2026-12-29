@@ -95,7 +95,7 @@ const fr = {
     s5t: "Effacer vos données", s5: "Vous pouvez effacer les données du site à tout moment dans les paramètres de votre navigateur (cookies et stockage local du site).",
   },
   footer: { ctaTitle: "Un projet en tête ?", ctaAccent: "Parlons-en.", tagline: "Des produits numériques pensés pour servir le quotidien.", nav: "Liens", follow: "Suivre", top: "Retour en haut", rights: "Tous droits réservés.", lang: "Langue", theme: "Thème", privacy: "Confidentialité et cookies" },
-  a11y: { theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp" },
+  a11y: { menu: "Ouvrir le menu", closeMenu: "Fermer le menu", theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp" },
 };
 export type Dict = typeof fr;
 
@@ -194,7 +194,7 @@ const en: Dict = {
     s5t: "Clearing your data", s5: "You can clear the site's data at any time in your browser settings (cookies and local storage for this site).",
   },
   footer: { ctaTitle: "Have a project in mind?", ctaAccent: "Let's talk.", tagline: "Digital products designed to serve everyday life.", nav: "Links", follow: "Follow", top: "Back to top", rights: "All rights reserved.", lang: "Language", theme: "Theme", privacy: "Privacy and cookies" },
-  a11y: { theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp" },
+  a11y: { menu: "Open menu", closeMenu: "Close menu", theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp" },
 };
 
 export const dict = { fr, en };
