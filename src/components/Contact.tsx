@@ -1,6 +1,5 @@
 "use client";
-import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Facebook, Instagram, Mail, MessageCircle, Megaphone, Send, Youtube } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram, Mail, MessageCircle, Send, Youtube } from "lucide-react";
 import { useApp } from "./Providers";
 import { Reveal, Sparkle } from "./ui";
 import { ContactForm } from "./ContactForm";
@@ -32,10 +31,6 @@ export function Contact() {
     { name: "Telegram", href: site.social.telegram, Icon: Send },
     { name: "YouTube", href: site.social.youtube, Icon: Youtube },
   ];
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try { await navigator.clipboard.writeText(site.whatsappChannelUrl); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch {}
-  };
   return (
     <section id="contact" className="relative pb-[72px]">
       <Sparkle className="absolute left-5 top-10" size={14} />
@@ -50,14 +45,6 @@ export function Contact() {
           <div className="mt-10 space-y-6">
             <Row Icon={Mail} label={c.email} href={`mailto:${site.email}`}>{site.email}</Row>
             <Row Icon={MessageCircle} label={c.wa} href={site.whatsapp}>{site.whatsappDisplay}</Row>
-            <div className="d3-tile flex items-center gap-4 rounded-[18px] border border-line bg-card p-3.5 shadow-[0_14px_30px_-24px_rgba(0,0,0,.35)]">
-              <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-[13px] bg-chip text-accent"><Megaphone size={17} strokeWidth={1.7} /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[6.5px] font-semibold uppercase tracking-[0.12em] text-muted">{c.channel}</span>
-                <a href={site.whatsappChannelUrl} target="_blank" rel="noopener noreferrer" className="mt-1 block break-all text-[11px] font-medium text-body hover:text-fg">{site.whatsappChannelUrl}</a>
-              </span>
-              <button onClick={copy} className="btn btn-outline !h-8 !px-3 !text-[9px]">{copied ? <Check size={12} /> : <Copy size={12} />}{copied ? c.copied : c.copy}</button>
-            </div>
           </div>
           <div className="mt-10 flex flex-col gap-4">
             <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-dark"><MessageCircle size={14} />{t.cta.whatsapp}</a>

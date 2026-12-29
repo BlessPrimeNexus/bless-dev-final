@@ -22,7 +22,6 @@ const fr = {
   tech: {
     kicker: "Écosystème de travail", title: "Technologies clés",
     sub: "Sélection de frameworks et plateformes utilisés au quotidien pour garantir vélocité et scalabilité.",
-    line: "Mobile · Web · Logiciel · API · Produit",
   },
   values: [
     { k: "perf", t: "Performance sans compromis", d: "Chaque milliseconde de chargement en moins améliore l'expérience. L'optimisation technique est au cœur de ma démarche.", g: "Web Vitals optimales" },
@@ -70,7 +69,7 @@ const fr = {
     kicker: "Collaborons ensemble", t1: "Bâtissons votre", t2: "prochain produit.",
     text: "Afin de garantir un niveau d'engagement maximal, je parle directement avec chaque porteur de projet. Discutons de votre feuille de route stratégique.",
     formTitle: "Écrivez-moi", formName: "Votre nom", formContact: "Votre e-mail ou numéro WhatsApp", formMessage: "Votre message", formSend: "Envoyer le message", formSending: "Envoi…", formThanks: "Message reçu. Je vous réponds dès que possible.", formLimit: "Vous avez envoyé plusieurs messages. Réessayez dans une heure.", formError: "Le message n'est pas parti. Réessayez dans un instant.", formInvalid: "Indiquez votre nom, un e-mail ou un numéro valide, et un message.", formNote: "Ces informations servent uniquement à vous répondre.",
-    email: "Email professionnel", wa: "WhatsApp prioritaire", channel: "Chaîne WhatsApp", copy: "Copier", copied: "Copié", social: "Réseaux sociaux",
+    email: "Email professionnel", wa: "WhatsApp prioritaire", social: "Réseaux sociaux",
   },
   reviews: {
     kicker: "Avis des visiteurs", title: "Ce qu'en disent", titleI: "les visiteurs.",
@@ -121,7 +120,6 @@ const en: Dict = {
   tech: {
     kicker: "Working ecosystem", title: "Key technologies",
     sub: "Frameworks and platforms used every day to guarantee speed and scalability.",
-    line: "Mobile · Web · Software · API · Product",
   },
   values: [
     { k: "perf", t: "Performance without compromise", d: "Every millisecond of loading time saved improves the experience. Technical optimization is at the heart of my approach.", g: "Optimal Web Vitals" },
@@ -169,7 +167,7 @@ const en: Dict = {
     kicker: "Let's work together", t1: "Let's build your", t2: "next product.",
     text: "To guarantee maximum commitment, I speak directly with every project owner. Let's discuss your strategic roadmap.",
     formTitle: "Write to me", formName: "Your name", formContact: "Your email or WhatsApp number", formMessage: "Your message", formSend: "Send message", formSending: "Sending…", formThanks: "Message received. I will reply as soon as possible.", formLimit: "You have sent several messages. Please try again in an hour.", formError: "The message was not sent. Please try again in a moment.", formInvalid: "Enter your name, a valid email or number, and a message.", formNote: "This information is only used to reply to you.",
-    email: "Professional email", wa: "Priority WhatsApp", channel: "WhatsApp channel", copy: "Copy", copied: "Copied", social: "Social networks",
+    email: "Professional email", wa: "Priority WhatsApp", social: "Social networks",
   },
   reviews: {
     kicker: "Visitor reviews", title: "What visitors", titleI: "say.",

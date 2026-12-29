@@ -15,7 +15,7 @@ const sections: [string, string][] = [
 ];
 
 const names: Record<string, string> = {
-  title: "Titre", titleI: "Titre, fin en italique", sub: "Sous-titre", text: "Texte", kicker: "Surtitre", badge: "Badge", slogan: "Slogan", line: "Ligne du bas",
+  title: "Titre", titleI: "Titre, fin en italique", sub: "Sous-titre", text: "Texte", kicker: "Surtitre", badge: "Badge", slogan: "Slogan",
   t: "Titre", d: "Description", g: "Mention", t1: "Titre, début", t2: "Titre, fin", vision: "Vision", chemin: "Étiquette de la carte",
   s1l: "Chiffre 1, libellé", s1v: "Chiffre 1, valeur", s1s: "Chiffre 1, précision", s2l: "Chiffre 2, libellé", s2v: "Chiffre 2, valeur", s2s: "Chiffre 2, précision",
   tagTop: "Étiquette du haut", tagBottom: "Étiquette du bas", cardLabel: "Carte noire, libellé", cardValue: "Carte noire, valeur", cardText: "Carte noire, texte",

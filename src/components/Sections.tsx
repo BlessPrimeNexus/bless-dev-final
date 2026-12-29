@@ -57,12 +57,6 @@ export function Skills() {
                 ))}
               </ul>
             </div>
-            <div className="my-6 h-px w-full bg-line" />
-            <ul className="art flex flex-wrap gap-2">
-              {s.line.split("·").map((w, i) => (
-                <li key={w} className="art-flip rounded-full border border-line bg-bg px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.1em]" style={{ "--i": i } as React.CSSProperties}>{w.trim()}</li>
-              ))}
-            </ul>
           </div>
         </Reveal>
 
