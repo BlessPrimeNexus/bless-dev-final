@@ -9,9 +9,8 @@ const fr = {
     text: "Fondateur de MAYELIA TECHNOLOGIES, je conçois des applications mobiles, des sites web et des logiciels sur mesure : de l'idée au produit en ligne.",
     slogan: "Intelligence • Innovation • Engineering",
     s1l: "Applications créées", s1v: "10", s1s: "(Mayelia)",
-    s2l: "Fondateur & CEO", s2v: "Bless Dev", s2s: "(Software Engineer)",
     tagTop: "Founder & CEO", tagBottom: "Software Engineer",
-    cardLabel: "Produit & code", cardValue: "10", cardText: "Bless Prime Nexus",
+    cardText: "Bless Prime Nexus",
     portrait: "Votre photo ici",
   },
   about: {
@@ -95,7 +94,7 @@ const fr = {
     s5t: "Effacer vos données", s5: "Vous pouvez effacer les données du site à tout moment dans les paramètres de votre navigateur (cookies et stockage local du site).",
   },
   footer: { ctaTitle: "Un projet en tête ?", ctaAccent: "Parlons-en.", tagline: "Des produits numériques pensés pour servir le quotidien.", nav: "Liens", follow: "Suivre", top: "Retour en haut", rights: "Tous droits réservés.", lang: "Langue", theme: "Thème", privacy: "Confidentialité et cookies" },
-  a11y: { theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp" },
+  a11y: { menu: "Ouvrir le menu", closeMenu: "Fermer le menu", theme: "Changer de thème", lang: "Changer de langue", wa: "Contacter sur WhatsApp" },
 };
 export type Dict = typeof fr;
 
@@ -108,9 +107,8 @@ const en: Dict = {
     text: "Founder of MAYELIA TECHNOLOGIES, I design mobile apps, websites and custom software: from the idea to a live product.",
     slogan: "Intelligence • Innovation • Engineering",
     s1l: "Apps created", s1v: "10", s1s: "(Mayelia)",
-    s2l: "Founder & CEO", s2v: "Bless Dev", s2s: "(Software Engineer)",
     tagTop: "Founder & CEO", tagBottom: "Software Engineer",
-    cardLabel: "Product & code", cardValue: "10", cardText: "Bless Prime Nexus",
+    cardText: "Bless Prime Nexus",
     portrait: "Your photo here",
   },
   about: {
@@ -194,7 +192,7 @@ const en: Dict = {
     s5t: "Clearing your data", s5: "You can clear the site's data at any time in your browser settings (cookies and local storage for this site).",
   },
   footer: { ctaTitle: "Have a project in mind?", ctaAccent: "Let's talk.", tagline: "Digital products designed to serve everyday life.", nav: "Links", follow: "Follow", top: "Back to top", rights: "All rights reserved.", lang: "Language", theme: "Theme", privacy: "Privacy and cookies" },
-  a11y: { theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp" },
+  a11y: { menu: "Open menu", closeMenu: "Close menu", theme: "Toggle theme", lang: "Switch language", wa: "Contact on WhatsApp" },
 };
 
 export const dict = { fr, en };
