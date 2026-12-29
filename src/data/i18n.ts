@@ -15,7 +15,7 @@ const fr = {
     portrait: "Votre photo ici",
   },
   about: {
-    kicker: "Présentation & philosophie", chemin: "Le cheminement",
+    kicker: "Présentation & philosophie", chemin: "Le cheminement", path: ["Idée", "Code", "Produit"], flow: ["Contact", "Conception", "En ligne"],
     title: "À l'intersection de l'ingénierie rigoureuse et de la stratégie d'impact.",
     text: "Je suis Blessing Lusakumunu, connu sous le nom de Bless Dev : développeur indépendant, créateur de produits numériques et entrepreneur technologique en République démocratique du Congo. Mon rôle dépasse la simple écriture de code : je conçois des applications, des logiciels et des solutions numériques qui transforment des idées en produits concrets, utiles et soignés.",
   },
@@ -53,7 +53,7 @@ const fr = {
     relTitle: "Comment tout s'articule",
     rel: ["Bless Dev : la personne et l'ingénieur", "Bless Prime Nexus : l'identité entrepreneuriale", "MAYELIA TECHNOLOGIES : l'entreprise qui livre les solutions"],
     areas: ["Applications mobiles", "Création de sites web", "Développement de logiciels", "Solutions technologiques sur mesure", "Ingénierie logicielle", "Conception de produits numériques", "Innovation technologique"],
-    areasTitle: "Domaines d'intervention", youtube: "Chaîne YouTube",
+    areasTitle: "Domaines d'intervention", appsTitle: "Nos applications", youtube: "Chaîne YouTube",
   },
   services: {
     kicker: "Ce que je propose", title: "Services",
@@ -114,7 +114,7 @@ const en: Dict = {
     portrait: "Your photo here",
   },
   about: {
-    kicker: "Introduction & philosophy", chemin: "The journey",
+    kicker: "Introduction & philosophy", chemin: "The journey", path: ["Idea", "Code", "Product"], flow: ["Contact", "Design", "Live"],
     title: "At the intersection of rigorous engineering and product creation.",
     text: "I'm Blessing Lusakumunu, known as Bless Dev: an independent developer, digital product creator and tech entrepreneur in the Democratic Republic of the Congo. My role goes beyond writing code: I design applications, software and digital solutions that turn ideas into concrete, useful and polished products.",
   },
@@ -152,7 +152,7 @@ const en: Dict = {
     relTitle: "How it all fits together",
     rel: ["Bless Dev: the person and the engineer", "Bless Prime Nexus: the entrepreneurial identity", "MAYELIA TECHNOLOGIES: the company delivering the solutions"],
     areas: ["Mobile applications", "Website creation", "Software development", "Custom technology solutions", "Software engineering", "Digital product design", "Technological innovation"],
-    areasTitle: "Areas of work", youtube: "YouTube channel",
+    areasTitle: "Areas of work", appsTitle: "Our apps", youtube: "YouTube channel",
   },
   services: {
     kicker: "What I offer", title: "Services",

@@ -31,7 +31,7 @@ function Stars({ rating }: { rating: number | null }) {
   return (
     <div className="flex gap-0.5" role="img" aria-label={`${rating}/5`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} size={13} aria-hidden className={n <= rating ? "fill-[#f9c70c] text-[#f9c70c]" : "text-line"} />
+        <span key={n} className="rv-star" style={{ "--i": n } as React.CSSProperties}><Star size={13} aria-hidden className={n <= rating ? "fill-[#f9c70c] text-[#f9c70c]" : "text-line"} /></span>
       ))}
     </div>
   );
@@ -40,7 +40,7 @@ function Stars({ rating }: { rating: number | null }) {
 function Author({ review, date }: { review: Review; date: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span aria-hidden className="serif grid h-10 w-10 shrink-0 place-items-center rounded-full bg-chip text-[18px] text-navy">{review.name.charAt(0).toUpperCase()}</span>
+      <span aria-hidden className="serif grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#ffb21f] to-[#f2551d] text-[18px] text-white">{review.name.charAt(0).toUpperCase()}</span>
       <div className="min-w-0">
         <p className="truncate text-[13px] font-semibold">{review.name}</p>
         <p className="text-[10px] text-muted">{date}</p>
@@ -55,7 +55,8 @@ function Card({ review, date, onOpen }: { review: Review; date: string; onOpen: 
   const [replyRef, longReply] = useClamped(review.reply);
 
   return (
-    <article className="rv-card card flex h-full flex-col p-6">
+    <article className="rv-card card relative flex h-full flex-col overflow-hidden p-6">
+      <span aria-hidden className="serif pointer-events-none absolute -top-4 right-4 text-[110px] leading-none text-accent opacity-[0.16]">“</span>
       <Stars rating={review.rating} />
       <p ref={messageRef} className={`serif-i line-clamp-4 text-[18px] leading-[27px] [overflow-wrap:anywhere] ${review.rating ? "mt-4" : ""}`}>« {review.message} »</p>
       {review.reply && (

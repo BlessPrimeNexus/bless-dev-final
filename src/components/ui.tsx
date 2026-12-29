@@ -3,15 +3,20 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useId, type ReactNode } from "react";
 
 // Apparition en 3D : le bloc, couché vers l'arrière, se relève vers le visiteur (ressort).
-export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+// L'enveloppe extérieure reste immobile : c'est elle qui détecte l'arrivée à l'écran, quelle que soit la hauteur.
+// « soft » : pour les très grands blocs, qui ne doivent pas basculer.
+export function Reveal({ children, delay = 0, className = "", soft = false }: { children: ReactNode; delay?: number; className?: string; soft?: boolean }) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  // Même structure avec ou sans animations : le serveur et le téléphone doivent produire la même page.
+  if (reduce) return <div className={className}><div>{children}</div></div>;
   return (
-    <motion.div className={className} style={{ transformOrigin: "50% 100%" }}
-      initial={{ opacity: 0, y: 40, z: -140, rotateX: 24, transformPerspective: 1000 }}
-      whileInView={{ opacity: 1, y: 0, z: 0, rotateX: 0 }} viewport={{ once: true, margin: "-40px" }}
-      transition={{ type: "spring", stiffness: 80, damping: 17, mass: 0.9, delay, opacity: { duration: 0.45, delay } }}>
-      {children}
+    <motion.div className={className} initial="off" whileInView="on" viewport={{ once: true, margin: "-40px" }}>
+      <motion.div style={{ transformOrigin: "50% 100%" }} variants={{
+        off: soft ? { opacity: 0, y: 40 } : { opacity: 0, y: 40, z: -140, rotateX: 24, transformPerspective: 1000 },
+        on: { opacity: 1, y: 0, z: 0, rotateX: 0, transition: { type: "spring", stiffness: 80, damping: 17, mass: 0.9, delay, opacity: { duration: 0.45, delay } } },
+      }}>
+        {children}
+      </motion.div>
     </motion.div>
   );
 }

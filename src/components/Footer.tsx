@@ -25,7 +25,7 @@ export function Footer() {
 
       {/* Bandeau d'appel à l'action */}
       <div className="mx-auto max-w-[1120px] px-5 pt-14 lg:px-10">
-        <div className="flex flex-col gap-6 rounded-[20px] border border-white/10 bg-white/[0.03] p-7 md:flex-row md:items-center md:justify-between md:p-9">
+        <div className="d3-tile ft-cta flex flex-col gap-6 rounded-[20px] border border-white/10 p-7 md:flex-row md:items-center md:justify-between md:p-9">
           <div>
             <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/50">{t.footer.follow}</p>
             <p className="serif mt-3 text-[26px] leading-[1.15] text-white md:text-[32px]">

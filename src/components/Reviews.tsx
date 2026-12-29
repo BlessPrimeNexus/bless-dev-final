@@ -60,7 +60,7 @@ export function Reviews() {
   };
 
   return (
-    <section id="avis" className="relative pb-[72px]">
+    <section id="avis" className="rv-section relative pb-[72px]">
       <Sparkle className="absolute right-5 top-8" size={14} />
       <div className="mx-auto w-full max-w-[640px] px-5">
         <Reveal>
@@ -94,7 +94,7 @@ export function Reviews() {
               <div className="flex gap-1.5" role="radiogroup" aria-label={r.rating}>
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button key={n} type="button" role="radio" aria-checked={rating === n} aria-label={`${n}/5`} onClick={() => setRating(rating === n ? 0 : n)}
-                    className="grid h-9 w-9 place-items-center rounded-md border border-line transition-colors hover:border-fg">
+                    className={`grid h-9 w-9 place-items-center rounded-md border transition-colors hover:border-fg ${n <= rating ? "rv-pick border-[#f9c70c]" : "border-line"}`} style={{ "--i": n } as React.CSSProperties}>
                     <Star size={16} className={n <= rating ? "fill-[#f9c70c] text-[#f9c70c]" : "text-muted"} />
                   </button>
                 ))}

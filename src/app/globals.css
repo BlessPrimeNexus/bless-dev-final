@@ -98,6 +98,36 @@ main { overflow-x: clip; }
 .pg-in { animation: pg-in .6s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: 50% 30vh; }
 @keyframes pg-in { from { opacity: 0; transform: perspective(1200px) translateZ(-140px) rotateX(9deg); } to { opacity: 1; transform: none; } }
 
+/* ——— Illustrations des cartes ——— */
+.art-panel { contain: paint; background-color: var(--bg); background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px); background-size: 14px 14px; }
+.art-needle { transform-origin: 80px 82px; transform: rotate(78deg); }
+.art-arc { stroke-dasharray: 100 100; stroke-dashoffset: 7; }
+.art-tilt { transform: perspective(500px) rotateY(-16deg) rotateX(8deg); }
+.art-turn { transform: perspective(300px) rotateY(-20deg); }
+.art-iso { transform: perspective(400px) rotateX(54deg) rotateZ(45deg); transform-style: preserve-3d; }
+.art-layer { transform: translateZ(var(--z)); }
+.art-knob { translate: var(--to) 0; }
+.art-travel { translate: 28px 0; }
+.art-grow, .art-type { transform-origin: left; }
+.art-fill { transform-origin: left; }
+.teaser-glow { background: radial-gradient(closest-side, rgba(249,199,12,.38), transparent); }
+.ft-cta { background: radial-gradient(120% 140% at 100% 0%, rgba(242,85,29,.2), transparent 60%), radial-gradient(100% 140% at 0% 100%, rgba(60,80,190,.22), transparent 62%), rgba(255,255,255,.03); }
+.rv-star { display: inline-block; }
+.rv-pick svg { animation: rv-pick .5s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes rv-pick { from { transform: perspective(120px) rotateY(-180deg) scale(.4); } to { transform: none; } }
+
+/* ——— Carte de l'entreprise ——— */
+.my-cover { background-color: #101010; background-image: radial-gradient(90% 70% at 100% 0%, rgba(242,85,29,.34), transparent 70%), radial-gradient(90% 80% at 0% 100%, rgba(60,80,190,.34), transparent 70%), linear-gradient(to right, rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.055) 1px, transparent 1px); background-size: auto, auto, 32px 32px, 32px 32px; }
+[data-theme="dark"] .my-cover { background-color: #070707; }
+[data-theme="dark"] .dark-ring { border-color: #3a3a40; }
+/* Trois applications posées en profondeur dans la couverture. */
+.my-floats { position: absolute; left: 24px; top: 26px; height: 56px; width: 190px; perspective: 500px; }
+.my-float { position: absolute; top: 0; width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 16px 24px -10px rgba(0,0,0,.8); }
+.my-float-1 { left: 0; transform: rotateY(28deg) rotate(-7deg); }
+.my-float-2 { left: 46px; top: -4px; z-index: 1; transform: translateZ(30px) rotate(3deg); }
+.my-float-3 { left: 94px; transform: rotateY(-28deg) rotate(9deg); }
+.my-line { background: linear-gradient(to bottom, #ffb21f, #f2551d); opacity: .75; transform-origin: top; }
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* Chaque carte arrive inclinée, se redresse, puis bascule en sortant par le haut. */
@@ -110,6 +140,52 @@ main { overflow-x: clip; }
     /* Les titres basculent comme des panneaux. */
     .d3-t { animation: d3-t linear both; animation-timeline: view(); transform-origin: 50% 100%; }
     @keyframes d3-t { 0% { opacity: 0; transform: perspective(600px) rotateX(-70deg); } 30%, 100% { opacity: 1; transform: none; } }
+
+    /* Grande carte : elle se redresse en arrivant, puis reste droite pendant la lecture. */
+    .d3-tall { animation: d3-tall linear both; animation-timeline: view(); animation-range: entry 0px entry 340px; }
+    @keyframes d3-tall { from { opacity: .3; transform: perspective(1100px) translateY(34px) rotateX(22deg) scale(.9); } to { opacity: 1; transform: none; } }
+    /* Petites tuiles qui se relèvent une à une, et fil qui se dessine entre les étapes. */
+    .d3-tile { animation: d3-tile linear both; animation-timeline: view(); animation-range: entry 0px entry 150px; transform-origin: 50% 100%; }
+    @keyframes d3-tile { from { opacity: 0; transform: perspective(500px) rotateX(-75deg); } to { opacity: 1; transform: none; } }
+    .d3-tile:nth-child(2n) { animation-range: entry 30px entry 180px; }
+    .my-line { animation: my-line linear both; animation-timeline: view(); animation-range: entry 0px cover 45%; }
+    @keyframes my-line { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    .my-float { animation: my-float linear both; animation-timeline: view(); }
+    @keyframes my-float { from { translate: 0 22px; } to { translate: 0 -16px; } }
+    .my-float-2 { animation-name: my-float-deep; }
+    @keyframes my-float-deep { from { translate: 0 40px; } to { translate: 0 -30px; } }
+
+    /* Chaque illustration suit sa propre carte : elle se joue quand la carte entre à l'écran. */
+    .art { view-timeline: --art block; }
+    .art-fill, .art-flip, .art-pop, .art-arc, .art-needle, .art-fly, .art-tilt, .art-grow, .art-type, .art-turn, .art-layer, .art-travel, .art-knob {
+      animation: linear both; animation-timeline: --art; animation-range: entry 40% cover 46%; }
+    .art-fill { animation-name: art-grow; }
+    .art-flip { animation-name: art-flip; animation-range: entry calc(20% + var(--i, 0) * 40%) cover calc(26% + var(--i, 0) * 7%); }
+    .art-pop { animation-name: art-pop; animation-range: cover calc(16% + var(--i, 0) * 11%) cover calc(24% + var(--i, 0) * 11%); }
+    .art-arc { animation-name: art-arc; }
+    .art-needle { animation-name: art-needle; }
+    .art-fly { animation-name: art-fly; animation-range: cover calc(8% + var(--i) * 4%) cover calc(30% + var(--i) * 4%); }
+    .art-tilt { animation-name: art-tilt; animation-range: cover 0% cover 100%; }
+    .art-grow { animation-name: art-grow; animation-range: cover calc(14% + var(--i) * 5%) cover calc(28% + var(--i) * 5%); }
+    .art-type { animation-name: art-grow; animation-timing-function: steps(8); animation-range: cover calc(12% + var(--i) * 8%) cover calc(22% + var(--i) * 8%); }
+    .art-turn { animation-name: art-turn; animation-range: cover 0% cover 100%; }
+    .art-layer { animation-name: art-layer; }
+    .art-travel { animation-name: art-travel; animation-range: cover 15% cover 75%; }
+    .art-knob { animation-name: art-knob; }
+    @keyframes art-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes art-flip { from { opacity: 0; transform: perspective(300px) rotateY(-100deg); } to { opacity: 1; transform: none; } }
+    @keyframes art-pop { from { opacity: 0; transform: perspective(200px) rotateX(-90deg) scale(.3); } to { opacity: 1; transform: none; } }
+    @keyframes art-arc { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 7; } }
+    @keyframes art-needle { from { transform: rotate(-90deg); } to { transform: rotate(78deg); } }
+    @keyframes art-fly { from { opacity: 0; transform: translate3d(var(--x), var(--y), 90px) rotate(10deg); } to { opacity: 1; transform: none; } }
+    @keyframes art-tilt { from { transform: perspective(500px) rotateY(34deg) rotateX(16deg); } to { transform: perspective(500px) rotateY(-30deg) rotateX(2deg); } }
+    @keyframes art-turn { from { transform: perspective(300px) rotateY(75deg); } to { transform: perspective(300px) rotateY(-45deg); } }
+    @keyframes art-layer { from { transform: translateZ(0); } to { transform: translateZ(var(--z)); } }
+    @keyframes art-travel { 0% { translate: 0 0; } 33% { translate: 28px 0; } 66% { translate: 0 0; } 100% { translate: 28px 0; } }
+    @keyframes art-knob { from { translate: 0 0; } to { translate: var(--to) 0; } }
+    /* Les étoiles d'un avis sautent l'une après l'autre quand la section arrive. */
+    .rv-section { view-timeline: --rvs block; }
+    .rv-star { animation: art-pop linear both; animation-timeline: --rvs; animation-range: entry calc(30% + var(--i) * 6%) entry calc(60% + var(--i) * 8%); }
 
     /* Carrousels en cylindre : la position de la carte dans la rangée règle son angle. */
     .pj-slide { view-timeline: --pj inline; }
