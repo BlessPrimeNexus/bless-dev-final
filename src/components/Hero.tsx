@@ -1,89 +1,97 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
-// Entrée en douceur, en CSS : le texte est lisible même avant le chargement du JavaScript.
-const delay = (s: number) => ({ "--d": `${s}s` }) as React.CSSProperties;
-
 export function Hero() {
-  const { t, site, projects } = useApp();
+  const { t, site } = useApp();
   const h = t.hero;
-  const icons = projects.filter((p) => p.icon).slice(0, 4);
-  const first = h.h.findIndex(([, ital]) => ital);
+  const reduce = useReducedMotion();
+  const [mobile, setMobile] = useState<boolean | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const on = () => setMobile(mq.matches);
+    on();
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+
+  // Animation du template : la carte photo arrive de la droite et se centre au fil du défilement.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
+  // Lissage par ressort : la photo glisse sans à-coups, même quand le défilement du téléphone est saccadé.
+  const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 22, mass: 0.5, restDelta: 0.0005 });
+  const shift = mobile && !reduce ? 190 : 0;
+  const x = useTransform(smooth, [0, 1], [shift, 0]);
+
+  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
 
   return (
-    <section id="top" className="grid-bg relative overflow-x-clip pb-[64px] pt-[96px] lg:pb-[96px] lg:pt-[128px]">
-      <div className="mx-auto max-w-[1120px] px-5 lg:grid lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-14 lg:px-10">
-        <div className="min-w-0">
-          <p className="hr-in inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-card py-1.5 pl-1.5 pr-4 shadow-sm">
-            {site.portrait && (
-              <span className="relative h-8 w-8 shrink-0">
-                <Image src={site.portrait} alt="" width={32} height={32} className="h-8 w-8 rounded-full object-cover object-[50%_28%]" />
-                <span className="hr-dot absolute -bottom-0.5 -right-0.5 h-[10px] w-[10px] rounded-full border-2 border-card bg-emerald-500" />
-              </span>
-            )}
-            <span className="truncate text-[11.5px] font-semibold text-fg">{h.badge}</span>
-          </p>
+    <section id="top" className="grid-bg relative overflow-x-clip pb-[72px] pt-[142px] lg:pb-[96px]">
+      <div className="mx-auto max-w-[1120px] px-5 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-10">
+        <div>
+          <motion.span {...up(0.05)} className="inline-flex h-5 items-center gap-2 rounded bg-chip px-3 text-[9px] font-semibold uppercase tracking-[0.07em] text-[#55555b]">
+            <span className="h-[6px] w-[6px] rounded-full bg-[#0f9d78]" />{h.badge}
+          </motion.span>
 
-          <h1 style={delay(0.08)} className="hr-in mt-5 text-[33px] font-bold leading-[1.18] tracking-[-0.025em] text-fg min-[400px]:text-[38px] lg:mt-7 lg:text-[56px] lg:leading-[1.12]">
+          <motion.h1 {...up(0.15)} className="mt-[34px] text-[26px] font-bold leading-[34px] tracking-[-0.02em] lg:text-[52px] lg:leading-[1.14]">
             {h.h.map(([txt, ital], i) => (
-              <span key={i}>
-                {ital
-                  ? <span className={`serif-i text-[1.14em] tracking-normal ${i === first ? "hr-stroke" : ""}`}>{txt}</span>
-                  : txt}
-                {i < h.h.length - 1 ? " " : <span aria-hidden="true" className="text-accent">.</span>}
-              </span>
+              ital ? <span key={i} className="serif-i text-[1.17em] font-normal tracking-normal" style={{ lineHeight: 0 }}>{txt} </span> : <span key={i}>{txt} </span>
             ))}
-          </h1>
+            <span aria-hidden="true">.</span>
+          </motion.h1>
 
-          <p style={delay(0.16)} className="hr-in mt-5 max-w-[500px] text-[14px] leading-[23px] text-body lg:text-[16px] lg:leading-[27px]">{h.text}</p>
+          <motion.p {...up(0.25)} className="mt-8 max-w-[480px] text-[13px] leading-[21px] text-body lg:text-[15px] lg:leading-[1.7]">{h.text}</motion.p>
+          <motion.p {...up(0.3)} className="mt-3.5 text-[8px] font-semibold uppercase tracking-[0.22em] text-fg">{h.slogan}</motion.p>
 
-          <div style={delay(0.22)} className="hr-in mt-7 flex max-w-[460px] gap-2.5 max-[359px]:flex-col">
-            <a href="#projects" className="group flex h-[52px] flex-[1.35] items-center justify-center gap-2 whitespace-nowrap rounded-full bg-fg px-4 text-[13px] font-semibold text-bg shadow-[0_14px_24px_-16px_rgba(0,0,0,.7)] transition-colors hover:bg-accent hover:text-white max-[359px]:flex-none">
-              {t.cta.explore}<ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
-            </a>
-            <a href="#contact" className="flex h-[52px] flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-card px-4 text-[13px] font-semibold text-fg transition-colors hover:border-fg max-[359px]:flex-none">
-              {t.cta.contact}
-            </a>
-          </div>
+          <motion.div {...up(0.35)} className="mt-10 flex max-w-[480px] flex-col gap-4">
+            <a href="#projects" className="btn btn-dark">{t.cta.explore}</a>
+            <a href="#contact" className="btn btn-outline !h-[46px]">{t.cta.contact}</a>
+          </motion.div>
 
-          <p style={delay(0.28)} className="hr-in mt-6 text-[9px] font-semibold uppercase tracking-[0.2em] text-muted">{h.slogan}</p>
+          <motion.dl {...up(0.45)} className="mt-16 grid max-w-[480px] grid-cols-2 gap-6">
+            {[[h.s1l, h.s1v, h.s1s], [h.s2l, h.s2v, h.s2s]].map(([l, v, s]) => (
+              <div key={l}>
+                <dt className="label !opacity-70">{l}</dt>
+                <dd className="mt-2 flex flex-wrap items-baseline gap-1.5">
+                  <span className="serif text-[28px] leading-none" style={{ color: "var(--navy)" }}>{v}</span>
+                  <span className="text-[9px] text-muted">{s}</span>
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         {/* Carte photo */}
-        <div style={delay(0.2)} className="hr-in relative mx-auto mt-10 w-full max-w-[440px] pb-9 lg:mt-0">
-          <div aria-hidden className="hr-glow absolute -inset-6 -z-0" />
-          <div className="relative rounded-[32px] border border-line bg-card p-2 shadow-[0_30px_60px_-34px_rgba(0,0,0,.5)]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[25px] bg-[#c9663b]">
-              {site.portrait ? (
-                <Image src={site.portrait} alt={`${site.owner} — ${site.name}`} fill priority sizes="(max-width:1023px) 90vw, 440px" className="object-cover object-top" />
-              ) : (
-                <span className="absolute inset-0 grid place-items-center text-[13px] font-semibold text-white">{h.portrait}</span>
-              )}
-              <span className="absolute right-3 top-3 rounded-full bg-[rgba(255,255,255,.92)] px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.1em] text-[#151515]">{h.tagTop}</span>
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[rgba(8,8,16,.92)] via-[rgba(8,8,16,.6)] to-transparent px-5 pb-12 pt-16 text-white">
-                <p className="serif text-[27px] leading-[1.08]">{site.owner}</p>
-                <p className="mt-1.5 text-[11.5px] font-medium text-[rgba(255,255,255,.82)]">{h.tagBottom} · {h.cardText}</p>
+        <div ref={ref} className="relative mt-[60px] pb-6 lg:mt-0">
+          <motion.div style={{ x, willChange: "transform" }} className="relative">
+            <span className="absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
+            <div className="rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.35)]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
+                {site.portrait ? (
+                  <Image src={site.portrait} alt={`${site.owner} — ${site.name}`} fill priority sizes="(max-width:1023px) 90vw, 520px" className="object-cover object-top" />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
+                    <span className="serif text-8xl">BD</span>
+                    <span className="label !text-white/80">{h.portrait}</span>
+                  </div>
+                )}
               </div>
             </div>
-          </div>
-          {/* Les applications, avec leurs vraies icônes : un toucher mène à la liste */}
-          <a href="#projects" className="absolute bottom-0 left-3 right-3 flex h-[68px] items-center gap-2.5 sm:left-4 sm:right-4 sm:gap-3 rounded-[22px] border border-line bg-card pl-3.5 pr-3 shadow-[0_22px_34px_-22px_rgba(0,0,0,.55)] transition-transform hover:-translate-y-0.5">
-            <span className="flex shrink-0 -space-x-2.5" aria-hidden>
-              {icons.map((p, i) => <Image key={p.slug} src={p.icon!} alt="" width={38} height={38} className={`h-[38px] w-[38px] rounded-[11px] border-2 border-card ${i > 2 ? "max-[399px]:hidden" : i > 1 ? "max-[339px]:hidden" : ""}`} />)}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="flex items-baseline gap-1.5">
-                <span className="serif text-[26px] leading-none text-navy">{h.s1v}</span>
-                <span className="truncate text-[10px] text-muted">{h.s1s}</span>
-              </span>
-              <span className="mt-0.5 line-clamp-2 block text-[11px] font-semibold leading-[13px] text-fg">{h.s1l}</span>
-            </span>
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-accent text-white"><ArrowUpRight size={16} /></span>
-          </a>
-          <Sparkle className="absolute -right-2 top-[34%] hidden lg:block" size={20} />
+            <span className="absolute bottom-[48px] left-[-20px] z-20 flex h-[27px] items-center bg-white pl-[29px] pr-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagBottom}</span>
+            <div className="absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-4 rounded-[3px] bg-[#131313] px-[17px] text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)]">
+              <div>
+                <p className="text-[6.5px] font-semibold uppercase tracking-[0.16em] text-white/60">{h.cardLabel}</p>
+                <p className="serif mt-1 text-[24px] leading-none">{h.cardValue}</p>
+              </div>
+              <span className="h-9 w-px bg-white/20" />
+              <p className="text-[7.5px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/90">{h.cardText}</p>
+            </div>
+          </motion.div>
+          <Sparkle className="absolute -right-1 top-[38%] hidden lg:block" size={20} />
         </div>
       </div>
     </section>

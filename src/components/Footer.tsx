@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { ArrowUpRight, ArrowUp, Moon, Sun, Mail } from "lucide-react";
 import { useApp } from "./Providers";
 import { Logo } from "./ui";
@@ -11,7 +10,6 @@ const links = ["about", "skills", "projects", "mayelia", "services", "contact"] 
 
 export function Footer() {
   const { t, site, lang, setLang, theme, toggleTheme } = useApp();
-  const home = usePathname() === "/";
   const socials = [
     { name: "Instagram", href: site.social.instagram, key: "instagram" },
     { name: "Facebook", href: site.social.facebook, key: "facebook" },
@@ -62,7 +60,7 @@ export function Footer() {
             <p className="label mb-5 !text-white !opacity-50">{t.footer.nav}</p>
             <ul className="space-y-3 text-[13px]">
               {links.map((l) => (
-                <li key={l}><a href={home ? `#${l}` : `/#${l}`} className="group inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white">{t.nav[l]}</a></li>
+                <li key={l}><a href={`#${l}`} className="group inline-flex items-center gap-1.5 text-white/80 transition-colors hover:text-white">{t.nav[l]}</a></li>
               ))}
             </ul>
           </nav>
