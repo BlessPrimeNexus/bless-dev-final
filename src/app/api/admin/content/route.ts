@@ -1,7 +1,7 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { fail, guard } from "@/lib/auth";
-import { build, defaultProjects, defaultSite, Invalid, parsers, parseTexts, type ContentKey } from "@/lib/content-schema";
+import { build, defaultProjects, defaultShop, defaultSite, Invalid, parsers, parseTexts, type ContentKey } from "@/lib/content-schema";
 import { db, ensureContentTable, ensureHistoryTable } from "@/lib/db";
 
 export const runtime = "nodejs";
@@ -21,6 +21,7 @@ export async function GET(req: Request) {
     return NextResponse.json({
       projects: content.projects,
       site: content.site,
+      shop: content.shop,
       texts: parseTexts(stored.texts),
       versions: Object.fromEntries(rows.map((r) => [r.key, r.version])),
     });
@@ -50,7 +51,7 @@ export async function PUT(req: Request) {
     await ensureHistoryTable(sql);
     // La version remplacée est gardée pour pouvoir la restaurer.
     const [before] = await sql`SELECT value FROM portfolio_content WHERE key = ${key}`;
-    const previous = JSON.stringify(before?.value ?? { projects: defaultProjects, site: defaultSite, texts: { fr: {}, en: {} } }[key]);
+    const previous = JSON.stringify(before?.value ?? { projects: defaultProjects, site: defaultSite, texts: { fr: {}, en: {} }, products: defaultShop }[key]);
     // La version évite d'écraser une modification faite entre-temps sur un autre appareil.
     const rows = base
       ? await sql`UPDATE portfolio_content SET value = ${json}::jsonb, updated_at = now() WHERE key = ${key} AND updated_at::text = ${base} RETURNING updated_at::text AS version`

@@ -6,11 +6,12 @@ import { ArrowUpRight, Moon, Sun, X } from "lucide-react";
 import { useApp } from "./Providers";
 import { Logo } from "./ui";
 
-const links = ["about", "skills", "projects", "mayelia", "services", "contact"] as const;
+const allLinks = ["about", "skills", "projects", "mayelia", "services", "products", "contact"] as const;
 
 // Mobile : logo, bouton et menu. Bureau : navigation et sélecteurs en plus.
 export function Header() {
-  const { t, site, lang, setLang, theme, toggleTheme } = useApp();
+  const { t, site, shop, lang, setLang, theme, toggleTheme } = useApp();
+  const links = shop.visible ? allLinks : allLinks.filter((l) => l !== "products");
   const home = usePathname() === "/";
   const router = useRouter();
   const { scrollYProgress } = useScroll();
@@ -27,7 +28,7 @@ export function Header() {
     const on = () => {
       setSolid(window.scrollY > 4);
       let found = "";
-      if (home) for (const id of links) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) found = id; }
+      if (home) for (const id of allLinks) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) found = id; }
       setCurrent(found);
     };
     on();

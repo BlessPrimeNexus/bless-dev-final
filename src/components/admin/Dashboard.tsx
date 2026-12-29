@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
-import { AppWindow, History, Home, Inbox, LayoutGrid, MessageSquareText, Search, Settings, Type, UserRound, ExternalLink, Users } from "lucide-react";
+import { AppWindow, History, Home, Inbox, LayoutGrid, MessageSquareText, Search, Settings, ShoppingBag, Type, UserRound, ExternalLink, Users } from "lucide-react";
 import type { ContentKey } from "@/lib/content-schema";
 import { Logo } from "@/components/ui";
 import { call } from "./api";
@@ -9,6 +9,7 @@ import { VisitorsPanel } from "./VisitorsPanel";
 import { MessagesPanel } from "./MessagesPanel";
 import { ReviewsPanel } from "./ReviewsPanel";
 import { ProjectsPanel } from "./ProjectsPanel";
+import { ProductsPanel } from "./ProductsPanel";
 import { TextsPanel } from "./TextsPanel";
 import { ContactsPanel } from "./ContactsPanel";
 import { HistoryPanel } from "./HistoryPanel";
@@ -23,13 +24,14 @@ const views: Record<View, { title: string; icon: typeof Home }> = {
   messages: { title: "Messages", icon: Inbox },
   avis: { title: "Avis", icon: MessageSquareText },
   applications: { title: "Applications", icon: AppWindow },
+  produits: { title: "Produits", icon: ShoppingBag },
   textes: { title: "Textes du site", icon: Type },
   profil: { title: "Contacts et photo", icon: UserRound },
   historique: { title: "Historique", icon: History },
   reglages: { title: "Réglages", icon: Settings },
 };
 const tabs: View[] = ["accueil", "messages", "avis", "applications"];
-const more: View[] = ["visiteurs", "textes", "profil", "historique", "reglages"];
+const more: View[] = ["produits", "visiteurs", "textes", "profil", "historique", "reglages"];
 
 function useHash() {
   const [hash, setHash] = useState("");
@@ -66,7 +68,7 @@ function Shell() {
   const [dataError, setDataError] = useState("");
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<{ message: string; error?: boolean; id: number } | null>(null);
-  const [dirty, setDirty] = useState({ projects: false, texts: false, contacts: false });
+  const [dirty, setDirty] = useState({ projects: false, texts: false, contacts: false, products: false });
   const [sheet, setSheet] = useState<"more" | "search" | null>(null);
   const [find, setFind] = useState("");
   const [visited, setVisited] = useState<Set<View>>(new Set(["accueil"]));
@@ -78,6 +80,8 @@ function Shell() {
   const dirtyProjects = useCallback((d: boolean) => setDirty((s) => ({ ...s, projects: d })), []);
   const dirtyTexts = useCallback((d: boolean) => setDirty((s) => ({ ...s, texts: d })), []);
   const dirtyContacts = useCallback((d: boolean) => setDirty((s) => ({ ...s, contacts: d })), []);
+
+  const dirtyProducts = useCallback((d: boolean) => setDirty((s) => ({ ...s, products: d })), []);
 
   const load = useCallback(async () => {
     try {
@@ -111,7 +115,7 @@ function Shell() {
     return () => window.removeEventListener("beforeunload", warn);
   }, [unsaved]);
 
-  const save = async <T,>(key: ContentKey, field: "projects" | "site" | "texts", value: T, message: string): Promise<T | null> => {
+  const save = async <T,>(key: ContentKey, field: "projects" | "site" | "texts" | "shop", value: T, message: string): Promise<T | null> => {
     setSaving(true);
     try {
       const res = await call<{ value: T; version: string }>("/api/admin/content", "PUT", { key, value, version: data?.versions[key] ?? null });
@@ -127,7 +131,7 @@ function Shell() {
     }
   };
   const restore = async (key: ContentKey, value: unknown) => {
-    const field = key === "site" ? "site" : key;
+    const field = key === "products" ? "shop" : key;
     return (await save(key, field, value, "Version restaurée")) !== null;
   };
 
@@ -135,7 +139,7 @@ function Shell() {
     if (unsaved && !(await confirm({ title: "Se déconnecter ?", text: "Des modifications ne sont pas enregistrées.", action: "Se déconnecter", danger: true }))) return;
     try {
       await call("/api/admin/logout", "POST");
-      setDirty({ projects: false, texts: false, contacts: false });
+      setDirty({ projects: false, texts: false, contacts: false, products: false });
       window.location.reload();
     } catch (e) {
       notify((e as Error).message, true);
@@ -184,6 +188,7 @@ function Shell() {
           {panel("messages", <MessagesPanel items={messages.items} error={messages.error} reload={messages.reload} patch={(fn) => messages.setItems((l) => l && fn(l))} notify={notify} />)}
           {panel("avis", <ReviewsPanel items={reviews.items} error={reviews.error} reload={reviews.reload} notify={notify} />)}
           {panel("applications", data ? <ProjectsPanel projects={data.projects} sub={view === "applications" ? sub : ""} saving={saving} notify={notify} onDirty={dirtyProjects} save={(next, message) => save("projects", "projects", next, message)} /> : loading)}
+          {panel("produits", data ? <ProductsPanel shop={data.shop} sub={view === "produits" ? sub : ""} saving={saving} notify={notify} onDirty={dirtyProducts} save={(next, message) => save("products", "shop", next, message)} /> : loading)}
           {panel("textes", data ? <TextsPanel texts={data.texts} find={find} saving={saving} onDirty={dirtyTexts} save={(next) => save("texts", "texts", next, "Textes enregistrés")} /> : loading)}
           {panel("profil", data ? <ContactsPanel info={data.site} saving={saving} notify={notify} onDirty={dirtyContacts} save={(next) => save("site", "site", next, "Contacts enregistrés")} /> : loading)}
           {panel("historique", <HistoryPanel items={history.items} error={history.error} reload={history.reload} restore={restore} saving={saving} notify={notify} />)}

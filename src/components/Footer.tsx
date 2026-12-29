@@ -6,7 +6,7 @@ import { ArrowUpRight, ArrowUp, Moon, Sun, Mail } from "lucide-react";
 import { useApp } from "./Providers";
 import { BRAND, Logo } from "./ui";
 
-const links = ["about", "skills", "projects", "mayelia", "services", "contact"] as const;
+const allLinks = ["about", "skills", "projects", "mayelia", "services", "products", "contact"] as const;
 
 function Choice<T extends string>({ label, value, options, onPick }: { label: string; value: T; options: [T, React.ReactNode, string][]; onPick: (v: T) => void }) {
   return (
@@ -22,7 +22,8 @@ function Choice<T extends string>({ label, value, options, onPick }: { label: st
 }
 
 export function Footer() {
-  const { t, site, lang, setLang, theme, toggleTheme } = useApp();
+  const { t, site, shop, lang, setLang, theme, toggleTheme } = useApp();
+  const links = shop.visible ? allLinks : allLinks.filter((l) => l !== "products");
   const home = usePathname() === "/";
   const socials = [
     { name: "Instagram", href: site.social.instagram, key: "instagram" },
@@ -64,7 +65,7 @@ export function Footer() {
 
         {/* Liens sur deux lignes au plus */}
         <nav aria-label="Footer" className="mt-5 lg:mt-8">
-          <ul className="grid grid-cols-3 gap-x-3 md:flex md:flex-wrap md:gap-x-8">
+          <ul className={`${links.length > 6 ? "flex flex-wrap gap-x-6" : "grid grid-cols-3 gap-x-3"} md:flex md:flex-wrap md:gap-x-8`}>
             {links.map((l) => (
               <li key={l}>
                 <a href={home ? `#${l}` : `/#${l}`} className="block py-2 text-[12.5px] font-medium text-body transition-colors hover:text-fg">{t.nav[l]}</a>

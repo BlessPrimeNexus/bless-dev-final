@@ -5,11 +5,15 @@ import { site as fileSite } from "@/data/site";
 
 export type SiteInfo = typeof fileSite & { whatsappDisplay: string; portrait: string; portrait2: string };
 export type TextOverrides = { fr: Record<string, string>; en: Record<string, string> };
-export type Content = { projects: Project[]; site: SiteInfo; dict: { fr: Dict; en: Dict } };
-export type ContentKey = "projects" | "site" | "texts";
+/** Produit numérique mis en vente. Tout est saisi dans le tableau de bord. */
+export type Product = { id: string; name: string; type?: L; description?: L; price?: string; image?: string; url?: string; hidden?: boolean };
+export type Shop = { visible: boolean; items: Product[] };
+export type Content = { projects: Project[]; site: SiteInfo; shop: Shop; dict: { fr: Dict; en: Dict } };
+export type ContentKey = "projects" | "site" | "texts" | "products";
 
 export const defaultSite: SiteInfo = { ...fileSite, whatsappDisplay: "+243 802 506 198", portrait: "/images/portrait.jpg", portrait2: "/images/portrait-2.jpg" };
 export const defaultProjects: Project[] = fileProjects;
+export const defaultShop: Shop = { visible: true, items: [] };
 
 export class Invalid extends Error {}
 
@@ -135,6 +139,31 @@ export function parseSite(v: unknown): SiteInfo {
   };
 }
 
+export function parseShop(v: unknown): Shop {
+  const s = obj(v);
+  if (!Array.isArray(s.items)) throw new Invalid("Liste de produits invalide.");
+  if (s.items.length > 60) throw new Invalid("60 produits au maximum.");
+  const seen = new Set<string>();
+  const items = s.items.map((raw, i): Product => {
+    const p = obj(raw);
+    const name = req(p.name, 80, `Produit ${i + 1}, nom`);
+    const id = str(p.id, 40);
+    if (!/^[a-z0-9]{6,40}$/.test(id) || seen.has(id)) throw new Invalid(`${name} : identifiant invalide.`);
+    seen.add(id);
+    return {
+      id,
+      name,
+      type: optLoc(p.type, 40),
+      description: optLoc(p.description, 1000),
+      price: str(p.price, 40) || undefined,
+      image: imageSrc(p.image),
+      url: httpUrl(p.url, `${name}, lien d'achat`),
+      hidden: p.hidden === true ? true : undefined,
+    };
+  });
+  return { visible: s.visible !== false, items };
+}
+
 /** Tous les textes modifiables d'un dictionnaire, sous la forme « section.champ » → texte. */
 export function flatten(node: unknown, prefix = "", out: Record<string, string> = {}) {
   if (typeof node === "string") {
@@ -173,7 +202,7 @@ export function parseTexts(v: unknown): TextOverrides {
   return out;
 }
 
-export const parsers = { projects: parseProjects, site: parseSite, texts: parseTexts };
+export const parsers = { projects: parseProjects, site: parseSite, texts: parseTexts, products: parseShop };
 
 /** Contenu final : ce qui est enregistré dans la base, sinon les fichiers du site. */
 export function build(stored: Partial<Record<ContentKey, unknown>>): Content {
@@ -190,6 +219,7 @@ export function build(stored: Partial<Record<ContentKey, unknown>>): Content {
   return {
     projects: safe("projects", parseProjects, defaultProjects),
     site: safe("site", parseSite, defaultSite),
+    shop: safe("products", parseShop, defaultShop),
     dict: { fr: applyTexts(dict.fr, texts.fr), en: applyTexts(dict.en, texts.en) },
   };
 }

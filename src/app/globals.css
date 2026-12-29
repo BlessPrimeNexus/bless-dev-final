@@ -224,3 +224,10 @@ header.site-header { view-transition-name: site-header; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Section Produits : trois feuillets en éventail tant que la place est réservée. */
+.pd-card { box-shadow: 0 10px 18px -12px rgba(20,20,40,.22); }
+.pd-sheet { position: absolute; display: grid; place-items: center; width: 60px; height: 74px; border-radius: 12px; border: 1px solid var(--line); background: var(--chip); }
+.pd-sheet-front { border: 0; background: linear-gradient(145deg, #ffb21f, #f2551d); color: #fff; box-shadow: 0 16px 26px -12px rgba(242,85,29,.65); animation: pd-float 4.2s ease-in-out infinite; }
+@keyframes pd-float { 50% { translate: 0 -7px; } }
+@media (prefers-reduced-motion: reduce) { .pd-sheet-front { animation: none; } }

@@ -32,6 +32,7 @@ export async function getContent(): Promise<Content> {
     }
   }
   const content = build(stored);
-  // Les applications masquées ne sont jamais envoyées aux visiteurs.
-  return { ...content, projects: content.projects.filter((p) => !p.hidden) };
+  // Les applications et produits masqués ne sont jamais envoyés aux visiteurs.
+  const { visible, items } = content.shop;
+  return { ...content, projects: content.projects.filter((p) => !p.hidden), shop: { visible, items: visible ? items.filter((p) => !p.hidden) : [] } };
 }

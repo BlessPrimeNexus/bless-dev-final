@@ -1,7 +1,7 @@
 type Seg = [string, boolean]; // [texte, italique serif]
 
 const fr = {
-  nav: { about: "À propos", skills: "Compétences", projects: "Projets", mayelia: "Mayelia", services: "Services", contact: "Contact" },
+  nav: { about: "À propos", skills: "Compétences", projects: "Projets", mayelia: "Mayelia", services: "Services", products: "Produits", contact: "Contact" },
   cta: { start: "Démarrer un projet", explore: "Explorer mes projets", contact: "Me contacter", mayelia: "Découvrir MAYELIA TECHNOLOGIES", whatsapp: "Écrire sur WhatsApp", email: "Envoyer un email", visit: "Visiter le site", discover: "Découvrir le projet" },
   hero: {
     badge: "Disponible · Software Engineer",
@@ -65,6 +65,13 @@ const fr = {
       { t: "Solutions personnalisées", d: "Une réponse technique sur mesure à votre besoin spécifique." },
     ],
   },
+  products: {
+    kicker: "Produits numériques", t1: "Mes produits", t2: "numériques.",
+    sub: "Des créations à télécharger ou à commander, directement auprès de moi.",
+    soonTitle: "Bientôt disponibles", soonText: "Mes premiers produits arrivent ici.", notify: "Être prévenu sur WhatsApp",
+    get: "Obtenir le produit", order: "Commander sur WhatsApp", message: "Bonjour, ce produit m'intéresse :",
+    more: "Voir plus", less: "Voir moins", prev: "Produit précédent", next: "Produit suivant",
+  },
   contact: {
     kicker: "Collaborons ensemble", t1: "Bâtissons votre", t2: "prochain produit.",
     text: "Afin de garantir un niveau d'engagement maximal, je parle directement avec chaque porteur de projet. Discutons de votre feuille de route stratégique.",
@@ -99,7 +106,7 @@ const fr = {
 export type Dict = typeof fr;
 
 const en: Dict = {
-  nav: { about: "About", skills: "Skills", projects: "Projects", mayelia: "Mayelia", services: "Services", contact: "Contact" },
+  nav: { about: "About", skills: "Skills", projects: "Projects", mayelia: "Mayelia", services: "Services", products: "Products", contact: "Contact" },
   cta: { start: "Start a project", explore: "Explore my projects", contact: "Contact me", mayelia: "Discover MAYELIA TECHNOLOGIES", whatsapp: "Message on WhatsApp", email: "Send an email", visit: "Visit the website", discover: "Discover the project" },
   hero: {
     badge: "Available · Software Engineer",
@@ -162,6 +169,13 @@ const en: Dict = {
       { t: "API integration", d: "Reliable connection between your tools and services." },
       { t: "Custom solutions", d: "A tailored technical answer to your specific need." },
     ],
+  },
+  products: {
+    kicker: "Digital products", t1: "My digital", t2: "products.",
+    sub: "Creations to download or order, directly from me.",
+    soonTitle: "Coming soon", soonText: "My first products will appear here.", notify: "Get notified on WhatsApp",
+    get: "Get the product", order: "Order on WhatsApp", message: "Hello, I'm interested in this product:",
+    more: "See more", less: "See less", prev: "Previous product", next: "Next product",
   },
   contact: {
     kicker: "Let's work together", t1: "Let's build your", t2: "next product.",
