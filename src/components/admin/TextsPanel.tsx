@@ -20,7 +20,7 @@ const names: Record<string, string> = {
   s1l: "Chiffre 1, libellé", s1v: "Chiffre 1, valeur", s1s: "Chiffre 1, précision", s2l: "Chiffre 2, libellé", s2v: "Chiffre 2, valeur", s2s: "Chiffre 2, précision",
   tagTop: "Étiquette du haut", tagBottom: "Étiquette du bas", cardLabel: "Carte noire, libellé", cardValue: "Carte noire, valeur", cardText: "Carte noire, texte",
   portrait: "Texte sans photo", items: "Service", areas: "Domaine", areasTitle: "Titre des domaines", appsTitle: "Titre des applications", path: "Étape du cheminement", flow: "Étape d’un projet", rel: "Étape", relTitle: "Titre des étapes",
-  ctaTitle: "Appel, début", ctaAccent: "Appel, fin en italique", tagline: "Phrase sous le logo",
+  ctaTitle: "Appel, début", ctaAccent: "Appel, fin en italique", tagline: "Phrase sous le logo", light: "Bouton thème clair", dark: "Bouton thème sombre",
   formTitle: "Formulaire, titre", formName: "Formulaire, nom", formContact: "Formulaire, e-mail ou numéro", formMessage: "Formulaire, message", formSend: "Formulaire, bouton",
   formSending: "Formulaire, envoi en cours", formThanks: "Formulaire, merci", formLimit: "Formulaire, trop d'envois", formError: "Formulaire, échec", formInvalid: "Formulaire, champs à corriger", formNote: "Formulaire, mention sous le bouton",
 };
