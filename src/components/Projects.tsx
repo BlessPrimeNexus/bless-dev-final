@@ -8,21 +8,6 @@ import { statusOf, type Project, type Status } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Sparkle } from "./ui";
 
-export function Visual({ p, className = "" }: { p: Project; className?: string }) {
-  return (
-    <div className={`relative grid place-items-center overflow-hidden ${className}`}
-      style={{ background: `linear-gradient(145deg, hsl(${p.hue} 70% 46%), hsl(${(p.hue + 40) % 360} 65% 20%))` }}>
-      {p.screenshots?.[0] && p.cardImage !== "icon" ? (
-        <Image src={p.screenshots[0].src} alt={`${p.name} — ${p.screenshots[0].alt.fr}`} fill sizes="(min-width: 768px) 1040px, 100vw" className="object-cover object-[50%_16%]" />
-      ) : p.icon ? (
-        <Image src={p.icon} alt={`Icône ${p.name}`} width={88} height={88} className="relative rounded-[20px] shadow-2xl" />
-      ) : (
-        <span className="serif relative text-7xl text-fg">{p.name.slice(0, 2).toUpperCase()}</span>
-      )}
-    </div>
-  );
-}
-
 export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" | "dark" }) {
   const { t } = useApp();
   const dot = s === "available" ? "bg-emerald-500" : s === "dev" ? "bg-amber-500" : "bg-zinc-400";
@@ -33,11 +18,11 @@ export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" |
   );
 }
 
-// Un téléphone dessiné autour d'une capture (540 × 1200).
-function Phone({ src, alt, className }: { src: string; alt: string; className: string }) {
+// Un téléphone dessiné autour d'une capture (540 × 1200). La position (absolute, relative…) vient de className.
+export function Phone({ src, alt, className, sizes = "200px", priority = false }: { src: string; alt: string; className: string; sizes?: string; priority?: boolean }) {
   return (
-    <span className={`absolute aspect-[540/1200] overflow-hidden rounded-[24px] border-[5px] border-[#131317] bg-[#131317] shadow-[0_18px_34px_-14px_rgba(10,10,30,.55)] ${className}`}>
-      <Image src={src} alt={alt} fill sizes="200px" draggable={false} className="rounded-[19px] object-cover object-top" />
+    <span className={`block aspect-[540/1200] overflow-hidden rounded-[24px] border-[5px] border-[#131317] bg-[#131317] shadow-[0_18px_34px_-14px_rgba(10,10,30,.55)] ${className}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} draggable={false} className="rounded-[19px] object-cover object-top" />
     </span>
   );
 }
@@ -54,8 +39,8 @@ export function ProjectCard({ p, preview = false }: { p: Project; preview?: bool
       <div className="pj-stage relative m-2 h-[300px] overflow-hidden rounded-[20px]">
         {front ? (
           <>
-            {back && <Phone src={back.src} alt="" className="pj-back left-[40%] top-[58px] w-[46%]" />}
-            <Phone src={front.src} alt={`${p.name} — ${front.alt[lang]}`} className={`pj-front top-[44px] w-[54%] ${back ? "left-[13%]" : "left-[23%]"}`} />
+            {back && <Phone src={back.src} alt="" className="pj-back absolute left-[40%] top-[58px] w-[46%]" />}
+            <Phone src={front.src} alt={`${p.name} — ${front.alt[lang]}`} className={`pj-front absolute top-[44px] w-[54%] ${back ? "left-[13%]" : "left-[23%]"}`} />
           </>
         ) : (
           <span className="absolute inset-0 grid place-items-center">

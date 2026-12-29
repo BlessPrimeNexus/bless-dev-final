@@ -55,7 +55,24 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-sans), s
 .pj-front, .pj-back { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
 .pj-slide[data-active="true"] span.pj-front, .pj-card:hover span.pj-front { transform: rotate(-4deg) translateX(-4%); }
 .pj-slide[data-active="true"] .pj-back, .pj-card:hover .pj-back { transform: rotate(8deg) translateX(7%); }
+/* Page d'un projet : la scène prend la teinte de l'application, comme sa carte. */
+.pd-hero { background: radial-gradient(130% 62% at 50% 106%, hsl(var(--h) 62% 75%), hsl(var(--h) 55% 94%) 74%); }
+.pd-stage { background: radial-gradient(120% 130% at 50% 130%, hsl(var(--h) 62% 80%), hsl(var(--h) 55% 94%) 72%); }
+.pd-check { background: hsl(var(--h) 60% 92%); color: hsl(var(--h) 55% 34%); }
+@media (min-width: 768px) { .pd-hero { background: radial-gradient(75% 105% at 76% 108%, hsl(var(--h) 62% 74%), hsl(var(--h) 55% 94%) 76%); } }
+[data-theme="dark"] .pd-hero { background: radial-gradient(130% 62% at 50% 106%, hsl(var(--h) 48% 31%), hsl(var(--h) 28% 11%) 74%); }
+[data-theme="dark"] .pd-stage { background: radial-gradient(120% 130% at 50% 130%, hsl(var(--h) 45% 28%), hsl(var(--h) 28% 11%) 72%); }
+[data-theme="dark"] .pd-check { background: hsl(var(--h) 35% 20%); color: hsl(var(--h) 70% 80%); }
+@media (min-width: 768px) { [data-theme="dark"] .pd-hero { background: radial-gradient(75% 105% at 76% 108%, hsl(var(--h) 48% 31%), hsl(var(--h) 28% 11%) 76%); } }
+.pd-title { font-family: var(--font-serif), Georgia, serif; font-weight: 400; font-size: 25px; line-height: 1.2; color: var(--fg); }
+@media (min-width: 768px) { .pd-title { font-size: 32px; } }
+.pd-phone { animation: pd-rise .8s cubic-bezier(.2,.8,.2,1) both; }
+.pd-left { transform: rotate(-9deg); transform-origin: 50% 80%; animation-delay: .12s; }
+.pd-right { transform: rotate(9deg); transform-origin: 50% 80%; animation-delay: .2s; }
+@keyframes pd-rise { from { opacity: 0; translate: 0 44px; } to { opacity: 1; translate: 0 0; } }
+.pd-shot { animation: pd-fade .25s ease both; }
+@keyframes pd-fade { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

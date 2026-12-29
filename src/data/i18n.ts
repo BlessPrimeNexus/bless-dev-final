@@ -37,7 +37,6 @@ const fr = {
   projects: {
     kicker: "Projets sélectionnés", t1: "Des applications conçues pour", t2: "servir le quotidien.",
     sub: "Découvrez les produits numériques que je conçois sous MAYELIA TECHNOLOGIES.",
-    statusLabel: "Statut",
     status: { available: "Disponible", dev: "En développement", tbd: "À préciser" },
     back: "Tous les projets", featuresTitle: "Fonctionnalités",
     disclaimer: "Medi Reminder est un outil d'aide au suivi et ne remplace pas l'avis d'un professionnel de santé.",
@@ -45,6 +44,8 @@ const fr = {
     screenshot: "Capture à venir",
     prev: "Précédent", next: "Suivant",
     gallery: "Aperçu de l'application", version: "Version", close: "Fermer", enlarge: "Agrandir la capture",
+    about: "À propos de l'application", others: "Autres projets", share: "Partager", copied: "Lien copié",
+    allFeatures: "Voir toutes les fonctionnalités", lessFeatures: "Réduire la liste", nextShot: "Capture suivante", prevShot: "Capture précédente",
   },
   mayelia: {
     kicker: "Mon entreprise", title: "MAYELIA TECHNOLOGIES",
@@ -135,7 +136,6 @@ const en: Dict = {
   projects: {
     kicker: "Selected projects", t1: "Applications built to", t2: "serve everyday life.",
     sub: "Discover the digital products I build under MAYELIA TECHNOLOGIES.",
-    statusLabel: "Status",
     status: { available: "Available", dev: "In development", tbd: "To be specified" },
     back: "All projects", featuresTitle: "Features",
     disclaimer: "Medi Reminder is a tracking aid and does not replace the advice of a healthcare professional.",
@@ -143,6 +143,8 @@ const en: Dict = {
     screenshot: "Screenshot coming soon",
     prev: "Previous", next: "Next",
     gallery: "App preview", version: "Version", close: "Close", enlarge: "Enlarge screenshot",
+    about: "About the app", others: "Other projects", share: "Share", copied: "Link copied",
+    allFeatures: "Show all features", lessFeatures: "Show fewer", nextShot: "Next screenshot", prevShot: "Previous screenshot",
   },
   mayelia: {
     kicker: "My company", title: "MAYELIA TECHNOLOGIES",
