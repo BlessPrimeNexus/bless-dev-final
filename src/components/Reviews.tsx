@@ -83,7 +83,7 @@ export function Reviews() {
 
       <div className="mx-auto w-full max-w-[640px] px-5">
         <Reveal delay={0.05}>
-          <form onSubmit={submit} className="card mt-8 space-y-5 p-6 md:p-8">
+          <form onSubmit={submit} className="d3 card mt-8 space-y-5 p-6 md:p-8">
             <div>
               <label htmlFor="rv-name" className="label mb-2 block">{r.name}</label>
               <input id="rv-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} className={field} autoComplete="name" />

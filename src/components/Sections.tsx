@@ -16,7 +16,7 @@ export function About() {
       </Reveal>
       <div className={col}>
         <Reveal>
-          <div className="card relative p-[38px]">
+          <div className="d3 card relative p-[38px]">
             <Sparkle className="absolute right-6 top-6" size={14} />
             <p className="label">{a.chemin}</p>
             <h2 className="serif mt-7 text-[22px] leading-[30px] tracking-[-0.005em]">{a.title}</h2>
@@ -39,11 +39,11 @@ export function Skills() {
     <section id="skills" className="pb-[72px]">
       <div className={`${col} space-y-8`}>
         <Reveal>
-          <div className="card p-[38px]">
+          <div className="d3 card p-[38px]">
             <p className="label">{s.kicker}</p>
             <h3 className="mt-7 text-[14px] font-semibold tracking-[-0.01em]">{s.title}</h3>
             <p className="mt-3 max-w-[260px] text-[9.5px] leading-[15px] text-muted">{s.sub}</p>
-            <div className="relative mt-[56px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+            <div className="tk-3d relative mt-[56px] overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
               <ul className="marquee flex gap-[19px] py-2">
                 {loop.map((tl, i) => (
                   <li key={`${tl.name}-${i}`} title={tl.name} className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[6px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">
@@ -61,7 +61,7 @@ export function Skills() {
           const Icon = vIcons[v.k as keyof typeof vIcons];
           return (
             <Reveal key={v.k} delay={i * 0.05}>
-              <div className="rounded-[20px] border border-line bg-card p-[38px]">
+              <div className={`${i % 2 ? "d3-r" : "d3-l"} rounded-[20px] border border-line bg-card p-[38px]`}>
                 <Icon size={15} strokeWidth={1.6} />
                 <h3 className="mt-[18px] text-[13.5px] font-semibold tracking-[-0.01em]">{v.t}</h3>
                 <p className="mt-2 text-[9.5px] leading-[15.5px] text-muted">{v.d}</p>
@@ -72,7 +72,7 @@ export function Skills() {
         })}
 
         <Reveal>
-          <div className="card p-[38px]">
+          <div className="d3 card p-[38px]">
             <span className="inline-flex h-[18px] items-center gap-1.5 rounded bg-chip px-2.5 text-[7px] font-bold uppercase tracking-[0.1em] text-[#444]"><Sparkles size={9} />{t.teaser.badge}</span>
             <h3 className="serif mt-5 text-[19px] leading-[26px]">{t.teaser.title}</h3>
             <p className="mt-3 text-[9.5px] leading-[15.5px] text-muted">{t.teaser.text}</p>
@@ -92,7 +92,7 @@ export function Mayelia() {
       <div className={col}>
         <Reveal>
           <p className="label mb-6 text-center">{m.kicker}</p>
-          <div className="card relative p-[38px]">
+          <div className="d3 card relative p-[38px]">
             <Sparkle className="absolute right-6 top-6" size={14} />
             <h2 className="serif text-[28px] leading-[1.1]">{m.title}</h2>
             <p className="serif-i mt-5 text-[19px] leading-[26px]">« {t.teaser.title} »</p>
@@ -129,7 +129,7 @@ export function Services() {
             const Icon = sIcons[i] ?? Layers;
             return (
               <Reveal key={it.t} delay={(i % 3) * 0.05}>
-                <div className="rounded-[20px] border border-line bg-card p-[30px]">
+                <div className={`${i % 2 ? "d3-r" : "d3-l"} rounded-[20px] border border-line bg-card p-[30px]`}>
                   <Icon size={15} strokeWidth={1.6} />
                   <h3 className="mt-4 text-[13.5px] font-semibold tracking-[-0.01em]">{it.t}</h3>
                   <p className="mt-2 text-[9.5px] leading-[15.5px] text-muted">{it.d}</p>

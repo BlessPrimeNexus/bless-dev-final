@@ -55,7 +55,7 @@ function Card({ review, date, onOpen }: { review: Review; date: string; onOpen: 
   const [replyRef, longReply] = useClamped(review.reply);
 
   return (
-    <article className="card flex h-full flex-col p-6">
+    <article className="rv-card card flex h-full flex-col p-6">
       <Stars rating={review.rating} />
       <p ref={messageRef} className={`serif-i line-clamp-4 text-[18px] leading-[27px] [overflow-wrap:anywhere] ${review.rating ? "mt-4" : ""}`}>« {review.message} »</p>
       {review.reply && (
@@ -178,7 +178,7 @@ export function ReviewsCarousel({ items }: { items: Review[] }) {
         className={`no-scrollbar flex gap-3 overflow-x-auto overscroll-x-contain px-5 pb-7 pt-1 [scroll-padding-inline:20px] ${dragging ? "cursor-grabbing select-none" : `snap-x snap-mandatory ${n > 1 ? "cursor-grab" : ""}`}`}>
         {items.map((review, i) => (
           <div key={review.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${n}`}
-            className={`min-w-0 shrink-0 snap-start ${n > 1 ? "basis-[86%]" : "basis-full"}`}>
+            className={`rv-slide min-w-0 shrink-0 snap-start ${n > 1 ? "basis-[86%]" : "basis-full"}`}>
             <Card review={review} date={dateLabel(review.created_at)} onOpen={() => setOpen(review)} />
           </div>
         ))}

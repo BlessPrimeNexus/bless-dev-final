@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -36,8 +36,25 @@ export function Hero() {
   const smooth = useSpring(scrollYProgress, { stiffness: 70, damping: 22, mass: 0.5, restDelta: 0.0005 });
   const shift = mobile && !reduce ? 190 : 0;
   const x = useTransform(smooth, [0, 1], [shift, 0]);
+  // Même glissement qu'avant ; la carte pivote en plus, et se présente de face en arrivant au centre.
+  const rotateY = useTransform(smooth, [0, 1], [shift ? -30 : 0, 0]);
+  // Sur ordinateur, la carte photo suit la souris.
+  const tiltX = useSpring(0, { stiffness: 120, damping: 18 });
+  const tiltY = useSpring(0, { stiffness: 120, damping: 18 });
+  const onTilt = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce || mobile || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    tiltY.set(((e.clientX - r.left) / r.width - 0.5) * 16);
+    tiltX.set(((e.clientY - r.top) / r.height - 0.5) * -12);
+  };
+  const offTilt = () => { tiltX.set(0); tiltY.set(0); };
+  let word = 0;
 
-  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
+  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 22, rotateX: 40, transformPerspective: 800 }, animate: { opacity: 1, y: 0, rotateX: 0 }, transition: { duration: 0.85, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
+  // Chaque mot du titre bascule à son tour.
+  const words = (txt: string) => txt.split(" ").map((w, i) => (
+    <Fragment key={i}>{i > 0 && " "}<span className="hw" style={{ "--i": word++ } as React.CSSProperties}>{w}</span></Fragment>
+  ));
 
   return (
     <section id="top" className="grid-bg relative overflow-x-clip pb-[72px] pt-[142px] lg:pb-[96px]">
@@ -47,12 +64,12 @@ export function Hero() {
             <span className="h-[6px] w-[6px] rounded-full bg-[#0f9d78]" />{h.badge}
           </motion.span>
 
-          <motion.h1 {...up(0.15)} className="mt-[34px] text-[26px] font-bold leading-[34px] tracking-[-0.02em] lg:text-[52px] lg:leading-[1.14]">
+          <h1 className="mt-[34px] text-[26px] font-bold leading-[34px] tracking-[-0.02em] lg:text-[52px] lg:leading-[1.14]">
             {h.h.map(([txt, ital], i) => (
-              ital ? <span key={i} className="serif-i text-[1.17em] font-normal tracking-normal" style={{ lineHeight: 0 }}><span className={i === stroke ? "hr-stroke" : undefined}>{txt}</span>{i < h.h.length - 1 ? " " : ""}</span> : <span key={i}>{txt} </span>
+              ital ? <span key={i} className="serif-i text-[1.17em] font-normal tracking-normal" style={{ lineHeight: 0 }}><span className={i === stroke ? "hr-stroke" : undefined}>{words(txt)}</span>{i < h.h.length - 1 ? " " : ""}</span> : <span key={i}>{words(txt)} </span>
             ))}
             <span aria-hidden="true">.</span>
-          </motion.h1>
+          </h1>
 
           <motion.p {...up(0.25)} className="mt-8 max-w-[480px] text-[13px] leading-[21px] text-body lg:text-[15px] lg:leading-[1.7]">{h.text}</motion.p>
           <motion.p {...up(0.3)} className="mt-3.5 text-[8px] font-semibold uppercase tracking-[0.22em] text-fg">{h.slogan}</motion.p>
@@ -64,8 +81,8 @@ export function Hero() {
 
           {/* Les réseaux, à portée de main dès l'arrivée */}
           <motion.ul {...up(0.4)} className="mt-7 flex gap-2.5">
-            {socials.map((s) => (
-              <li key={s.key}>
+            {socials.map((s, i) => (
+              <li key={s.key} className="hs" style={{ "--i": i } as React.CSSProperties}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}
                   className="grid h-10 w-10 place-items-center rounded border border-line bg-card text-fg transition-[color,border-color,transform] hover:-translate-y-0.5 hover:border-accent hover:text-accent">
                   <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d={BRAND[s.key]} /></svg>
@@ -88,9 +105,10 @@ export function Hero() {
         </div>
 
         {/* Carte photo */}
-        <div ref={ref} className="relative mt-[60px] pb-6 lg:mt-0">
-          <motion.div style={{ x, willChange: "transform" }} className="relative">
-            <span className="absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
+        <div ref={ref} className="relative mt-[60px] pb-6 [perspective:1100px] lg:mt-0" onPointerMove={onTilt} onPointerLeave={offTilt}>
+          <motion.div style={{ x, rotateY, willChange: "transform" }} className="relative [transform-style:preserve-3d]">
+          <motion.div style={{ rotateX: tiltX, rotateY: tiltY }} className="relative [transform-style:preserve-3d]">
+            <span className="hz absolute -top-[13px] right-[31px] z-20 flex h-[31px] items-center bg-white px-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagTop}</span>
             <div className="rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.35)]">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
                 {site.portrait ? (
@@ -103,8 +121,8 @@ export function Hero() {
                 )}
               </div>
             </div>
-            <span className="absolute bottom-[48px] left-[-20px] z-20 flex h-[27px] items-center bg-white pl-[29px] pr-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagBottom}</span>
-            <a href="#projects" className="group absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-3 rounded-[3px] bg-[#131313] pl-[17px] pr-3 text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)] sm:gap-4">
+            <span className="hz absolute bottom-[48px] left-[-20px] z-20 flex h-[27px] items-center bg-white pl-[29px] pr-4 text-[8px] font-bold uppercase tracking-[0.12em] text-[#151515] shadow-[0_8px_20px_-10px_rgba(0,0,0,.35)]">{h.tagBottom}</span>
+            <a href="#projects" className="hz group absolute -bottom-4 left-8 right-[23px] z-20 flex h-[69px] items-center gap-3 rounded-[3px] bg-[#131313] pl-[17px] pr-3 text-white shadow-[0_20px_40px_-16px_rgba(0,0,0,.6)] sm:gap-4">
               <div>
                 <p className="text-[6.5px] font-semibold uppercase tracking-[0.16em] text-white/60">{h.cardLabel}</p>
                 <p className="serif mt-1 text-[24px] leading-none">{h.cardValue}</p>
@@ -118,6 +136,7 @@ export function Hero() {
                 <ArrowUpRight size={15} className="text-accent transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </span>
             </a>
+          </motion.div>
           </motion.div>
           <Sparkle className="absolute -right-1 top-[38%] hidden lg:block" size={20} />
         </div>

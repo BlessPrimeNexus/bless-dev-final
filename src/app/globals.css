@@ -15,6 +15,8 @@
 }
 html { scroll-padding-top: 79px; -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+/* Les cartes inclinées dépassent un peu : on les rogne pour que la page ne glisse jamais de côté. */
+main { overflow-x: clip; }
 .grid-bg { background-image: linear-gradient(to right, rgba(0,0,0,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,.045) 1px, transparent 1px); background-size: 40px 40px; }
 [data-theme="dark"] .grid-bg { background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px); }
 .serif { font-family: var(--font-serif), Georgia, serif; font-weight: 400; }
@@ -69,15 +71,72 @@ body { background: var(--bg); color: var(--fg); font-family: var(--font-sans), s
 .pd-phone { animation: pd-rise .8s cubic-bezier(.2,.8,.2,1) both; }
 .pd-left { transform: rotate(-9deg); transform-origin: 50% 80%; animation-delay: .12s; }
 .pd-right { transform: rotate(9deg); transform-origin: 50% 80%; animation-delay: .2s; }
-@keyframes pd-rise { from { opacity: 0; translate: 0 44px; } to { opacity: 1; translate: 0 0; } }
-.pd-shot { animation: pd-fade .25s ease both; }
+@keyframes pd-rise { from { opacity: 0; translate: 0 60px; scale: .82; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.pd-shot { animation: pd-shot .42s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pd-shot { from { opacity: 0; transform: perspective(900px) rotateY(34deg) scale(.88); } to { opacity: 1; transform: none; } }
 @keyframes pd-fade { from { opacity: 0; } to { opacity: 1; } }
 /* En-tête : menu du téléphone et trait sous les premiers mots mis en valeur. */
 .hd-fade { animation: pd-fade .2s ease both; }
-.hd-drop { animation: hd-drop .28s cubic-bezier(.2,.8,.2,1) both; }
-@keyframes hd-drop { from { opacity: 0; translate: 0 -14px; } to { opacity: 1; translate: 0 0; } }
+.hd-drop { animation: hd-drop .45s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 0; }
+@keyframes hd-drop { from { opacity: 0; transform: perspective(900px) rotateX(-58deg); } to { opacity: 1; transform: none; } }
+.hd-drop nav a { animation: hd-link .5s cubic-bezier(.2,.8,.2,1) both; transform-origin: 0 50%; }
+.hd-drop nav a:nth-child(2) { animation-delay: .04s; } .hd-drop nav a:nth-child(3) { animation-delay: .08s; } .hd-drop nav a:nth-child(4) { animation-delay: .12s; } .hd-drop nav a:nth-child(5) { animation-delay: .16s; } .hd-drop nav a:nth-child(6) { animation-delay: .2s; }
+@keyframes hd-link { from { opacity: 0; transform: perspective(600px) rotateY(-50deg) translateX(-12px); } to { opacity: 1; transform: none; } }
 .hr-stroke { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M3 10C62 3 150 3 208 6s68 3 89-3' fill='none' stroke='%23f26b1d' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100% / 100% .26em; padding-bottom: .1em; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: hr-stroke .9s .7s cubic-bezier(.6,0,.2,1) both; }
 @keyframes hr-stroke { from { background-size: 0% .26em; } to { background-size: 100% .26em; } }
+/* ——— 3D ———
+   Que des rotations, des profondeurs et de l'opacité : le téléphone les calcule sur sa puce graphique,
+   sans recalculer la page. Le défilement pilote les animations directement en CSS (sans script). */
+.hw { display: inline-block; transform-origin: 50% 100%; animation: hw-in .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.1s + var(--i) * 55ms); }
+@keyframes hw-in { from { opacity: 0; transform: perspective(500px) translateY(.35em) rotateX(-95deg); } to { opacity: 1; transform: none; } }
+.hs { animation: hs-in .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.55s + var(--i) * 70ms); }
+@keyframes hs-in { from { opacity: 0; transform: perspective(400px) rotateY(-180deg) scale(.6); } to { opacity: 1; transform: none; } }
+.hz { transform: translateZ(46px); }
+/* La bande des logos est posée de biais : en défilant, ils viennent du fond vers l'avant.
+   Inclinaison fixe, donc aucun calcul en plus pour le téléphone. */
+.tk-3d { transform: perspective(520px) rotateY(30deg) scale(1.08); }
+.pg-in { animation: pg-in .6s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: 50% 30vh; }
+@keyframes pg-in { from { opacity: 0; transform: perspective(1200px) translateZ(-140px) rotateX(9deg); } to { opacity: 1; transform: none; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Chaque carte arrive inclinée, se redresse, puis bascule en sortant par le haut. */
+    .d3, .d3-l, .d3-r { animation: d3 linear both; animation-timeline: view(); }
+    .d3-l { animation-name: d3-l; }
+    .d3-r { animation-name: d3-r; }
+    @keyframes d3 { 0%, 8% { opacity: .3; transform: perspective(800px) translateY(34px) rotateX(38deg) scale(.86); } 42% { opacity: 1; transform: none; } 68% { opacity: 1; transform: none; } 95%, 100% { opacity: .55; transform: perspective(800px) rotateX(-32deg) scale(.9); } }
+    @keyframes d3-l { 0%, 8% { opacity: .3; transform: perspective(800px) translateX(-24px) rotateX(24deg) rotateY(-34deg) scale(.86); } 42% { opacity: 1; transform: none; } 68% { opacity: 1; transform: none; } 95%, 100% { opacity: .55; transform: perspective(800px) rotateX(-28deg) rotateY(14deg) scale(.9); } }
+    @keyframes d3-r { 0%, 8% { opacity: .3; transform: perspective(800px) translateX(24px) rotateX(24deg) rotateY(34deg) scale(.86); } 42% { opacity: 1; transform: none; } 68% { opacity: 1; transform: none; } 95%, 100% { opacity: .55; transform: perspective(800px) rotateX(-28deg) rotateY(-14deg) scale(.9); } }
+    /* Les titres basculent comme des panneaux. */
+    .d3-t { animation: d3-t linear both; animation-timeline: view(); transform-origin: 50% 100%; }
+    @keyframes d3-t { 0% { opacity: 0; transform: perspective(600px) rotateX(-70deg); } 30%, 100% { opacity: 1; transform: none; } }
+
+    /* Carrousels en cylindre : la position de la carte dans la rangée règle son angle. */
+    .pj-slide { view-timeline: --pj inline; }
+    .pj-slide, .pj-slide[data-active="true"] { opacity: 1; transform: none; transition: none; }
+    .pj-slide > .pj-card { animation: cyl linear both; animation-timeline: --pj; }
+    .pj-front { animation: par-front linear both; animation-timeline: --pj; }
+    .pj-back { animation: par-back linear both; animation-timeline: --pj; }
+    .rv-slide { view-timeline: --rv inline; }
+    .rv-card { animation: cyl linear both; animation-timeline: --rv; }
+    .gl-slide { view-timeline: --gl inline; }
+    .gl-shot { animation: cyl-small linear both; animation-timeline: --gl; }
+    @keyframes cyl { 0% { transform: perspective(900px) rotateY(48deg) scale(.82); opacity: .45; } 50% { transform: none; opacity: 1; } 100% { transform: perspective(900px) rotateY(-48deg) scale(.82); opacity: .45; } }
+    @keyframes cyl-small { 0% { transform: perspective(700px) rotateY(34deg) scale(.9); } 50% { transform: none; } 100% { transform: perspective(700px) rotateY(-34deg) scale(.9); } }
+    @keyframes par-front { 0% { translate: 26px 0; } 100% { translate: -26px 0; } }
+    @keyframes par-back { 0% { translate: -18px 0; } 100% { translate: 18px 0; } }
+  }
+}
+
+/* Passage d'une page à l'autre : l'ancienne s'éloigne en pivotant, la nouvelle arrive de côté. */
+header.site-header { view-transition-name: site-header; }
+.wa-fab { view-transition-name: wa-fab; }
+::view-transition { background: var(--bg); }
+::view-transition-old(root) { animation: vt-out .5s cubic-bezier(.4,0,.2,1) both; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: vt-in .75s cubic-bezier(.2,.8,.2,1) both; mix-blend-mode: normal; }
+@keyframes vt-out { to { opacity: 0; transform: perspective(1200px) translateX(-26%) translateZ(-260px) rotateY(32deg); } }
+@keyframes vt-in { from { opacity: 0; transform: perspective(1200px) translateX(48%) translateZ(-120px) rotateY(-38deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

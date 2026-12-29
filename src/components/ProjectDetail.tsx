@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronDown, Share2, X } fr
 import { statusOf, type Project } from "@/data/projects";
 import { useApp } from "./Providers";
 import { Phone, StatusBadge } from "./Projects";
+import { useNav } from "./useNav";
 
 const VISIBLE_FEATURES = 6;
 
@@ -18,6 +19,7 @@ function split(text: string): [string, string] {
 export function ProjectDetail({ slug }: { slug: string }) {
   const { t, projects } = useApp();
   const p = projects.find((x) => x.slug === slug);
+  const nav = useNav();
 
   // Ouvrir toujours la page projet en haut (et non à l'endroit où le lien a été cliqué).
   useLayoutEffect(() => {
@@ -32,7 +34,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
   return (
     <main className="grid-bg min-h-screen overflow-x-clip pb-20 pt-[92px]" style={{ "--h": p.hue } as React.CSSProperties}>
       <div className="mx-auto w-full max-w-[1040px] px-4 lg:px-10">
-        <Link href="/#projects" className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-card pl-3 pr-4 text-[12px] font-semibold text-fg transition-colors hover:border-fg">
+        <Link href="/#projects" onClick={(e) => nav(e, "/#projects")} className="inline-flex h-10 items-center gap-2 rounded-full border border-line bg-card pl-3 pr-4 text-[12px] font-semibold text-fg transition-colors hover:border-fg">
           <ArrowLeft size={15} />{t.projects.back}
         </Link>
         {/* La clé remet la page à zéro quand on passe d'une application à une autre */}
@@ -45,6 +47,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
 function Content({ p }: { p: Project }) {
   const { t, lang, projects } = useApp();
   const [all, setAll] = useState(false);
+  const nav = useNav();
   const shots = p.screenshots ?? [];
   const features = p.features ?? [];
   const others = projects.filter((x) => x.slug !== p.slug);
@@ -54,7 +57,7 @@ function Content({ p }: { p: Project }) {
       <Hero p={p} />
 
       <section className="mt-12 md:mt-16">
-        <h2 className="pd-title">{t.projects.about}</h2>
+        <h2 className="pd-title d3-t">{t.projects.about}</h2>
         <p className="mt-4 max-w-[70ch] text-[14px] leading-[25px] text-body [overflow-wrap:anywhere] md:text-[15px] md:leading-[27px]">{p.description[lang]}</p>
         {p.slug === "medi-reminder" && <p className="mt-5 max-w-[70ch] rounded-[16px] border border-line bg-card p-4 text-[12px] leading-[19px] text-muted">{t.projects.disclaimer}</p>}
         {!features.length && !shots.length && <p className="mt-5 max-w-[70ch] rounded-[16px] border border-dashed border-line p-4 text-[12px] leading-[19px] text-muted">{t.projects.soon}</p>}
@@ -64,12 +67,12 @@ function Content({ p }: { p: Project }) {
 
       {features.length > 0 && (
         <section className="mt-12 md:mt-16">
-          <h2 className="pd-title">{t.projects.featuresTitle}</h2>
+          <h2 className="pd-title d3-t">{t.projects.featuresTitle}</h2>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             {features.map((f, i) => {
               const [title, text] = split(f[lang]);
               return (
-                <li key={f.fr} className={`min-w-0 gap-3 rounded-[18px] border border-line bg-card p-4 ${!all && i >= VISIBLE_FEATURES ? "hidden" : "flex"}`}>
+                <li key={f.fr} className={`${i % 2 ? "d3-r" : "d3-l"} min-w-0 gap-3 rounded-[18px] border border-line bg-card p-4 ${!all && i >= VISIBLE_FEATURES ? "hidden" : "flex"}`}>
                   <span className="pd-check grid h-7 w-7 shrink-0 place-items-center rounded-[9px]"><Check size={15} strokeWidth={2.6} /></span>
                   <span className="min-w-0 self-center text-[13px] leading-[20px] [overflow-wrap:anywhere]">
                     {title && <span className="block font-semibold text-fg">{title}</span>}
@@ -90,7 +93,7 @@ function Content({ p }: { p: Project }) {
       )}
 
       {/* Rappel de l'action en fin de page */}
-      <section className="pd-stage mt-12 flex flex-col items-center gap-4 rounded-[26px] border border-line px-5 py-8 text-center md:mt-16 md:flex-row md:justify-between md:px-8 md:text-left">
+      <section className="d3 pd-stage mt-12 flex flex-col items-center gap-4 rounded-[26px] border border-line px-5 py-8 text-center md:mt-16 md:flex-row md:justify-between md:px-8 md:text-left">
         <div className="flex min-w-0 flex-col items-center gap-3 md:flex-row md:gap-4">
           {p.icon && <Image src={p.icon} alt="" width={60} height={60} className="h-[60px] w-[60px] rounded-[16px] shadow-lg" />}
           <div className="min-w-0">
@@ -106,7 +109,7 @@ function Content({ p }: { p: Project }) {
           <h2 className="pd-title">{t.projects.others}</h2>
           <div className="no-scrollbar -mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 lg:mx-0 lg:scroll-px-0 lg:px-0">
             {others.map((o) => (
-              <Link key={o.slug} href={`/projets/${o.slug}`} className="flex w-[124px] shrink-0 snap-start flex-col items-center gap-2 rounded-[20px] border border-line bg-card px-2 py-4 text-center transition-colors hover:border-fg">
+              <Link key={o.slug} href={`/projets/${o.slug}`} onClick={(e) => nav(e, `/projets/${o.slug}`)} className="flex w-[124px] shrink-0 snap-start flex-col items-center gap-2 rounded-[20px] border border-line bg-card px-2 py-4 text-center transition-colors hover:border-fg">
                 {o.icon
                   ? <Image src={o.icon} alt="" width={56} height={56} className="h-14 w-14 rounded-[15px]" />
                   : <span className="serif grid h-14 w-14 place-items-center rounded-[15px] bg-chip text-[20px]">{o.name.slice(0, 2).toUpperCase()}</span>}
@@ -166,6 +169,7 @@ function Actions({ p }: { p: Project }) {
   const { t } = useApp();
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const nav = useNav();
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   const share = async () => {
@@ -187,7 +191,7 @@ function Actions({ p }: { p: Project }) {
     <div className="flex w-full max-w-[320px] shrink-0 items-center gap-2 md:w-auto">
       {p.url
         ? <a href={p.url} data-track={`app:${p.slug}`} target="_blank" rel="noopener noreferrer" className={main}>{t.cta.visit}<ArrowUpRight size={16} /></a>
-        : <Link href="/#contact" className={main}>{t.cta.contact}<ArrowUpRight size={16} /></Link>}
+        : <Link href="/#contact" onClick={(e) => nav(e, "/#contact")} className={main}>{t.cta.contact}<ArrowUpRight size={16} /></Link>}
       <span className="relative shrink-0">
         <button type="button" onClick={share} aria-label={t.projects.share} title={t.projects.share}
           className="grid h-12 w-12 place-items-center rounded-full border border-line bg-card text-fg transition-colors hover:border-fg">
@@ -241,9 +245,9 @@ function Gallery({ p }: { p: Project }) {
         {shots.map((s, i) => {
           const [title, text] = split(s.alt[lang]);
           return (
-            <figure key={s.src} className="w-[min(58vw,224px)] shrink-0 snap-start">
+            <figure key={s.src} className="gl-slide w-[min(58vw,224px)] shrink-0 snap-start">
               <button type="button" onClick={() => setOpen(i)} aria-label={`${t.projects.enlarge} : ${s.alt[lang]}`} className="block w-full rounded-[28px] transition-transform duration-300 hover:-translate-y-1">
-                <Phone src={s.src} alt={s.alt[lang]} className="relative w-full" sizes="224px" />
+                <Phone src={s.src} alt={s.alt[lang]} className="gl-shot relative w-full" sizes="224px" />
               </button>
               <figcaption className="mt-3 px-1 text-[12px] leading-[17px]">
                 {title && <span className="block font-semibold text-fg">{title}</span>}

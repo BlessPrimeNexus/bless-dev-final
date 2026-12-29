@@ -89,9 +89,9 @@ export function Header() {
 
   return (
     <>
-      <header className={`fixed inset-x-0 top-0 transition-[background-color,backdrop-filter] duration-300 ${open ? "z-[55]" : "z-40"}`}
+      <header className={`site-header fixed inset-x-0 top-0 transition-[background-color,backdrop-filter] duration-300 ${open ? "z-[55]" : "z-40"}`}
         style={{ background: open ? "var(--bg)" : solid ? "color-mix(in srgb, var(--bg) 82%, transparent)" : "color-mix(in srgb, var(--bg) 60%, transparent)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
-        <div className="mx-auto flex h-[79px] max-w-[1120px] items-center justify-between gap-2 px-5 lg:px-10">
+        <div className="mx-auto flex h-[79px] max-w-[1120px] items-center justify-between gap-2 px-5 max-[359px]:px-3 lg:px-10">
           <a href={home ? "#top" : "/"} onClick={open ? (e) => pick(e, "top") : undefined} className="flex shrink-0 items-center gap-[3px]" aria-label={site.name}>
             <Logo />
             <span className="whitespace-nowrap text-[15px] font-bold tracking-[-0.01em] text-fg">{site.name}</span>
@@ -108,7 +108,7 @@ export function Header() {
               {theme === "dark" ? <Sun size={14} /> : <Moon size={14} />}
             </button>
             <a href={to("contact")} onClick={open ? (e) => pick(e, "contact") : undefined}
-              className="btn btn-dark !h-8 !w-[153px] !justify-center !px-0 !text-[10px] max-[359px]:!w-auto max-[359px]:!px-2.5">{t.cta.start}</a>
+              className="btn btn-dark !h-8 !w-[153px] !justify-center !px-0 !text-[10px] max-[359px]:!w-auto max-[359px]:!px-2 max-[359px]:!text-[9px] max-[359px]:!tracking-normal">{t.cta.start}</a>
             <button ref={button} type="button" onClick={() => (open ? close() : show())} aria-expanded={open} aria-controls="menu" aria-label={open ? t.a11y.closeMenu : t.a11y.menu}
               className="grid h-8 w-8 shrink-0 place-items-center rounded border border-line text-fg lg:hidden">
               {open ? <X size={15} /> : <span aria-hidden className="flex flex-col gap-[4px]"><span className="h-[1.5px] w-[14px] rounded bg-current" /><span className="h-[1.5px] w-[14px] rounded bg-current" /><span className="h-[1.5px] w-[9px] rounded bg-accent" /></span>}

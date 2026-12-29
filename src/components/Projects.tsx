@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { statusOf, type Project, type Status } from "@/data/projects";
 import { useApp } from "./Providers";
+import { useNav } from "./useNav";
 import { Sparkle } from "./ui";
 
 export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" | "dark" }) {
@@ -29,10 +30,11 @@ export function Phone({ src, alt, className, sizes = "200px", priority = false }
 
 export function ProjectCard({ p, preview = false }: { p: Project; preview?: boolean }) {
   const { t, lang } = useApp();
+  const nav = useNav();
   const [front, back] = p.cardImage === "icon" ? [] : (p.screenshots ?? []);
   const status = statusOf(p);
   return (
-    <Link href={`/projets/${p.slug}`} prefetch={preview ? false : undefined} draggable={false} aria-label={`${t.cta.discover} : ${p.name}`}
+    <Link href={`/projets/${p.slug}`} onClick={preview ? undefined : (e) => nav(e, `/projets/${p.slug}`)} prefetch={preview ? false : undefined} draggable={false} aria-label={`${t.cta.discover} : ${p.name}`}
       style={{ "--h": p.hue } as React.CSSProperties}
       className="pj-card group flex h-full w-[min(76vw,310px)] flex-col overflow-hidden rounded-[26px] border border-line bg-card">
       {/* Les écrans de l'application, ou son icône si c'est le choix fait dans le tableau de bord */}
@@ -163,7 +165,7 @@ export function Projects() {
       <Sparkle className="absolute left-[9%] top-[8%]" size={16} />
       <Sparkle className="absolute right-[10%] top-[14%]" size={14} />
       <div className="mx-auto max-w-[1120px] px-5 lg:px-10">
-        <div className="max-w-[420px]">
+        <div className="d3-t max-w-[420px]">
           <p className="text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">{pr.kicker}</p>
           <h2 className="serif mt-6 text-[24px] leading-[30px] text-fg md:text-[34px] md:leading-[40px]">
             {pr.t1} <span className="italic text-muted">{pr.t2}</span>
