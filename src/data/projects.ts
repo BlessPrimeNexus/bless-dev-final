@@ -70,7 +70,6 @@ export const projects: Project[] = [
   {
     slug: "devpath",
     icon: "/apps/devpath.png",
-    cardImage: "icon",
     name: "DevPath",
     category: { fr: "Éducation · Programmation", en: "Education · Programming" },
     tagline: { fr: "Apprendre la programmation, pas à pas.", en: "Learn programming, step by step." },
@@ -105,7 +104,6 @@ export const projects: Project[] = [
   {
     slug: "avelis",
     icon: "/apps/avelis.png",
-    cardImage: "icon",
     name: "AVELIS",
     category: { fr: "Réseau social · Créateurs", en: "Social network · Creators" },
     tagline: { fr: "Create. Share. Inspire.", en: "Create. Share. Inspire." },
@@ -114,12 +112,12 @@ export const projects: Project[] = [
     hue: 280,
     screenshots: [
       { src: "/apps/shots/avelis-01-accueil-connexion.jpg", alt: { fr: "Connexion : créer un compte avec e-mail, Google ou Facebook", en: "Sign-in: create an account with e-mail, Google or Facebook" } },
+      { src: "/apps/shots/avelis-07-menu.jpg", alt: { fr: "Menu : recherche, découverte, canaux et tableau de bord", en: "Menu: search, discover, channels and dashboard" } },
       { src: "/apps/shots/avelis-02-fil-accueil.jpg", alt: { fr: "Fil d'accueil : les dernières créations de la communauté", en: "Home feed: the latest creations from the community" } },
       { src: "/apps/shots/avelis-03-pour-toi.jpg", alt: { fr: "Vidéos : le fil « Pour toi » et les créations en mouvement", en: "Videos: the \"For you\" feed and moving creations" } },
       { src: "/apps/shots/avelis-04-profil.jpg", alt: { fr: "Profil : publications, abonnés et grille de publications", en: "Profile: posts, followers and post grid" } },
       { src: "/apps/shots/avelis-05-messages.jpg", alt: { fr: "Messages : discussions, groupes et bots officiels", en: "Messages: chats, groups and official bots" } },
       { src: "/apps/shots/avelis-06-publication.jpg", alt: { fr: "Nouvelle publication : visibilité, images et commentaires", en: "New post: visibility, images and comments" } },
-      { src: "/apps/shots/avelis-07-menu.jpg", alt: { fr: "Menu : recherche, découverte, canaux et tableau de bord", en: "Menu: search, discover, channels and dashboard" } },
       { src: "/apps/shots/avelis-08-bot-avelis.jpg", alt: { fr: "Bot officiel AVELIS : commandes et accueil des nouveaux membres", en: "Official AVELIS bot: commands and welcome for new members" } },
     ],
     description: {
@@ -238,7 +236,6 @@ export const projects: Project[] = [
     version: "3.0.1 (4)",
     status: "tbd",
     hue: 15,
-    cardImage: "icon",
     screenshots: [
       { src: "/apps/shots/fuzoria-01-accueil.jpg", alt: { fr: "Accueil : déposer un projet ZIP, dépôt Git ou site web, et suivi de la semaine", en: "Home: upload a ZIP project, Git repository or website, and weekly tracking" } },
       { src: "/apps/shots/fuzoria-02-vos-apps.jpg", alt: { fr: "Vos apps : les applications compilées, avec leur version", en: "Your apps: compiled applications, with their version" } },

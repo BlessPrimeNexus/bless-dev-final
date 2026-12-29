@@ -13,7 +13,7 @@ export function Visual({ p, className = "" }: { p: Project; className?: string }
     <div className={`relative grid place-items-center overflow-hidden ${className}`}
       style={{ background: `linear-gradient(145deg, hsl(${p.hue} 70% 46%), hsl(${(p.hue + 40) % 360} 65% 20%))` }}>
       {p.screenshots?.[0] && p.cardImage !== "icon" ? (
-        <Image src={p.screenshots[0].src} alt={`${p.name} — ${p.screenshots[0].alt.fr}`} fill sizes="340px" className="object-cover object-top" />
+        <Image src={p.screenshots[0].src} alt={`${p.name} — ${p.screenshots[0].alt.fr}`} fill sizes="(min-width: 768px) 1040px, 100vw" className="object-cover object-[50%_16%]" />
       ) : p.icon ? (
         <Image src={p.icon} alt={`Icône ${p.name}`} width={88} height={88} className="relative rounded-[20px] shadow-2xl" />
       ) : (
