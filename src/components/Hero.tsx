@@ -64,7 +64,7 @@ export function Hero() {
     <section className="grid-bg relative overflow-x-clip pb-[72px] pt-[142px] lg:pb-[96px]">
       <div className="mx-auto max-w-[1120px] px-5 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-10">
         <div>
-          <span style={up(0.05)} className="hero-up inline-flex h-5 items-center gap-2 rounded bg-chip px-3 text-[9px] font-semibold uppercase tracking-[0.07em] text-[#55555b]">
+          <span style={up(0.05)} className="hero-up inline-flex h-5 items-center gap-2 rounded bg-chip px-3 text-[9px] font-semibold uppercase tracking-[0.07em] text-[#55555b] chip-ink">
             <span className="h-[6px] w-[6px] rounded-full bg-[#0f9d78]" />{h.badge}
           </span>
 

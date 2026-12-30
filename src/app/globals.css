@@ -9,7 +9,7 @@
   color-scheme: light;
 }
 [data-theme="dark"] {
-  --bg: #0f0f10; --fg: #f2f0eb; --muted: #9a9aa2; --body: #a2a2aa; --card: #17171a; --line: #2a2a2e;
+  --bg: #0f0f10; --fg: #ffffff; --muted: #c6c6ce; --body: #e2e2e8; --ondark: #ffffff; --card: #17171a; --line: #2a2a2e;
   --navy: #9fb0ff; --dark: #070707; --chip: #202024;
   color-scheme: dark;
 }
@@ -22,6 +22,11 @@ main { overflow-x: clip; }
 .serif { font-family: var(--font-serif), Georgia, serif; font-weight: 400; }
 .serif-i { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; color: var(--navy); }
 .label { font-size: 8px; line-height: 1.5; letter-spacing: 0.13em; text-transform: uppercase; font-weight: 600; color: var(--fg); opacity: .78; }
+/* Thème sombre et pied de page (toujours noir) : textes bien blancs. */
+[data-theme="dark"] .label, .site-foot .label { opacity: .96; }
+[data-theme="dark"] dt.label { opacity: .9 !important; }
+[data-theme="dark"] :is(.text-white\/60, .text-white\/70, .text-white\/80, .text-white\/90) { color: #fff; }
+[data-theme="dark"] .chip-ink { color: #fff; }
 .btn { display: flex; align-items: center; justify-content: flex-start; gap: 10px; height: 45px; padding: 0 18px; font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; border-radius: 4px; transition: transform .2s ease, background-color .25s ease, border-color .25s ease, box-shadow .25s ease; white-space: nowrap; }
 .btn:active { transform: scale(.985); }
 .btn-dark { background: #141414; color: #fff; box-shadow: 0 6px 14px -8px rgba(0,0,0,.6); }
@@ -142,7 +147,7 @@ main { overflow-x: clip; }
 .art-fill { transform-origin: left; }
 .teaser-glow { background: radial-gradient(closest-side, rgba(249,199,12,.38), transparent); }
 /* Pied de page : noir dans les deux thèmes (il reprend toujours les couleurs sombres) */
-.site-foot { --bg: #070707; --fg: #f2f0eb; --muted: #9a9aa2; --body: #a2a2aa; --line: #26262a; --navy: #9fb0ff; --foot-card: #151518; background: #070707; color: var(--fg); }
+.site-foot { --bg: #070707; --fg: #ffffff; --muted: #c6c6ce; --body: #e2e2e8; --line: #26262a; --navy: #9fb0ff; --foot-card: #151518; background: #070707; color: var(--fg); }
 .ft-surface { background: var(--foot-card); }
 .ft-cta { border: 1px solid rgba(255,255,255,.1); background: radial-gradient(120% 140% at 100% 0%, rgba(242,85,29,.26), transparent 62%), radial-gradient(100% 140% at 0% 100%, rgba(60,80,190,.3), transparent 64%), #151518; }
 .ft-word-wrap { perspective: 700px; overflow: hidden; padding: 6px 0 0; user-select: none; pointer-events: none; }
