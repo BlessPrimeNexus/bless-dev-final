@@ -8,10 +8,10 @@ import { useId, type ReactNode } from "react";
 export function Reveal({ children, delay = 0, className = "", soft = false }: { children: ReactNode; delay?: number; className?: string; soft?: boolean }) {
   const reduce = useReducedMotion();
   // Même structure avec ou sans animations : le serveur et le téléphone doivent produire la même page.
-  if (reduce) return <div className={className}><div>{children}</div></div>;
+  if (reduce) return <div className={className}><div data-motion>{children}</div></div>;
   return (
     <motion.div className={className} initial="off" whileInView="on" viewport={{ once: true, margin: "-40px" }}>
-      <motion.div style={{ transformOrigin: "50% 100%" }} variants={{
+      <motion.div data-motion style={{ transformOrigin: "50% 100%" }} variants={{
         off: soft ? { opacity: 0, y: 40 } : { opacity: 0, y: 40, z: -140, rotateX: 24, transformPerspective: 1000 },
         on: { opacity: 1, y: 0, z: 0, rotateX: 0, transition: { type: "spring", stiffness: 80, damping: 17, mass: 0.9, delay, opacity: { duration: 0.45, delay } } },
       }}>

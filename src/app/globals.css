@@ -4,7 +4,7 @@
 
 /* Valeurs mesurées sur la vidéo du template (1 px CSS = 1,14 px vidéo). */
 :root {
-  --bg: #f7f6f3; --fg: #141414; --muted: #7a7a80; --body: #6f6f75; --card: #fdfdfc; --line: #e9e7e2;
+  --bg: #f7f6f3; --fg: #141414; --muted: #6b6b72; --body: #6f6f75; --card: #fdfdfc; --line: #e9e7e2;
   --navy: #1e2a5e; --accent: #f26b1d; --dark: #101010; --ondark: #f2f0eb; --yellow: #f9c70c; --chip: #efeeec;
   color-scheme: light;
 }
@@ -221,6 +221,11 @@ header.site-header { view-transition-name: site-header; }
 @keyframes vt-in { from { opacity: 0; transform: perspective(1200px) translateX(48%) translateZ(-120px) rotateY(-38deg); } }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Animations coupées sur le téléphone : les blocs animés doivent rester visibles (leur état de départ, invisible, vient du serveur). */
+  [data-motion] { opacity: 1 !important; transform: none !important; }
+  /* La bande des technologies ne défile plus seule : on la fait glisser au doigt. */
+  .tk-3d { overflow-x: auto; scrollbar-width: none; }
+  .wapulse::after { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }

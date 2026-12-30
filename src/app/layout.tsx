@@ -4,6 +4,7 @@ import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { SiteChrome } from "@/components/SiteChrome";
 import { getContent } from "@/lib/content";
+import { shareImage } from "@/lib/share";
 import { site } from "@/data/site";
 
 const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -12,7 +13,6 @@ const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const description = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES. Made in DR Congo. Built for the world.";
 
 const shareDescription = "Bless Dev (Blessing Lusakumunu) — Software Engineer, Founder & Digital Creator. Applications mobiles, sites web et solutions numériques avec MAYELIA TECHNOLOGIES.";
-const shareImage = { url: "/og.jpg", width: 1200, height: 630, alt: "Bless Dev — Software Engineer, Founder & Digital Creator" };
 
 // Le contenu modifié dans le tableau de bord est repris tout de suite (et au plus tard après 5 minutes).
 export const revalidate = 300;
@@ -64,6 +64,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="fr" suppressHydrationWarning className={`${sans.variable} ${serif.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        {/* Sans JavaScript, les blocs animés restent visibles. */}
+        <noscript><style>{"[data-motion]{opacity:1!important;transform:none!important}"}</style></noscript>
         {/* « < » est échappé : un texte saisi ne peut pas fermer la balise script. */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </head>

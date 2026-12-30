@@ -53,7 +53,7 @@ export function Hero() {
   // Positions de la carte de devant et de celle de derrière.
   const poses = { front: { x: "1%", y: "0%", rotate: -3, scale: 1, zIndex: 10 }, back: { x: "29%", y: "5%", rotate: 7, scale: 0.9, zIndex: 0 } };
 
-  const up = (d: number) => (reduce ? {} : { initial: { opacity: 0, y: 22, rotateX: 40, transformPerspective: 800 }, animate: { opacity: 1, y: 0, rotateX: 0 }, transition: { duration: 0.85, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
+  const up = (d: number) => (reduce ? { "data-motion": true } : { "data-motion": true, initial: { opacity: 0, y: 22, rotateX: 40, transformPerspective: 800 }, animate: { opacity: 1, y: 0, rotateX: 0 }, transition: { duration: 0.85, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
   // Chaque mot du titre bascule à son tour.
   const words = (txt: string) => txt.split(" ").map((w, i) => (
     <Fragment key={i}>{i > 0 && " "}<span className="hw" style={{ "--i": word++ } as React.CSSProperties}>{w}</span></Fragment>
@@ -122,7 +122,7 @@ export function Hero() {
                   className="absolute left-0 top-0 block w-[78%] rounded-[14px] border border-line bg-card p-[10px] shadow-[0_22px_44px_-24px_rgba(0,0,0,.45)]">
                   <span className="relative block aspect-[4/5] overflow-hidden rounded-[5px] bg-[#c9663b]">
                     {src ? (
-                      <Image src={src} alt={`${site.owner} — ${site.name}`} fill priority sizes="(max-width:1023px) 70vw, 400px" className="object-cover object-top" />
+                      <Image src={src} alt={`${site.owner} — ${site.name}`} fill priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes="(max-width:1023px) 70vw, 400px" className="object-cover object-top" />
                     ) : (
                       <span className="flex h-full flex-col items-center justify-center gap-3 text-white/90">
                         <span className="serif text-8xl">BD</span>
