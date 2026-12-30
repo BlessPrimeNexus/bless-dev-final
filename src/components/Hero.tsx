@@ -53,7 +53,8 @@ export function Hero() {
   // Positions de la carte de devant et de celle de derrière.
   const poses = { front: { x: "1%", y: "0%", rotate: -3, scale: 1, zIndex: 10 }, back: { x: "29%", y: "5%", rotate: 7, scale: 0.9, zIndex: 0 } };
 
-  const up = (d: number) => (reduce ? { "data-motion": true } : { "data-motion": true, initial: { opacity: 0, y: 22, rotateX: 40, transformPerspective: 800 }, animate: { opacity: 1, y: 0, rotateX: 0 }, transition: { duration: 0.85, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
+  // Entrée des blocs de texte, en CSS : elle démarre dès l'affichage, sans attendre les scripts.
+  const up = (d: number) => ({ "--d": `${d}s` }) as React.CSSProperties;
   // Chaque mot du titre bascule à son tour.
   const words = (txt: string) => txt.split(" ").map((w, i) => (
     <Fragment key={i}>{i > 0 && " "}<span className="hw" style={{ "--i": word++ } as React.CSSProperties}>{w}</span></Fragment>
@@ -63,9 +64,9 @@ export function Hero() {
     <section className="grid-bg relative overflow-x-clip pb-[72px] pt-[142px] lg:pb-[96px]">
       <div className="mx-auto max-w-[1120px] px-5 lg:grid lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-16 lg:px-10">
         <div>
-          <motion.span {...up(0.05)} className="inline-flex h-5 items-center gap-2 rounded bg-chip px-3 text-[9px] font-semibold uppercase tracking-[0.07em] text-[#55555b]">
+          <span style={up(0.05)} className="hero-up inline-flex h-5 items-center gap-2 rounded bg-chip px-3 text-[9px] font-semibold uppercase tracking-[0.07em] text-[#55555b]">
             <span className="h-[6px] w-[6px] rounded-full bg-[#0f9d78]" />{h.badge}
-          </motion.span>
+          </span>
 
           <h1 className="mt-[34px] text-[26px] font-bold leading-[34px] tracking-[-0.02em] lg:text-[52px] lg:leading-[1.14]">
             {h.h.map(([txt, ital], i) => (
@@ -74,16 +75,16 @@ export function Hero() {
             <span aria-hidden="true">.</span>
           </h1>
 
-          <motion.p {...up(0.25)} className="mt-8 max-w-[480px] text-[13px] leading-[21px] text-body lg:text-[15px] lg:leading-[1.7]">{h.text}</motion.p>
-          <motion.p {...up(0.3)} className="mt-3.5 text-[8px] font-semibold uppercase tracking-[0.22em] text-fg">{h.slogan}</motion.p>
+          <p style={up(0.25)} className="hero-up mt-8 max-w-[480px] text-[13px] leading-[21px] text-body lg:text-[15px] lg:leading-[1.7]">{h.text}</p>
+          <p style={up(0.3)} className="hero-up mt-3.5 text-[8px] font-semibold uppercase tracking-[0.22em] text-fg">{h.slogan}</p>
 
-          <motion.div {...up(0.35)} className="mt-10 flex max-w-[480px] flex-col gap-4">
+          <div style={up(0.35)} className="hero-up mt-10 flex max-w-[480px] flex-col gap-4">
             <a href="#projects" className="btn btn-dark">{t.cta.explore}</a>
             <a href="#contact" className="btn btn-outline !h-[46px]">{t.cta.contact}</a>
-          </motion.div>
+          </div>
 
           {/* Les réseaux, à portée de main dès l'arrivée */}
-          <motion.ul {...up(0.4)} className="mt-7 flex gap-2.5">
+          <ul style={up(0.4)} className="hero-up mt-7 flex gap-2.5">
             {socials.map((s, i) => (
               <li key={s.key} className="hs" style={{ "--i": i } as React.CSSProperties}>
                 <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}
@@ -92,9 +93,9 @@ export function Hero() {
                 </a>
               </li>
             ))}
-          </motion.ul>
+          </ul>
 
-          <motion.dl {...up(0.45)} className="mt-12 grid max-w-[480px] grid-cols-2 gap-6">
+          <dl style={up(0.45)} className="hero-up mt-12 grid max-w-[480px] grid-cols-2 gap-6">
             {[[h.s1l, h.s1v, h.s1s], [h.s2l, h.s2v, h.s2s]].map(([l, v, s]) => (
               <div key={l}>
                 <dt className="label !opacity-70">{l}</dt>
@@ -104,7 +105,7 @@ export function Hero() {
                 </dd>
               </div>
             ))}
-          </motion.dl>
+          </dl>
         </div>
 
         {/* Carte photo */}

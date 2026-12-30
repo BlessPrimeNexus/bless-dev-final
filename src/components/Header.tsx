@@ -1,7 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter, useSelectedLayoutSegment } from "next/navigation";
-import { motion, useScroll } from "framer-motion";
 import { ArrowUpRight, Moon, Sun, X } from "lucide-react";
 import { useApp } from "./Providers";
 import { Logo } from "./ui";
@@ -15,7 +14,7 @@ export function Header() {
   // Pas usePathname : à la mise à jour automatique de la page, le serveur y lisait une autre adresse que « / ».
   const home = useSelectedLayoutSegment() === null;
   const router = useRouter();
-  const { scrollYProgress } = useScroll();
+  const bar = useRef<HTMLDivElement>(null);
   const [solid, setSolid] = useState(false);
   const [current, setCurrent] = useState("");
   const [open, setOpen] = useState(false);
@@ -26,15 +25,30 @@ export function Header() {
   const to = (id: string) => (home ? `#${id}` : `/#${id}`);
 
   useEffect(() => {
-    const on = () => {
+    // Sans animation liée au défilement (anciens navigateurs, iPhone), le repère de lecture suit par script.
+    const script = !window.CSS?.supports?.("animation-timeline: scroll()");
+    let frame = 0, timer = 0;
+    const progress = () => {
+      frame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    const read = () => {
+      timer = 0;
       setSolid(window.scrollY > 4);
       let found = "";
       if (home) for (const id of allLinks) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top <= 140) found = id; }
       setCurrent(found);
     };
-    on();
+    // La rubrique en cours n'est relue que quelques fois par seconde : la mesurer à chaque image ralentit le défilement.
+    const on = () => {
+      if (script && !frame) frame = requestAnimationFrame(progress);
+      if (!timer) timer = window.setTimeout(read, 120);
+    };
+    read();
+    if (script) progress();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => { window.removeEventListener("scroll", on); window.clearTimeout(timer); cancelAnimationFrame(frame); };
   }, [home]);
 
   // Le menu ajoute une étape à l'historique : la touche Retour du téléphone le referme.
@@ -91,8 +105,8 @@ export function Header() {
 
   return (
     <>
-      <header className={`site-header fixed inset-x-0 top-0 transition-[background-color,backdrop-filter] duration-300 ${open ? "z-[55]" : "z-40"}`}
-        style={{ background: open ? "var(--bg)" : solid ? "color-mix(in srgb, var(--bg) 82%, transparent)" : "color-mix(in srgb, var(--bg) 60%, transparent)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}>
+      <header data-solid={solid || undefined} data-open={open || undefined}
+        className={`site-header fixed inset-x-0 top-0 transition-[background-color] duration-300 ${open ? "z-[55]" : "z-40"}`}>
         <div className="mx-auto flex h-[79px] max-w-[1120px] items-center justify-between gap-2 px-5 max-[359px]:px-3 lg:px-10">
           <a href={home ? "#top" : "/"} onClick={open ? (e) => pick(e, "top") : undefined} className="flex shrink-0 items-center gap-[3px]" aria-label={site.name}>
             <Logo />
@@ -118,7 +132,7 @@ export function Header() {
           </div>
         </div>
         {/* Repère de lecture : avance au fil du défilement, aux couleurs du logo */}
-        <motion.div aria-hidden style={{ scaleX: scrollYProgress }} className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#ffb21f] to-[#f2551d]" />
+        <div ref={bar} aria-hidden className="hd-progress absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-[#ffb21f] to-[#f2551d]" />
       </header>
 
       {open && (

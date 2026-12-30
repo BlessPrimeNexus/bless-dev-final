@@ -6,6 +6,7 @@ import { Footer } from "./Footer";
 import { WhatsAppFab } from "./WhatsAppFab";
 import { CookieBanner } from "./CookieBanner";
 import { Tracker } from "./Tracker";
+import { Pause } from "./Pause";
 
 // En-tête, pied de page et bouton WhatsApp du site public : absents du tableau de bord.
 export function SiteChrome({ children }: { children: ReactNode }) {
@@ -18,6 +19,7 @@ export function SiteChrome({ children }: { children: ReactNode }) {
       <WhatsAppFab />
       <CookieBanner />
       <Tracker />
+      <Pause />
     </>
   );
 }

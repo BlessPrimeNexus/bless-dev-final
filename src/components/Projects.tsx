@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
@@ -28,7 +28,8 @@ export function Phone({ src, alt, className, sizes = "200px", priority = false }
   );
 }
 
-export function ProjectCard({ p, preview = false }: { p: Project; preview?: boolean }) {
+// « memo » : pendant un balayage, seule la position change, les cartes ne sont pas recalculées.
+export const ProjectCard = memo(function ProjectCard({ p, preview = false }: { p: Project; preview?: boolean }) {
   const { t, lang } = useApp();
   const nav = useNav();
   const [front, back] = p.cardImage === "icon" ? [] : (p.screenshots ?? []);
@@ -80,7 +81,7 @@ export function ProjectCard({ p, preview = false }: { p: Project; preview?: bool
       </div>
     </Link>
   );
-}
+});
 
 export function Projects() {
   const { t, projects } = useApp();

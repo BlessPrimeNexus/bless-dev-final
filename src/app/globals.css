@@ -40,6 +40,7 @@ main { overflow-x: clip; }
 .twinkle { animation: twinkle 3.4s ease-in-out infinite; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee { animation: marquee 22s linear infinite; width: max-content; }
+[data-off] :is(.marquee, .twinkle, .pd-sheet-front) { animation-play-state: paused; }
 @keyframes waring { 0% { transform: scale(1); opacity: .65; } 100% { transform: scale(1.55); opacity: 0; } }
 .wapulse { box-shadow: 0 8px 22px -6px rgba(37,211,102,.7); }
 .wapulse::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; border: 2px solid rgba(37,211,102,.6); animation: waring 2.6s ease-out infinite; pointer-events: none; }
@@ -75,6 +76,32 @@ main { overflow-x: clip; }
 .pd-shot { animation: pd-shot .42s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes pd-shot { from { opacity: 0; transform: perspective(900px) rotateY(34deg) scale(.88); } to { opacity: 1; transform: none; } }
 @keyframes pd-fade { from { opacity: 0; } to { opacity: 1; } }
+/* En-tête : sur téléphone, un fond presque plein. Le flou en direct se recalcule à chaque image du défilement
+   et fait ramer les appareils modestes ; il reste sur ordinateur. */
+.site-header { background: color-mix(in srgb, var(--bg) 97%, transparent); }
+@supports (backdrop-filter: blur(1px)) {
+@media (hover: hover) and (pointer: fine) {
+    .site-header { background: color-mix(in srgb, var(--bg) 60%, transparent); backdrop-filter: blur(14px); }
+    .site-header[data-solid] { background: color-mix(in srgb, var(--bg) 82%, transparent); }
+  }
+}
+.site-header[data-open] { background: var(--bg); }
+/* Repère de lecture : suit le défilement sans script là où le navigateur le permet. */
+.hd-progress { transform: scaleX(0); transform-origin: left; }
+@supports (animation-timeline: scroll()) {
+  .hd-progress { animation: hd-progress linear both; animation-timeline: scroll(root); }
+  @keyframes hd-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+/* Blocs qui se relèvent à l'arrivée à l'écran (composant Reveal). La courbe reproduit le ressort d'origine. */
+.rvl > [data-motion] { opacity: 0; transform: perspective(1000px) translateY(40px) translateZ(-140px) rotateX(24deg); transform-origin: 50% 100%; }
+.rvl-soft > [data-motion] { transform: translateY(40px); }
+.rvl[data-on] > [data-motion] { opacity: 1; transform: none; transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .45s ease-out; transition-delay: var(--d, 0s); }
+@supports (transition-timing-function: linear(0, 1)) {
+  .rvl[data-on] > [data-motion] { transition-timing-function: linear(0, 0.06, 0.186, 0.33, 0.466, 0.584, 0.682, 0.76, 0.821, 0.868, 0.903, 0.929, 0.949, 0.963, 0.973, 0.981, 0.986, 0.99, 0.993, 0.995, 0.997, 0.998, 0.998, 0.999, 1), ease-out; }
+}
+/* Entrée des textes de l'accueil. */
+.hero-up { animation: hero-up .85s cubic-bezier(.22,1,.36,1) var(--d, 0s) backwards; }
+@keyframes hero-up { from { opacity: 0; transform: perspective(800px) translateY(22px) rotateX(40deg); } }
 /* En-tête : menu du téléphone et trait sous les premiers mots mis en valeur. */
 .hd-fade { animation: pd-fade .2s ease both; }
 .hd-drop { animation: hd-drop .45s cubic-bezier(.2,.8,.2,1) both; transform-origin: 50% 0; }
@@ -87,14 +114,17 @@ main { overflow-x: clip; }
 /* ——— 3D ———
    Que des rotations, des profondeurs et de l'opacité : le téléphone les calcule sur sa puce graphique,
    sans recalculer la page. Le défilement pilote les animations directement en CSS (sans script). */
-.hw { display: inline-block; transform-origin: 50% 100%; animation: hw-in .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.1s + var(--i) * 55ms); }
+.hw { display: inline-block; transform-origin: 50% 100%; animation: hw-in .9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(.1s + var(--i) * 55ms); }
 @keyframes hw-in { from { opacity: 0; transform: perspective(500px) translateY(.35em) rotateX(-95deg); } to { opacity: 1; transform: none; } }
-.hs { animation: hs-in .8s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(.55s + var(--i) * 70ms); }
+.hs { animation: hs-in .8s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(.55s + var(--i) * 70ms); }
 @keyframes hs-in { from { opacity: 0; transform: perspective(400px) rotateY(-180deg) scale(.6); } to { opacity: 1; transform: none; } }
 .hz { transform: translateZ(46px); }
 /* La bande des logos est posée de biais : en défilant, ils viennent du fond vers l'avant.
    Inclinaison fixe, donc aucun calcul en plus pour le téléphone. */
 .tk-3d { transform: perspective(520px) rotateY(30deg) scale(1.08); }
+.tk-3d::before, .tk-3d::after { content: ""; position: absolute; top: 0; bottom: 0; width: 12%; z-index: 1; pointer-events: none; }
+.tk-3d::before { left: 0; background: linear-gradient(to right, var(--card), transparent); }
+.tk-3d::after { right: 0; background: linear-gradient(to left, var(--card), transparent); }
 .pg-in { animation: pg-in .6s cubic-bezier(.2,.8,.2,1) backwards; transform-origin: 50% 30vh; }
 @keyframes pg-in { from { opacity: 0; transform: perspective(1200px) translateZ(-140px) rotateX(9deg); } to { opacity: 1; transform: none; } }
 
@@ -224,7 +254,8 @@ header.site-header { view-transition-name: site-header; }
   /* Animations coupées sur le téléphone : les blocs animés doivent rester visibles (leur état de départ, invisible, vient du serveur). */
   [data-motion] { opacity: 1 !important; transform: none !important; }
   /* La bande des technologies ne défile plus seule : on la fait glisser au doigt. */
-  .tk-3d { overflow-x: auto; scrollbar-width: none; }
+  .tk-3d { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .tk-3d::before, .tk-3d::after { display: none; }
   .wapulse::after { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

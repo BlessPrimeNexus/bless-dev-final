@@ -48,7 +48,7 @@ export function Skills() {
             <p className="label">{s.kicker}</p>
             <h3 className="mt-7 text-[14px] font-semibold tracking-[-0.01em]">{s.title}</h3>
             <p className="mt-3 max-w-[260px] text-[9.5px] leading-[15px] text-muted">{s.sub}</p>
-            <div className="tk-3d relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+            <div className="tk-3d relative mt-10 overflow-hidden">
               <ul className="marquee flex gap-[19px] py-2">
                 {loop.map((tl, i) => (
                   <li key={`${tl.name}-${i}`} title={tl.name} aria-hidden={i >= techLogos.length || undefined} className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[12px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">

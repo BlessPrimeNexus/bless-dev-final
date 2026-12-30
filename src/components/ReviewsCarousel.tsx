@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Star, X } from "lucide-react";
 import { useApp } from "./Providers";
@@ -49,7 +49,7 @@ function Author({ review, date }: { review: Review; date: string }) {
   );
 }
 
-function Card({ review, date, onOpen }: { review: Review; date: string; onOpen: () => void }) {
+const Card = memo(function Card({ review, date, onOpen }: { review: Review; date: string; onOpen: (r: Review) => void }) {
   const { t, site } = useApp();
   const [messageRef, longMessage] = useClamped(review.message);
   const [replyRef, longReply] = useClamped(review.reply);
@@ -66,14 +66,14 @@ function Card({ review, date, onOpen }: { review: Review; date: string; onOpen: 
         </div>
       )}
       {(longMessage || longReply) && (
-        <button type="button" onClick={onOpen} aria-haspopup="dialog" className="mt-2 self-start py-2 text-[11px] font-semibold underline underline-offset-4">
+        <button type="button" onClick={() => onOpen(review)} aria-haspopup="dialog" className="mt-2 self-start py-2 text-[11px] font-semibold underline underline-offset-4">
           {t.reviews.more}
         </button>
       )}
       <div className="mt-auto pt-6"><Author review={review} date={date} /></div>
     </article>
   );
-}
+});
 
 // Avis complet : fenêtre par-dessus la page, pour que les cartes gardent toutes la même taille.
 function FullReview({ review, date, onClose }: { review: Review; date: string; onClose: () => void }) {
@@ -180,7 +180,7 @@ export function ReviewsCarousel({ items }: { items: Review[] }) {
         {items.map((review, i) => (
           <div key={review.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} / ${n}`}
             className={`rv-slide min-w-0 shrink-0 snap-start ${n > 1 ? "basis-[86%]" : "basis-full"}`}>
-            <Card review={review} date={dateLabel(review.created_at)} onOpen={() => setOpen(review)} />
+            <Card review={review} date={dateLabel(review.created_at)} onOpen={setOpen} />
           </div>
         ))}
       </div>

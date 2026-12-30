@@ -1,23 +1,28 @@
 "use client";
-import { motion, useReducedMotion } from "framer-motion";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 
-// Apparition en 3D : le bloc, couché vers l'arrière, se relève vers le visiteur (ressort).
+// Apparition en 3D : le bloc, couché vers l'arrière, se relève vers le visiteur.
 // L'enveloppe extérieure reste immobile : c'est elle qui détecte l'arrivée à l'écran, quelle que soit la hauteur.
+// Le mouvement lui-même est en CSS (voir globals.css, « .rvl ») : le téléphone le calcule sur sa puce graphique,
+// même quand le processeur est occupé.
 // « soft » : pour les très grands blocs, qui ne doivent pas basculer.
 export function Reveal({ children, delay = 0, className = "", soft = false }: { children: ReactNode; delay?: number; className?: string; soft?: boolean }) {
-  const reduce = useReducedMotion();
-  // Même structure avec ou sans animations : le serveur et le téléphone doivent produire la même page.
-  if (reduce) return <div className={className}><div data-motion>{children}</div></div>;
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      el.setAttribute("data-on", "");
+      observer.disconnect();
+    }, { rootMargin: "-40px" });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <motion.div className={className} initial="off" whileInView="on" viewport={{ once: true, margin: "-40px" }}>
-      <motion.div data-motion style={{ transformOrigin: "50% 100%" }} variants={{
-        off: soft ? { opacity: 0, y: 40 } : { opacity: 0, y: 40, z: -140, rotateX: 24, transformPerspective: 1000 },
-        on: { opacity: 1, y: 0, z: 0, rotateX: 0, transition: { type: "spring", stiffness: 80, damping: 17, mass: 0.9, delay, opacity: { duration: 0.45, delay } } },
-      }}>
-        {children}
-      </motion.div>
-    </motion.div>
+    <div ref={ref} className={`rvl ${soft ? "rvl-soft " : ""}${className}`}>
+      <div data-motion style={delay ? ({ "--d": `${delay}s` } as React.CSSProperties) : undefined}>{children}</div>
+    </div>
   );
 }
 

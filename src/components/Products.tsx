@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ShoppingBag } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
@@ -8,7 +8,7 @@ import { useApp } from "./Providers";
 import { BRAND, Reveal, Sparkle } from "./ui";
 
 // Carte d'un produit. Sert aussi à l'aperçu du tableau de bord.
-export function ProductCard({ p, turning = false }: { p: Product; turning?: boolean }) {
+export const ProductCard = memo(function ProductCard({ p, turning = false }: { p: Product; turning?: boolean }) {
   const { t, lang, site } = useApp();
   const [open, setOpen] = useState(false);
   const [clamped, setClamped] = useState(false);
@@ -62,7 +62,7 @@ export function ProductCard({ p, turning = false }: { p: Product; turning?: bool
       </div>
     </article>
   );
-}
+});
 
 // Place réservée tant qu'aucun produit n'est publié.
 function Soon() {
