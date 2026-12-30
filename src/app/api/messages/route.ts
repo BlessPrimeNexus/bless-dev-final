@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server";
 import { fail, sameOrigin } from "@/lib/auth";
 import { db, ensureMessagesTable } from "@/lib/db";
+import { overLimit } from "@/lib/limits";
 import { visitorHash } from "@/lib/request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const PER_HOUR = 3;
+const PER_HOUR = 3; // par visiteur
+const TOTAL_PER_HOUR = 30; // au total : un afflux automatisé ne remplit pas la base
 
 // Formulaire de contact du site : le message arrive dans le tableau de bord.
 export async function POST(req: Request) {
@@ -25,12 +27,7 @@ export async function POST(req: Request) {
 
   try {
     const sql = db();
-    await sql`CREATE TABLE IF NOT EXISTS comment_limits (ip_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
-    const hash = `m:${visitorHash(req)}`;
-    await sql`DELETE FROM comment_limits WHERE created_at < now() - INTERVAL '1 day'`;
-    const [row] = await sql`SELECT count(*)::int AS n FROM comment_limits WHERE ip_hash = ${hash} AND created_at > now() - INTERVAL '1 hour'`;
-    if (row.n >= PER_HOUR) return fail("limit", 429);
-    await sql`INSERT INTO comment_limits (ip_hash) VALUES (${hash})`;
+    if (await overLimit(sql, "message", visitorHash(req), PER_HOUR, TOTAL_PER_HOUR)) return fail("limit", 429);
     await ensureMessagesTable(sql);
     await sql`INSERT INTO portfolio_messages (name, contact, message) VALUES (${name}, ${contact}, ${message})`;
     return NextResponse.json({ ok: true });

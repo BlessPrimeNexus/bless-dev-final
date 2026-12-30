@@ -1,17 +1,14 @@
-import { createHash } from "node:crypto";
-import { neon } from "@neondatabase/serverless";
 import { NextResponse } from "next/server";
+import { sameOrigin } from "@/lib/auth";
+import { db } from "@/lib/db";
+import { overLimit } from "@/lib/limits";
+import { visitorHash } from "@/lib/request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const MAX_PER_HOUR = 3; // envois acceptés par visiteur et par heure
-
-function db() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL manquant");
-  return neon(url);
-}
+const MAX_TOTAL = 30; // et au total : un afflux automatisé ne remplit pas la base
 
 // Lecture : uniquement les avis validés.
 export async function GET() {
@@ -24,28 +21,12 @@ export async function GET() {
   }
 }
 
-// Empreinte de l'adresse IP : on ne stocke jamais l'adresse elle-même.
-function visitorHash(req: Request) {
-  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "inconnu";
-  return createHash("sha256").update(`${process.env.DATABASE_URL}:${ip}`).digest("hex");
-}
-
-// Vrai si ce visiteur a dépassé la limite. La table est créée automatiquement.
-async function tooMany(sql: ReturnType<typeof db>, hash: string) {
-  await sql`CREATE TABLE IF NOT EXISTS comment_limits (ip_hash TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now())`;
-  await sql`DELETE FROM comment_limits WHERE created_at < now() - INTERVAL '1 day'`;
-  const rows = await sql`SELECT count(*)::int AS n FROM comment_limits WHERE ip_hash = ${hash} AND created_at > now() - INTERVAL '1 hour'`;
-  if (Number(rows[0]?.n ?? 0) >= MAX_PER_HOUR) return true;
-  await sql`INSERT INTO comment_limits (ip_hash) VALUES (${hash})`;
-  return false;
-}
-
 // Écriture : l'avis attend la validation du propriétaire (approved = false).
 export async function POST(req: Request) {
-  let body: Record<string, unknown>;
-  try {
-    body = await req.json();
-  } catch {
+  // Un autre site ne peut pas faire envoyer des avis par le navigateur de ses visiteurs.
+  if (!sameOrigin(req)) return NextResponse.json({ error: "refused" }, { status: 403 });
+  const body = await req.json().catch(() => null);
+  if (typeof body !== "object" || body === null) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
 
@@ -67,7 +48,7 @@ export async function POST(req: Request) {
 
   try {
     const sql = db();
-    if (await tooMany(sql, visitorHash(req))) {
+    if (await overLimit(sql, "comment", visitorHash(req), MAX_PER_HOUR, MAX_TOTAL)) {
       return NextResponse.json({ error: "limit" }, { status: 429 });
     }
     await sql`INSERT INTO comments (name, message, rating, approved) VALUES (${name}, ${message}, ${rating}, FALSE)`;

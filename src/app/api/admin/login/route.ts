@@ -1,7 +1,7 @@
-import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { adminConfigured, checkPassword, COOKIE, cookieOptions, fail, MAX_AGE, newSession, sameOrigin } from "@/lib/auth";
 import { db, ensureLoginTable } from "@/lib/db";
+import { visitorHash } from "@/lib/request";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -14,8 +14,7 @@ export async function POST(req: Request) {
   if (!adminConfigured()) return fail("Le tableau de bord n'est pas encore activé.", 503);
   const body = await req.json().catch(() => null);
   const password = typeof body?.password === "string" ? body.password.slice(0, 200) : "";
-  const ip = req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "inconnu";
-  const hash = createHash("sha256").update(`${process.env.DATABASE_URL}:${ip}`).digest("hex");
+  const hash = visitorHash(req);
 
   try {
     const sql = db();
