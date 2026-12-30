@@ -45,7 +45,7 @@ export function CookieBanner() {
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <button onClick={() => answer("accepted")} className="btn btn-dark !h-9 !px-4 !text-[10px]">{c.accept}</button>
         <button onClick={() => answer("refused")} className="btn btn-outline !h-9 !px-4 !text-[10px]">{c.refuse}</button>
-        <Link href="/confidentialite" className="ml-auto text-[11px] font-semibold underline underline-offset-4 hover:text-fg">{c.learn}</Link>
+        <Link href="/confidentialite" className="ml-auto text-[11px] font-semibold underline underline-offset-4 hover:text-fg">{c.learn}<span className="sr-only"> : {c.pageTitle}</span></Link>
       </div>
     </div>
   );

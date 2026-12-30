@@ -51,7 +51,7 @@ export function Skills() {
             <div className="tk-3d relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
               <ul className="marquee flex gap-[19px] py-2">
                 {loop.map((tl, i) => (
-                  <li key={`${tl.name}-${i}`} title={tl.name} className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[12px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">
+                  <li key={`${tl.name}-${i}`} title={tl.name} aria-hidden={i >= techLogos.length || undefined} className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-[12px] border border-line bg-white shadow-[0_6px_14px_-8px_rgba(0,0,0,.3)]">
                     <svg role="img" aria-label={tl.name} style={{ width: 24, height: 24, display: "block", flexShrink: 0 }} viewBox="0 0 24 24"><path d={tl.d} fill={tl.color} /></svg>
                   </li>
                 ))}

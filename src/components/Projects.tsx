@@ -23,7 +23,7 @@ export function StatusBadge({ s, tone = "light" }: { s: Status; tone?: "light" |
 export function Phone({ src, alt, className, sizes = "200px", priority = false }: { src: string; alt: string; className: string; sizes?: string; priority?: boolean }) {
   return (
     <span className={`block aspect-[540/1200] overflow-hidden rounded-[24px] border-[5px] border-[#131317] bg-[#131317] shadow-[0_18px_34px_-14px_rgba(10,10,30,.55)] ${className}`}>
-      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} draggable={false} className="rounded-[19px] object-cover object-top" />
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} draggable={false} className="rounded-[19px] object-cover object-top" />
     </span>
   );
 }
