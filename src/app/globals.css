@@ -4,8 +4,8 @@
 
 /* Valeurs mesurées sur la vidéo du template (1 px CSS = 1,14 px vidéo). */
 :root {
-  --bg: #f7f6f3; --fg: #141414; --muted: #6b6b72; --body: #6f6f75; --card: #fdfdfc; --line: #e9e7e2;
-  --navy: #1e2a5e; --accent: #f26b1d; --dark: #101010; --ondark: #f2f0eb; --yellow: #f9c70c; --chip: #efeeec;
+  --bg: #f8f4e8; --fg: #141414; --muted: #6b6b72; --body: #6f6f75; --card: #fdfbf4; --line: #e9e3d3;
+  --navy: #1e2a5e; --accent: #f26b1d; --dark: #101010; --ondark: #f2f0eb; --yellow: #f9c70c; --chip: #efebde;
   color-scheme: light;
 }
 [data-theme="dark"] {

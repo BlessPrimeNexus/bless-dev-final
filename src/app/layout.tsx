@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     images: ["/og.jpg"],
   },
 };
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f7f6f3" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f11" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f8f4e8" }, { media: "(prefers-color-scheme: dark)", color: "#0f0f11" }], width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const themeScript = `try{var t=localStorage.getItem('bd-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 
