@@ -70,7 +70,8 @@ function Shell() {
   const [toast, setToast] = useState<{ message: string; error?: boolean; id: number } | null>(null);
   const [dirty, setDirty] = useState({ projects: false, texts: false, contacts: false, products: false });
   const [sheet, setSheet] = useState<"more" | "search" | null>(null);
-  const [find, setFind] = useState("");
+  // Un objet : rechercher deux fois le même mot doit le remettre dans le champ.
+  const [find, setFind] = useState({ query: "" });
   const [visited, setVisited] = useState<Set<View>>(new Set(["accueil"]));
   const reviews = useList<Review>("/api/admin/comments");
   const messages = useList<Message>("/api/admin/messages");
@@ -222,7 +223,7 @@ function Shell() {
           </div>
         </Sheet>
       )}
-      {sheet === "search" && <SearchSheet data={data} reviews={reviews.items} messages={messages.items} onText={setFind} onClose={() => setSheet(null)} />}
+      {sheet === "search" && <SearchSheet data={data} reviews={reviews.items} messages={messages.items} onText={(query) => setFind({ query })} onClose={() => setSheet(null)} />}
       <Toast toast={toast} />
     </div>
   );

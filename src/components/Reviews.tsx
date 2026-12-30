@@ -34,7 +34,7 @@ export function Reviews() {
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (name.trim().length < 2 || message.trim().length < 5) {
+    if (Array.from(name.trim()).length < 2 || Array.from(message.trim()).length < 5) {
       setStatus("invalid");
       return;
     }

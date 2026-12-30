@@ -70,7 +70,7 @@ export function MessagesPanel({ items, error, reload, patch, notify }: {
           <p className="text-[13px] text-muted [overflow-wrap:anywhere]">{open.contact} · {new Date(open.created_at).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" })}</p>
           <p className="a-card mt-3 whitespace-pre-wrap p-4 text-[15px] leading-[23px] [overflow-wrap:anywhere]">{open.message}</p>
           <a className="a-btn a-primary mt-4 w-full" target="_blank" rel="noopener noreferrer"
-            href={isMail ? `mailto:${encodeURIComponent(open.contact).replace("%40", "@")}` : `https://wa.me/${open.contact.replace(/\D/g, "")}`}>
+            href={isMail ? `mailto:${encodeURIComponent(open.contact).replace("%40", "@")}` : `https://wa.me/${open.contact.replace(/\D/g, "").replace(/^00/, "")}`}>
             {isMail ? <Mail size={17} /> : <MessageCircle size={17} />}{isMail ? "Répondre par e-mail" : "Répondre sur WhatsApp"}
           </a>
           <div className="mt-3 flex gap-2">

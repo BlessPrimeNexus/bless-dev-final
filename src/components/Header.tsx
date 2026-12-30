@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter, useSelectedLayoutSegment } from "next/navigation";
 import { motion, useScroll } from "framer-motion";
 import { ArrowUpRight, Moon, Sun, X } from "lucide-react";
 import { useApp } from "./Providers";
@@ -12,7 +12,8 @@ const allLinks = ["about", "skills", "projects", "mayelia", "services", "product
 export function Header() {
   const { t, site, shop, lang, setLang, theme, toggleTheme } = useApp();
   const links = shop.visible ? allLinks : allLinks.filter((l) => l !== "products");
-  const home = usePathname() === "/";
+  // Pas usePathname : à la mise à jour automatique de la page, le serveur y lisait une autre adresse que « / ».
+  const home = useSelectedLayoutSegment() === null;
   const router = useRouter();
   const { scrollYProgress } = useScroll();
   const [solid, setSolid] = useState(false);

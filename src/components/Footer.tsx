@@ -1,7 +1,7 @@
 "use client";
 import { Fragment } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { ArrowUpRight, ArrowUp, Moon, Sun, Mail } from "lucide-react";
 import { useApp } from "./Providers";
 import { BRAND, Logo } from "./ui";
@@ -24,7 +24,8 @@ function Choice<T extends string>({ label, value, options, onPick }: { label: st
 export function Footer() {
   const { t, site, shop, lang, setLang, theme, toggleTheme } = useApp();
   const links = shop.visible ? allLinks : allLinks.filter((l) => l !== "products");
-  const home = usePathname() === "/";
+  // Pas usePathname : voir Header.
+  const home = useSelectedLayoutSegment() === null;
   const socials = [
     { name: "Instagram", href: site.social.instagram, key: "instagram" },
     { name: "Facebook", href: site.social.facebook, key: "facebook" },

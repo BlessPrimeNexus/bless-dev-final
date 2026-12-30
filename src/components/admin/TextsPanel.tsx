@@ -34,7 +34,7 @@ function label(path: string) {
 const sectionName = (path: string) => sections.find(([k]) => k === path.split(".")[0])?.[1] ?? "";
 
 export function TextsPanel({ texts, find, save, saving, onDirty }: {
-  texts: TextOverrides; find: string; save: (next: TextOverrides) => Promise<TextOverrides | null>; saving: boolean; onDirty: (d: boolean) => void;
+  texts: TextOverrides; find: { query: string }; save: (next: TextOverrides) => Promise<TextOverrides | null>; saving: boolean; onDirty: (d: boolean) => void;
 }) {
   const [draft, setDraft] = useState(texts);
   const [lang, setLang] = useState<Lang>("fr");
@@ -42,7 +42,7 @@ export function TextsPanel({ texts, find, save, saving, onDirty }: {
   const [query, setQuery] = useState("");
   const dirty = JSON.stringify(draft) !== JSON.stringify(texts);
   useEffect(() => { onDirty(dirty); }, [dirty, onDirty]);
-  useEffect(() => { if (find) setQuery(find); }, [find]);
+  useEffect(() => { if (find.query) setQuery(find.query); }, [find]);
   // Après une restauration, le brouillon reprend la version restaurée.
   useEffect(() => { setDraft(texts); }, [texts]);
 

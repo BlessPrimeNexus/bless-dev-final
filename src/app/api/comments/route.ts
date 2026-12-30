@@ -35,8 +35,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const name = String(body.name ?? "").trim().slice(0, 60);
-  const message = String(body.message ?? "").trim().slice(0, 600);
+  // Compté en caractères, comme la base : un emoji vaut un caractère (et n'est jamais coupé en deux).
+  const name = Array.from(String(body.name ?? "").trim()).slice(0, 60);
+  const message = Array.from(String(body.message ?? "").trim()).slice(0, 600);
   const rating = body.rating === null || body.rating === undefined || body.rating === 0 ? null : Number(body.rating);
 
   if (name.length < 2 || message.length < 5) {
@@ -51,7 +52,7 @@ export async function POST(req: Request) {
     if (await overLimit(sql, "comment", visitorHash(req), MAX_PER_HOUR, MAX_TOTAL)) {
       return NextResponse.json({ error: "limit" }, { status: 429 });
     }
-    await sql`INSERT INTO comments (name, message, rating, approved) VALUES (${name}, ${message}, ${rating}, FALSE)`;
+    await sql`INSERT INTO comments (name, message, rating, approved) VALUES (${name.join("")}, ${message.join("")}, ${rating}, FALSE)`;
     return NextResponse.json({ ok: true });
   } catch {
     return NextResponse.json({ error: "server" }, { status: 500 });

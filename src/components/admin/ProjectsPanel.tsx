@@ -51,6 +51,8 @@ export function ProjectsPanel({ projects, sub, save, saving, notify, onDirty }: 
     const submit = async () => {
       const d = editing.draft;
       if (isNew && projects.some((p) => p.slug === d.slug)) return notify("Cette adresse de page existe déjà.", true);
+      // « nouvelle » désigne déjà l'écran d'ajout du tableau de bord.
+      if (isNew && d.slug === "nouvelle") return notify("Choisissez une autre adresse de page que « nouvelle ».", true);
       const next = isNew ? [...projects, d] : projects.map((p) => (p.slug === editing.slug ? d : p));
       if (await save(next, isNew ? "Application ajoutée" : "Application enregistrée")) discard();
     };
